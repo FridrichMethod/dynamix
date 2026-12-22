@@ -759,6 +759,29 @@ class ArchiveIntegrityTests(WikiRun):
         self.assertEqual(self.run_cli("--source", "miraheze", "--resume"), 0, "\n".join(self.logs))
         self.assertEqual(self.verify(), 0, "\n".join(self.logs))
 
+    def test_repair_with_other_bytes_keeps_the_record(self) -> None:
+        """Other bytes for the unchanged upstream revision (a re-encoded variant, or another title's file) are no
+        re-upload: the damaged file's record stays current and the run exits 1; a later run that is served the
+        recorded bytes repairs the file."""
+        title = "File:(XD)Dynamix.png"
+        self.assertEqual(self.run_cli("--source", "miraheze"), 0)
+        for name, served in (
+            ("another image", image_bytes("PNG", (49, 42), 99)),
+            ("another title's bytes", self.scenario.data["Emi-Raw.png"]),
+        ):
+            with self.subTest(served=name):
+                asset = self.damage(title, "truncate")
+                client = self.scenario.client()
+                [url] = [url for url in client.blobs if "%28XD%29Dynamix" in url and "wikitide" in url]
+                client.blobs[url] = served
+                self.logs.clear()
+                self.assertEqual(self.run_cli("--source", "miraheze", "--resume", client=client), 1)
+                self.assertTrue(any(line.startswith("REPAIR FAILED") for line in self.logs))
+                self.assertEqual((self.asset("miraheze", title), asset["upstream_status"]), (asset, "current"))
+                self.assertEqual(self.candidate("miraheze", title)["disposition"], "downloaded")
+                self.assertEqual(self.run_cli("--source", "miraheze", "--resume"), 0, "\n".join(self.logs))
+                self.assertEqual(self.verify(), 0, "\n".join(self.logs))
+
     def test_file_move_keeps_a_current_record(self) -> None:
         self.assertEqual(self.run_cli(), 0)
         old = self.asset("miraheze", "File:(XD)Dynamix.png")
