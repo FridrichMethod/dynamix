@@ -949,8 +949,7 @@ def check_language(smoke, base, catalog):
     smoke.finish(page)
     # Translations apply as soon as the page is parsed, before the catalog script (held back here) arrives.
     page = smoke.page(base)
-    held = []
-    page.route(urljoin(base, "data/catalog.js"), lambda route: held.append(route))
+    held = hold(page, urljoin(base, "data/catalog.js"))
     page.goto(urljoin(base, "archive.html?lang=zh-CN"), wait_until="commit")
     page.wait_for_function(f"({HAS_HAN})(document.querySelector('h1')?.textContent || '')", timeout=5000)
     assert page.evaluate("window.DYNAMIX_CATALOG === undefined")
