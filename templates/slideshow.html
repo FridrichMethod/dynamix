@@ -257,7 +257,8 @@ https://github.com/FridrichMethod/dynamix
         function showSlides() {
             if (!hasSlides) return;
             var i;
-            var slides = document.getElementsByClassName("mySlides");
+            // A fixed list: a live one is walked anew from its start after every class change in the loop below.
+            var slides = document.querySelectorAll(".mySlides");
             // control
             if (slideIndex <= 0) {
                 slideIndex = imgTargets.length;
