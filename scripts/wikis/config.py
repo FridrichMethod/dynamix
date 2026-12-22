@@ -431,4 +431,30 @@ COLLECTION_CATEGORIES = {
     "Category:Wave Test Songs": "Wave Test",
     "Category:Special songs": "Special",
 }
+# Song pages in a game's song category that the category page itself lists under "Non Collaboration Songs": the song is
+# also in that game, but not through a collaboration, so its page gets no "Collaboration: <game>" collection. Read on
+# 2026-12-21, the same on both wikis (Category:Arcaea Songs and Category:Paradigm:Reboot Songs as edited 2024-01-09,
+# Category:OverRapid Songs 2021-04-08, Category:RAVON Songs 2025-12-24). Page titles; the page "Re Construct" is the
+# song "Re_Construct".
+NON_COLLABORATION_SONGS = {
+    "Category:Arcaea Songs": {"Anökumene", "Cross†Soul", "Dement ~After Legend~", "PUPA", "Sakura Fubuki"},
+    "Category:OverRapid Songs": {"Dead Soul", "Hatsukoi Memories", "Hemisphere", "Nible", "Re Construct"},
+    "Category:Paradigm:Reboot Songs": {
+        "Anökumene",
+        "Black：Magnam",
+        "Class memories",
+        "Encore",
+        "OCCHOCO-REST-LESS",
+        "White：Revolve",
+    },
+    "Category:RAVON Songs": {
+        "CruX",
+        "Galaxia",
+        "Oracle",
+        "PARALLEL ADDRESS",
+        "PUPA",
+        "REconstruction",
+        "Worldwide RAVE-Attack!!",
+    },
+}
 REMOVED_CATEGORIES = re.compile(r"^Category:(?:Removed|Deleted|Delisted)\b", re.I)

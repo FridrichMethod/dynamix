@@ -109,8 +109,10 @@ def _add(values: list[str], items: Iterable[str]) -> None:
             values.append(item)
 
 
-def category_collections(categories: Iterable[str]) -> list[str]:
-    """Pack/event/collaboration names from original-game song categories (Universe categories ignored)."""
+def category_collections(categories: Iterable[str], page: str = "") -> list[str]:
+    """Pack/event/collaboration names from original-game song categories (Universe categories ignored) of the song page
+    titled ``page``: no collaboration name for a song the category's own page lists as none
+    (config.NON_COLLABORATION_SONGS)."""
     result: list[str] = []
     for category in categories:
         if classify._universe_category(category):
@@ -122,7 +124,8 @@ def category_collections(categories: Iterable[str]) -> list[str]:
         elif SUBMISSION_TRACK.match(category):
             _add(result, [f"Open Submission ({SUBMISSION_TRACK.match(category).group(1)})"])
         elif COLLAB_SONGS.match(category) and COLLAB_SONGS.match(category).group(1) not in NOT_COLLAB:
-            _add(result, [f"Collaboration: {COLLAB_SONGS.match(category).group(1)}"])
+            if page not in config.NON_COLLABORATION_SONGS.get(category, ()):
+                _add(result, [f"Collaboration: {COLLAB_SONGS.match(category).group(1)}"])
     return result
 
 
@@ -186,9 +189,8 @@ def build(inventories: Mapping[str, Inventory], ja_lists: Mapping[str, list[jawi
             if entry is None:
                 main = (originals or others or universe)[0].title
                 entry = entries[title] = SongEntry(key=title, title=main)
-            collections = category_collections(info.categories) + [
-                name for name in packages.get(title, []) if name not in category_collections(info.categories)
-            ]
+            collections = category_collections(info.categories, title)
+            _add(collections, packages.get(title, []))
             per_wiki.setdefault(title, {})[key] = {
                 "original": originals,
                 "universe": universe,

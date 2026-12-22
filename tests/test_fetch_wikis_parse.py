@@ -1787,6 +1787,30 @@ class SmallHelperTests(unittest.TestCase):
             ["Event", "Open Submission (Gold)", "Collaboration: RAVON"],
         )
 
+    def test_non_collaboration_songs_get_no_collaboration_collection(self) -> None:
+        """A game's song category also holds songs its page lists under "Non Collaboration Songs"
+        (config.NON_COLLABORATION_SONGS): only that game's label is left out, other collections stay."""
+        pages = {}
+        for title, categories in (
+            ("Sakura Fubuki", ["Category:Event songs", "Category:Arcaea Songs"]),
+            ("Essence of Twilight", ["Category:Collaboration Songs", "Category:Arcaea Songs"]),
+            ("Oracle", ["Category:Arcaea Songs", "Category:RAVON Songs"]),
+        ):
+            page = _song_page(title, title + ".png")
+            pages[title] = dict(page, categories=[{"title": category} for category in categories])
+        inventories = {
+            source.key: discover.Inventory(source, "", "", pages=pages) for source in (config.MIRAHEZE, config.FANDOM)
+        }
+        index = songindex.build(inventories, {})
+        self.assertEqual(
+            {title: index.lookup(title).collections for title in pages},
+            {
+                "Sakura Fubuki": ["Event"],
+                "Essence of Twilight": ["Collaboration", "Collaboration: Arcaea"],
+                "Oracle": ["Collaboration: Arcaea"],
+            },
+        )
+
 
 def _song_page(title: str, imgsuffix: str, gallery: str = "", extra: str = "") -> dict:
     text = f"{{{{Song\n|Artist = Composer of {title}\n|Imgsuffix = {imgsuffix}\n}}}}\n"
