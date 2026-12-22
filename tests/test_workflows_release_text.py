@@ -150,7 +150,7 @@ HEADER_REQUIRED = (
     "on main",
     "Tests workflow",
     "fails closed",
-    "gh workflow run pages.yml --ref v1.2.0",
+    "gh workflow run pages.yml --ref v1.3.0",
     "v*",
     "without leading zeros",
     "Every run, a release run, a re-run of one and a dispatch alike, first looks up the tag's GitHub Release",
