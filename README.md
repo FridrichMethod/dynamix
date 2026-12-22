@@ -101,8 +101,8 @@ Song index of 2026-12-22. Latest acquisition per family (manifest `fetched_at`):
 | --- | --- |
 | Sources | 104 registered: 65 available, 5 partially available, 1 temporarily unavailable, 4 manual access, 15 metadata only, 14 excluded |
 | Discovery snapshots | 93 complete, 11 incomplete, 0 without a snapshot |
-| Candidates | 10,397: 7,240 downloaded, 33 duplicate bytes, 2,992 excluded, 7 failed, 35 blocked, 90 pending |
-| Most frequent exclusion reasons | `person_photo` 891, `video_placeholder` 572, `universe_only` 460, `game_ui` 311, `animated_capture` 288 |
+| Candidates | 10,397: 7,240 downloaded, 34 duplicate bytes, 2,991 excluded, 7 failed, 35 blocked, 90 pending |
+| Most frequent exclusion reasons | `person_photo` 891, `video_placeholder` 572, `universe_only` 463, `game_ui` 311, `animated_capture` 288 |
 | Pending candidates (not decided yet) | 90 |
 | Asset records (one per source and file) | 7,252 |
 | Unique files (distinct SHA-256) | 3,860 |

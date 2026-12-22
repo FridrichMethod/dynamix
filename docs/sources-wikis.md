@@ -113,12 +113,12 @@ Family `wikis`: 4 sources; latest acquisition (manifest `fetched_at`) 2026-12-22
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `wikis:atwiki-ja` | `metadata_only` | incomplete | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `wikis:fandom` | `available` | complete | 4,958 | 3,361 | 13 | 1,558 | 1 | 0 | 25 | 3,367 | 4 |
-| `wikis:miraheze` | `available` | complete | 4,649 | 3,442 | 13 | 1,167 | 0 | 0 | 27 | 3,448 | 3,437 |
+| `wikis:miraheze` | `available` | complete | 4,649 | 3,442 | 14 | 1,166 | 0 | 0 | 27 | 3,448 | 3,437 |
 | `wikis:rhythmgame-ja` | `metadata_only` | incomplete | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Catalog entries held by two or more sources of this family (the same bytes: one entry with several source records): 3,363.
 
-Exclusion reasons in this family: `person_photo` 881, `video_placeholder` 569, `universe_only` 452, `game_ui` 298, `animated_capture` 288, `site_ui` 145, `out_of_scope_other` 40, `external_release_art` 24, `not_dynamix` 22, `fanart` 2, `redirect_or_alias` 2, `upscaled` 2.
+Exclusion reasons in this family: `person_photo` 881, `video_placeholder` 569, `universe_only` 455, `game_ui` 298, `animated_capture` 288, `site_ui` 141, `out_of_scope_other` 40, `external_release_art` 24, `not_dynamix` 22, `fanart` 2, `redirect_or_alias` 2, `upscaled` 2.
 
 <!-- STATS:END -->
 

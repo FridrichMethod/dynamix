@@ -1712,6 +1712,36 @@
       "evidence": "visual_inspection: composite banner made for the Miraheze main page: the Hemisphere earth artwork with two characters over it"
     },
     {
+      "title": "File:DynamixUV-December-11-2026-Reku.jpg",
+      "sha1": [
+        "9de39129f56c9e8af1a5fc4739bac64a5a6f879e"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: 'REKU MOCHIZUKI' announcement of six songs (Vibrant Ray, Broken Fruitz, Deifixa, C4N'T CTRL, Ops Limone -FINAL EX-, EUPHORIC ENERZY -XD-) with the planet emblem of Dynamix Universe (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the planet emblem of Dynamix Universe, and six songs that the wiki lists only for that game"
+    },
+    {
+      "title": "File:DynamixUV-December-13-2026-Ophren-VII-1.jpg",
+      "sha1": [
+        "a6c14d1483c001694a40d8f70ace117163a4db1e"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: 'NEW SONGS / Ophren VII' announcement (Rock This Town, Stella_teller.exe, リゼリア, Fantasia Sonata Ghost Concerto) with the DYNAMIX UNIVERSE logo (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: DYNAMIX UNIVERSE logo"
+    },
+    {
+      "title": "File:DynamixUV-December-13-2026-Ophren-VII-2.jpg",
+      "sha1": [
+        "b4be2f521028feb5e63fd03f6ed766911bdabdc7"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: 'NEW SONGS / Ophren VII' announcement (ULTRA GIGA, 妹, Pythius ~Disgust upon the truth~, neurodiverse) with the DYNAMIX UNIVERSE logo (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: DYNAMIX UNIVERSE logo"
+    },
+    {
       "title": "File:DynamixUV-July-31-2026-Mallowara-Free-Update-1.jpg",
       "sha1": [
         "b5eef307e199d60e9d94f2fb9041411b077522ee"
@@ -5115,8 +5145,13 @@
       "sha1": [
         "0630a20f2072612c8bb2aeaad086c61e8486609b"
       ],
-      "role": "site_ui",
-      "evidence": "visual_inspection: character illustration without text; its name 'Site-light-Background' is that of a page background for a wiki theme, and no page embeds it (reviewed 2026-12-22)"
+      "role": "song_art",
+      "evidence": "visual_inspection: the cover of to soar, byte-identical to File:ToSoarDynamix.png (same SHA-1), uploaded a second time under the name of a page background (reviewed 2026-12-22)",
+      "game": "dynamix",
+      "game_evidence": "visual_inspection: the same bytes as File:ToSoarDynamix.png, the cover of the original-game song to soar",
+      "songs": [
+        "to soar"
+      ]
     },
     {
       "title": "File:Sleepless-Raw.png",

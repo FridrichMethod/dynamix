@@ -413,7 +413,7 @@
       },
       "wikis:atwiki-ja": {
         "path": "data/discovery/atwiki-ja.json",
-        "finished_at": "2026-12-22T08:07:20Z"
+        "finished_at": "2026-12-22T08:26:08Z"
       },
       "wikis:fandom": {
         "path": "data/discovery/fandom.json",
@@ -425,7 +425,7 @@
       },
       "wikis:rhythmgame-ja": {
         "path": "data/discovery/rhythmgame-ja.json",
-        "finished_at": "2026-12-22T08:07:21Z"
+        "finished_at": "2026-12-22T08:26:09Z"
       }
     },
     "thumbs": "data/thumbs.json"
@@ -3296,8 +3296,8 @@
         "candidates": 4649,
         "by_disposition": {
           "downloaded": 3442,
-          "duplicate_bytes": 13,
-          "excluded": 1167,
+          "duplicate_bytes": 14,
+          "excluded": 1166,
           "failed": 0,
           "blocked": 0,
           "pending": 27
@@ -3311,8 +3311,8 @@
           "out_of_scope_other": 21,
           "person_photo": 444,
           "redirect_or_alias": 1,
-          "site_ui": 97,
-          "universe_only": 286,
+          "site_ui": 93,
+          "universe_only": 289,
           "upscaled": 1
         },
         "asset_records": 3448,
@@ -3351,18 +3351,18 @@
     "total": 10397,
     "by_disposition": {
       "downloaded": 7240,
-      "duplicate_bytes": 33,
-      "excluded": 2992,
+      "duplicate_bytes": 34,
+      "excluded": 2991,
       "failed": 7,
       "blocked": 35,
       "pending": 90
     },
     "by_exclusion_reason": {
-      "universe_only": 460,
+      "universe_only": 463,
       "not_dynamix": 45,
       "animated_capture": 288,
       "person_photo": 891,
-      "site_ui": 185,
+      "site_ui": 181,
       "game_ui": 311,
       "video_placeholder": 572,
       "external_release_art": 42,
@@ -3373,10 +3373,10 @@
       "out_of_scope_other": 186
     },
     "by_game": {
-      "dynamix": 7946,
-      "dynamix_universe": 460,
+      "dynamix": 7947,
+      "dynamix_universe": 463,
       "mixed": 136,
-      "unknown": 1809,
+      "unknown": 1805,
       "not_dynamix": 46
     }
   },

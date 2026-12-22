@@ -38154,8 +38154,10 @@
       "file_url": "https://static.wikitide.net/dynamixwiki/7/70/DynamixUV-December-11-2026-Reku.jpg",
       "title": "DynamixUV-December-11-2026-Reku",
       "role": null,
-      "game": "unknown",
-      "game_evidence": [],
+      "game": "dynamix_universe",
+      "game_evidence": [
+        "archivist review (File:DynamixUV-December-11-2026-Reku.jpg): visual_inspection: the planet emblem of Dynamix Universe, and six songs that the wiki lists only for that game"
+      ],
       "source_reported": {
         "url": "https://static.wikitide.net/dynamixwiki/7/70/DynamixUV-December-11-2026-Reku.jpg",
         "mime": "image/jpeg",
@@ -38167,8 +38169,8 @@
         "revision": null
       },
       "disposition": "excluded",
-      "reason": "site_ui: wiki interface image",
-      "notes": "role evidence: site_ui <- https://dynamix.miraheze.org/wiki/Main_Page (embedded; page game: none (no game evidence on the page); not referenced directly in the page text (transcluded or template-built)); site_ui <- https://dynamix.miraheze.org/wiki/Template:MainPageBanner (embedded in template); site_ui <- https://dynamix.miraheze.org/wiki/Template:Main_Page (embedded in template)"
+      "reason": "universe_only: archivist review (File:DynamixUV-December-11-2026-Reku.jpg): visual_inspection: 'REKU MOCHIZUKI' announcement of six songs (Vibrant Ray, Broken Fruitz, Deifixa, C4N'T CTRL, Ops Limone -FINAL EX-, EUPHORIC ENERZY -XD-) with the planet emblem of Dynamix Universe (reviewed 2026-12-22)",
+      "notes": "role evidence: universe_only <- archivist review (File:DynamixUV-December-11-2026-Reku.jpg): visual_inspection: 'REKU MOCHIZUKI' announcement of six songs (Vibrant Ray, Broken Fruitz, Deifixa, C4N'T CTRL, Ops Limone -FINAL EX-, EUPHORIC ENERZY -XD-) with the planet emblem of Dynamix Universe (reviewed 2026-12-22); site_ui <- https://dynamix.miraheze.org/wiki/Main_Page (embedded; page game: none (no game evidence on the page); not referenced directly in the page text (transcluded or template-built)); site_ui <- https://dynamix.miraheze.org/wiki/Template:MainPageBanner (embedded in template); site_ui <- https://dynamix.miraheze.org/wiki/Template:Main_Page (embedded in template)"
     },
     {
       "id": "wikis:miraheze:File:DynamixUV-December-13-2026-Ophren-VII-1.jpg",
@@ -38178,8 +38180,10 @@
       "file_url": "https://static.wikitide.net/dynamixwiki/1/1a/DynamixUV-December-13-2026-Ophren-VII-1.jpg",
       "title": "DynamixUV-December-13-2026-Ophren-VII-1",
       "role": null,
-      "game": "unknown",
-      "game_evidence": [],
+      "game": "dynamix_universe",
+      "game_evidence": [
+        "archivist review (File:DynamixUV-December-13-2026-Ophren-VII-1.jpg): visual_inspection: DYNAMIX UNIVERSE logo"
+      ],
       "source_reported": {
         "url": "https://static.wikitide.net/dynamixwiki/1/1a/DynamixUV-December-13-2026-Ophren-VII-1.jpg",
         "mime": "image/jpeg",
@@ -38191,8 +38195,8 @@
         "revision": null
       },
       "disposition": "excluded",
-      "reason": "site_ui: wiki interface image",
-      "notes": "role evidence: site_ui <- https://dynamix.miraheze.org/wiki/Main_Page (embedded; page game: none (no game evidence on the page); not referenced directly in the page text (transcluded or template-built)); site_ui <- https://dynamix.miraheze.org/wiki/Template:MainPageBanner (embedded in template); site_ui <- https://dynamix.miraheze.org/wiki/Template:Main_Page (embedded in template)"
+      "reason": "universe_only: archivist review (File:DynamixUV-December-13-2026-Ophren-VII-1.jpg): visual_inspection: 'NEW SONGS / Ophren VII' announcement (Rock This Town, Stella_teller.exe, リゼリア, Fantasia Sonata Ghost Concerto) with the DYNAMIX UNIVERSE logo (reviewed 2026-12-22)",
+      "notes": "role evidence: universe_only <- archivist review (File:DynamixUV-December-13-2026-Ophren-VII-1.jpg): visual_inspection: 'NEW SONGS / Ophren VII' announcement (Rock This Town, Stella_teller.exe, リゼリア, Fantasia Sonata Ghost Concerto) with the DYNAMIX UNIVERSE logo (reviewed 2026-12-22); site_ui <- https://dynamix.miraheze.org/wiki/Main_Page (embedded; page game: none (no game evidence on the page); not referenced directly in the page text (transcluded or template-built)); site_ui <- https://dynamix.miraheze.org/wiki/Template:MainPageBanner (embedded in template); site_ui <- https://dynamix.miraheze.org/wiki/Template:Main_Page (embedded in template)"
     },
     {
       "id": "wikis:miraheze:File:DynamixUV-December-13-2026-Ophren-VII-2.jpg",
@@ -38202,8 +38206,10 @@
       "file_url": "https://static.wikitide.net/dynamixwiki/2/25/DynamixUV-December-13-2026-Ophren-VII-2.jpg",
       "title": "DynamixUV-December-13-2026-Ophren-VII-2",
       "role": null,
-      "game": "unknown",
-      "game_evidence": [],
+      "game": "dynamix_universe",
+      "game_evidence": [
+        "archivist review (File:DynamixUV-December-13-2026-Ophren-VII-2.jpg): visual_inspection: DYNAMIX UNIVERSE logo"
+      ],
       "source_reported": {
         "url": "https://static.wikitide.net/dynamixwiki/2/25/DynamixUV-December-13-2026-Ophren-VII-2.jpg",
         "mime": "image/jpeg",
@@ -38215,8 +38221,8 @@
         "revision": null
       },
       "disposition": "excluded",
-      "reason": "site_ui: wiki interface image",
-      "notes": "role evidence: site_ui <- https://dynamix.miraheze.org/wiki/Main_Page (embedded; page game: none (no game evidence on the page); not referenced directly in the page text (transcluded or template-built)); site_ui <- https://dynamix.miraheze.org/wiki/Template:MainPageBanner (embedded in template); site_ui <- https://dynamix.miraheze.org/wiki/Template:Main_Page (embedded in template)"
+      "reason": "universe_only: archivist review (File:DynamixUV-December-13-2026-Ophren-VII-2.jpg): visual_inspection: 'NEW SONGS / Ophren VII' announcement (ULTRA GIGA, 妹, Pythius ~Disgust upon the truth~, neurodiverse) with the DYNAMIX UNIVERSE logo (reviewed 2026-12-22)",
+      "notes": "role evidence: universe_only <- archivist review (File:DynamixUV-December-13-2026-Ophren-VII-2.jpg): visual_inspection: 'NEW SONGS / Ophren VII' announcement (ULTRA GIGA, 妹, Pythius ~Disgust upon the truth~, neurodiverse) with the DYNAMIX UNIVERSE logo (reviewed 2026-12-22); site_ui <- https://dynamix.miraheze.org/wiki/Main_Page (embedded; page game: none (no game evidence on the page); not referenced directly in the page text (transcluded or template-built)); site_ui <- https://dynamix.miraheze.org/wiki/Template:MainPageBanner (embedded in template); site_ui <- https://dynamix.miraheze.org/wiki/Template:Main_Page (embedded in template)"
     },
     {
       "id": "wikis:miraheze:File:DynamixUV-July-31-2026-Mallowara-Free-Update-1.jpg",
@@ -49559,7 +49565,7 @@
         "revision": null
       },
       "disposition": "excluded",
-      "reason": "external_release_art: cover art of an external music release",
+      "reason": "external_release_art: cover art of a separate release, not the game's own cover",
       "notes": "role evidence: external_release_art <- https://dynamix.miraheze.org/wiki/WHIRLWIND (gallery; section Gallery, caption 'WHIRLWIND \"Extra\" Artwork in PABAT! 2017', artwork of the song's release for PABAT! 2017 (an external release event)); external_release_art <- https://dynamixc4cat.fandom.com/wiki/WHIRLWIND (gallery; section Gallery, caption 'WHIRLWIND \"Extra\" Artwork in PABAT! 2017', artwork of the song's release for PABAT! 2017 (an external release event))"
     },
     {
@@ -49586,7 +49592,7 @@
         "revision": null
       },
       "disposition": "excluded",
-      "reason": "external_release_art: cover art of an external music release",
+      "reason": "external_release_art: cover art of a separate release, not the game's own cover",
       "notes": "role evidence: external_release_art <- https://dynamix.miraheze.org/wiki/WHIRLWIND (gallery; section Gallery, caption 'WHIRLWIND \"Hard\" Artwork in PABAT! 2017', artwork of the song's release for PABAT! 2017 (an external release event)); external_release_art <- https://dynamixc4cat.fandom.com/wiki/WHIRLWIND (gallery; section Gallery, caption 'WHIRLWIND \"Hard\" Artwork in PABAT! 2017', artwork of the song's release for PABAT! 2017 (an external release event))"
     },
     {
@@ -49613,7 +49619,7 @@
         "revision": null
       },
       "disposition": "excluded",
-      "reason": "external_release_art: cover art of an external music release",
+      "reason": "external_release_art: cover art of a separate release, not the game's own cover",
       "notes": "role evidence: external_release_art <- https://dynamix.miraheze.org/wiki/WHIRLWIND (gallery; section Gallery, caption 'WHIRLWIND \"Normal\" Artwork in PABAT! 2017', artwork of the song's release for PABAT! 2017 (an external release event)); external_release_art <- https://dynamixc4cat.fandom.com/wiki/WHIRLWIND (gallery; section Gallery, caption 'WHIRLWIND \"Normal\" Artwork in PABAT! 2017', artwork of the song's release for PABAT! 2017 (an external release event))"
     },
     {
@@ -49640,7 +49646,7 @@
         "revision": null
       },
       "disposition": "excluded",
-      "reason": "external_release_art: cover art of an external music release",
+      "reason": "external_release_art: cover art of a separate release, not the game's own cover",
       "notes": "role evidence: external_release_art <- https://dynamix.miraheze.org/wiki/WHIRLWIND (gallery; section Gallery, caption 'WHIRLWIND \"Superhard\" Artwork in PABAT! 2017', artwork of the song's release for PABAT! 2017 (an external release event)); external_release_art <- https://dynamixc4cat.fandom.com/wiki/WHIRLWIND (gallery; section Gallery, caption 'WHIRLWIND \"Superhard\" Artwork in PABAT! 2017', artwork of the song's release for PABAT! 2017 (an external release event))"
     },
     {
@@ -56284,7 +56290,7 @@
         "revision": null
       },
       "disposition": "excluded",
-      "reason": "external_release_art: cover art of an external music release",
+      "reason": "external_release_art: cover art of a separate release, not the game's own cover",
       "notes": "role evidence: external_release_art <- https://dynamix.miraheze.org/wiki/Gallium_Arsenide (gallery; section Gallery, caption 'Cover Art from Circle 2: Light Evolved Diodes - Z2O Sound Album'); external_release_art <- https://dynamix.miraheze.org/wiki/Gallium_Nitride (gallery; section Gallery, caption 'Cover Art from Circle 2: Light Evolved Diodes - Z2O Sound Album'); external_release_art <- https://dynamix.miraheze.org/wiki/Gallium_Phosphide (gallery; section Gallery, caption 'Cover Art from Circle 2: Light Evolved Diodes - Z2O Sound Album'); external_release_art <- https://dynamixc4cat.fandom.com/wiki/Gallium_Arsenide (gallery; section Gallery, caption 'Cover Art from Circle 2: Light Evolved Diodes - Z2O Sound Album'); external_release_art <- https://dynamixc4cat.fandom.com/wiki/Gallium_Nitride (gallery; section Gallery, caption 'Cover Art from Circle 2: Light Evolved Diodes - Z2O Sound Album'); external_release_art <- https://dynamixc4cat.fandom.com/wiki/Gallium_Phosphide (gallery; section Gallery, caption 'Cover Art from Circle 2: Light Evolved Diodes - Z2O Sound Album')"
     },
     {
@@ -78226,7 +78232,7 @@
         "revision": null
       },
       "disposition": "excluded",
-      "reason": "external_release_art: cover art of an external music release",
+      "reason": "external_release_art: cover art of a separate release, not the game's own cover",
       "notes": "role evidence: external_release_art <- https://dynamix.miraheze.org/wiki/Laivisca (gallery; section Gallery, caption \"Laivisca's Album Cover\"); external_release_art <- https://dynamixc4cat.fandom.com/wiki/Laivisca (gallery; section Gallery, caption \"Laivisca's Album Cover\")"
     },
     {
@@ -116554,7 +116560,7 @@
         "revision": null
       },
       "disposition": "excluded",
-      "reason": "external_release_art: cover art of an external music release",
+      "reason": "external_release_art: cover art of a separate release, not the game's own cover",
       "notes": "role evidence: external_release_art <- https://dynamix.miraheze.org/wiki/Reef_Hideout (gallery; section Gallery, caption 'Reef Hidout \"Single\" Jacket'); external_release_art <- https://dynamixc4cat.fandom.com/wiki/Reef_Hideout (gallery; section Gallery, caption 'Reef Hidout \"Single\" Jacket')"
     },
     {
@@ -126696,9 +126702,11 @@
       "page_url": "https://dynamix.miraheze.org/wiki/File:Site-light-Background.png",
       "file_url": "https://static.wikitide.net/dynamixwiki/2/29/Site-light-Background.png",
       "title": "Site-light-Background",
-      "role": null,
-      "game": "unknown",
-      "game_evidence": [],
+      "role": "song_art",
+      "game": "dynamix",
+      "game_evidence": [
+        "archivist review (File:Site-light-Background.png): visual_inspection: the same bytes as File:ToSoarDynamix.png, the cover of the original-game song to soar"
+      ],
       "source_reported": {
         "url": "https://static.wikitide.net/dynamixwiki/2/29/Site-light-Background.png",
         "mime": "image/png",
@@ -126709,9 +126717,21 @@
         "timestamp": "2026-10-17T08:40:30Z",
         "revision": null
       },
-      "disposition": "excluded",
-      "reason": "site_ui: archivist review (File:Site-light-Background.png): visual_inspection: character illustration without text; its name 'Site-light-Background' is that of a page background for a wiki theme, and no page embeds it (reviewed 2026-12-22)",
-      "notes": "role evidence: site_ui <- archivist review (File:Site-light-Background.png): visual_inspection: character illustration without text; its name 'Site-light-Background' is that of a page background for a wiki theme, and no page embeds it (reviewed 2026-12-22)"
+      "disposition": "duplicate_bytes",
+      "reason": "identical SHA-256 to wikis:miraheze:File:ToSoarDynamix.png (already archived)",
+      "asset_id": "wikis:miraheze:2de15fd82617dbda",
+      "song_titles": [
+        "to soar"
+      ],
+      "composers": [
+        "Aoi with mAoA9"
+      ],
+      "collections": [
+        "Event",
+        "Open Submission (Gold)",
+        "Open Submission"
+      ],
+      "notes": "role evidence: song_art <- archivist review (File:Site-light-Background.png): visual_inspection: the cover of to soar, byte-identical to File:ToSoarDynamix.png (same SHA-1), uploaded a second time under the name of a page background (reviewed 2026-12-22)"
     },
     {
       "id": "wikis:miraheze:File:Site-logo-UV.png",
@@ -129211,7 +129231,7 @@
         "revision": null
       },
       "disposition": "excluded",
-      "reason": "external_release_art: cover art of an external music release",
+      "reason": "external_release_art: cover art of a separate release, not the game's own cover",
       "notes": "role evidence: external_release_art <- https://dynamix.miraheze.org/wiki/Persephone (gallery; section Gallery, caption 'Persephone Hachi Hachi cover art')"
     },
     {

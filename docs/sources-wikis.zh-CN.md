@@ -113,12 +113,12 @@ wiki 的文件命名空间远不止美术：还有个人资料照片、界面图
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `wikis:atwiki-ja` | `metadata_only` | 不完整 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `wikis:fandom` | `available` | 完整 | 4,958 | 3,361 | 13 | 1,558 | 1 | 0 | 25 | 3,367 | 4 |
-| `wikis:miraheze` | `available` | 完整 | 4,649 | 3,442 | 13 | 1,167 | 0 | 0 | 27 | 3,448 | 3,437 |
+| `wikis:miraheze` | `available` | 完整 | 4,649 | 3,442 | 14 | 1,166 | 0 | 0 | 27 | 3,448 | 3,437 |
 | `wikis:rhythmgame-ja` | `metadata_only` | 不完整 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 由本类别两个或更多来源持有的目录条目（相同字节：一个条目带多条来源记录）：3,363。
 
-本类别的排除原因：`person_photo` 881，`video_placeholder` 569，`universe_only` 452，`game_ui` 298，`animated_capture` 288，`site_ui` 145，`out_of_scope_other` 40，`external_release_art` 24，`not_dynamix` 22，`fanart` 2，`redirect_or_alias` 2，`upscaled` 2。
+本类别的排除原因：`person_photo` 881，`video_placeholder` 569，`universe_only` 455，`game_ui` 298，`animated_capture` 288，`site_ui` 141，`out_of_scope_other` 40，`external_release_art` 24，`not_dynamix` 22，`fanart` 2，`redirect_or_alias` 2，`upscaled` 2。
 
 <!-- STATS:END -->
 
