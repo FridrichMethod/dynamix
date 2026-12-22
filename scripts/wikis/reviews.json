@@ -141,6 +141,19 @@
       "evidence": "visual_inspection: artist logo 'UNI CODE' posted in a talk comment about artists"
     },
     {
+      "title": "File:16383 BGA full size picture.png",
+      "sha1": [
+        "ddc2982d1214b5c085d7a1143994dc0b077073d5"
+      ],
+      "role": "background",
+      "evidence": "visual_inspection: the pixel-art world map of the song's background animation, with a blank box in the middle; not a capture of the game screen (reviewed 2026-12-21)",
+      "game": "dynamix",
+      "game_evidence": "visual_inspection: the background animation of the original-game song 16383; Fandom upload 2018-06-08 precedes the wiki's first Universe-named upload (2023-08-18)",
+      "songs": [
+        "16383"
+      ]
+    },
+    {
       "title": "File:1st Comeback in Nov 2019.jpg",
       "sha1": [
         "030c4d8742353943836fffc2c0be0a7775319f8b",
@@ -954,6 +967,17 @@
       ]
     },
     {
+      "title": "File:Christmas Event 2017.jpg",
+      "sha1": [
+        "22207008f6642dfab6926ac4371d9f9b6fabba8a",
+        "b9d2d335e4b82067878bf40035bdfd0d25fabc77"
+      ],
+      "role": "promotional",
+      "evidence": "visual_inspection: 'DynAMIX Christmas Special' event card: 'Xmas Little D & Parts' and '+50% Frag' beside a character illustration; an event poster, not the character's own artwork; no song and no chart difficulty levels (reviewed 2026-12-21)",
+      "game": "dynamix",
+      "game_evidence": "visual_inspection: original-game DynAMIX wordmark on an original-game announcement; Fandom upload 2021-01-02 precedes the wiki's first Universe-named upload (2023-08-18)"
+    },
+    {
       "title": "File:Christmas Special Event 2017 1.jpg",
       "sha1": [
         "5ec386e88131dbd828791176788a19c3f8fcb31a",
@@ -1001,6 +1025,17 @@
       "songs": [
         "Chrysoberyl"
       ]
+    },
+    {
+      "title": "File:Class 11 XRAY-II Upcoming.jpg",
+      "sha1": [
+        "0be6ea4789e4be450f1e96f5f754567495f59378",
+        "edeeea202c62d439a82cfd2dce8ec6642cee12cc"
+      ],
+      "role": "reference",
+      "evidence": "visual_inspection: 'Class11 XRAY-II', 'COMING SOON', 'Class 1-11 Wave Test' announcement card; an informational graphic, not a capture of the game screen (reviewed 2026-12-21)",
+      "game": "dynamix",
+      "game_evidence": "visual_inspection: the class badge and the Dynamix icon of the original game's Wave Test; Fandom upload 2017-08-18 precedes the wiki's first Universe-named upload (2023-08-18)"
     },
     {
       "title": "File:Cle4r he4rt 1.png",
@@ -3238,6 +3273,20 @@
       ]
     },
     {
+      "title": "File:Go Escape(OBB).jpg",
+      "sha1": [
+        "7abe4a6a84ef67fd870bb465bffbcb3718fbec09",
+        "fda2d7e0829d23e5b365cb3720967d0630581a61"
+      ],
+      "role": "song_art",
+      "evidence": "visual_inspection: a clean cover picture without game interface: a duckling running, with a two-line Chinese slogan; the page captions it '0.8 beta cover' (reviewed 2026-12-21)",
+      "game": "dynamix",
+      "game_evidence": "visual_inspection: shown on the page of the original-game song Go Escape as its beta cover; Fandom upload 2016-11-23 precedes the wiki's first Universe-named upload (2023-08-18)",
+      "songs": [
+        "Go Escape"
+      ]
+    },
+    {
       "title": "File:GoemonDynamix.png",
       "sha1": [
         "1b2475fa7b4ee2a08f77052282608634e30d013e",
@@ -3830,6 +3879,17 @@
       ]
     },
     {
+      "title": "File:Lunar New Year Event 2018.jpg",
+      "sha1": [
+        "35031abdb46c9b8cea5437dc22b7b4e95e1dda61",
+        "bff40f1cbe0d4d35346f16206e6cac21a53743aa"
+      ],
+      "role": "promotional",
+      "evidence": "visual_inspection: 'DynAMIX Lunar New Year Special' card, the same upload as File:Lunar New Year special.jpg: 'Lion Dance D' and a 'New Giga Chart' tile without song title or level marks; no chart difficulty levels and no list of songs: promotional under the amended coordinator decision of 2026-10-10 (reviewed 2026-12-21)",
+      "game": "dynamix",
+      "game_evidence": "visual_inspection: original-game DynAMIX wordmark on an original-game announcement; Fandom upload 2021-01-02 precedes the wiki's first Universe-named upload (2023-08-18)"
+    },
+    {
       "title": "File:Lunar New Year special.jpg",
       "sha1": [
         "35031abdb46c9b8cea5437dc22b7b4e95e1dda61",
@@ -3839,6 +3899,19 @@
       "evidence": "visual_inspection: 'DynAMIX Lunar New Year Special' card: Lion Dance D and a 'New Giga Chart' tile without song title or level marks; no chart difficulty levels and not a lineup card printing several titled jackets: promotional under the amended coordinator decision of 2026-10-10",
       "game": "dynamix",
       "game_evidence": "visual_inspection: original-game DynAMIX wordmark / original-game announcement; Fandom upload 2018-02-16 precedes the wiki's first Universe-named upload (2023-08-18)"
+    },
+    {
+      "title": "File:Lunar arrow.png",
+      "sha1": [
+        "c371e85cfb9166dc44e2c3ca7d4e040a5e4598a4"
+      ],
+      "role": "song_art",
+      "evidence": "visual_inspection: a clean cover illustration without game interface: the archer of the Lunar Arrow cover with a red bow, the early version that the page captions '0.08 beta cover' (reviewed 2026-12-21)",
+      "game": "dynamix",
+      "game_evidence": "visual_inspection: the same picture as the cover of the original-game song Lunar Arrow in other colors; Fandom upload 2015-01-09 precedes the wiki's first Universe-named upload (2023-08-18)",
+      "songs": [
+        "Lunar Arrow"
+      ]
     },
     {
       "title": "File:MallowaraButton.png",
@@ -4958,6 +5031,17 @@
       "game_evidence": "visual_inspection: no Dynamix content; text meme \"THE ONLY THING I'M BETTER AT THAN YOU is telling myself I suck.\""
     },
     {
+      "title": "File:Summer Event 2018 Banner.png",
+      "sha1": [
+        "8253b68c08bd80eb56cad9f4e31ddaf457d05b98",
+        "a7c77bfe270e66e913c92d044ebf372e5d5aac39"
+      ],
+      "role": "promotional",
+      "evidence": "visual_inspection: 'DYNAMIX SUMMER' event banner: two characters in summer outfits and four small theme-part tiles; an event banner, not a part's own artwork; no song and no chart difficulty levels (reviewed 2026-12-21)",
+      "game": "dynamix",
+      "game_evidence": "visual_inspection: 'DYNAMIX SUMMER' lettering on an event banner of the original game; Fandom upload 2021-01-02 precedes the wiki's first Universe-named upload (2023-08-18)"
+    },
+    {
       "title": "File:T.jpg",
       "sha1": [
         "80e973bc6a8333f50ecd920452507cbe6f32640f",
@@ -5270,6 +5354,28 @@
       ],
       "role": "out_of_scope_other",
       "evidence": "visual_inspection: avatar-style illustration (400x400 naming) of a fox-like creature with headphones; no Dynamix context"
+    },
+    {
+      "title": "File:Wave Test 1 Schedule.jpg",
+      "sha1": [
+        "77387d369e6333575049e36a7b31463fe8419900",
+        "b99582c0b9f7c02adc7aff8bea277f8b5d6fff5b"
+      ],
+      "role": "reference",
+      "evidence": "visual_inspection: 'DynAMIX Wave Test Schedule' announcement: nine class badges with their dates; an informational graphic, not a capture of the game screen (reviewed 2026-12-21)",
+      "game": "dynamix",
+      "game_evidence": "visual_inspection: original-game DynAMIX wordmark on an original-game announcement; Fandom upload 2017-08-16 precedes the wiki's first Universe-named upload (2023-08-18)"
+    },
+    {
+      "title": "File:Wave Test 1 Stage.jpg",
+      "sha1": [
+        "4b8bd13ff0243eb8650d30e57d90be2d7ed8a9e2",
+        "84b7e8079029b52dda6dd6d2cc0e73de7800ebfc"
+      ],
+      "role": "reference",
+      "evidence": "visual_inspection: 'DynAMIX Wave Test Stages' announcement: five class badges as a ladder; an informational graphic, not a capture of the game screen (reviewed 2026-12-21)",
+      "game": "dynamix",
+      "game_evidence": "visual_inspection: original-game DynAMIX wordmark on an original-game announcement; Fandom upload 2017-08-16 precedes the wiki's first Universe-named upload (2023-08-18)"
     },
     {
       "title": "File:WaveTest10-0.png",
