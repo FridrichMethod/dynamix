@@ -68,7 +68,7 @@ python3 -I -m http.server 8765 --bind 127.0.0.1
 
 ### Wiki 副本：Miraheze 与 Fandom
 
-当前的 Miraheze 英文 wiki 以相同的文件名从旧 Fandom wiki 导入了文件。两者作为独立来源分别存档，各有自己的记录。请求 Fandom 文件时带上 `format=original`，否则它的 CDN 会返回转换后的 WebP。在 `data/sources/wikis.json` 记录的获取中，除一个文件名外，两个 wiki 都有的每个已接受文件名，Fandom 返回的这些字节都与 Miraheze 上同名文件完全相同，包括 Fandom API 为上传文件记录了另一个 SHA-1 和字节数的文件；这种差异会被记录，其原因没有得到确认，两个副本都不被说成是 Fandom 所记录的上传文件。剩下的那个文件名，Fandom 返回的字节与两个 wiki 记录的上传文件不同，因此这条 Fandom 记录标为平台转换（`transformed: true`），并作为单独的文件保留。多个来源中字节完全相同的文件合并为一个目录条目，列出所有来源记录，网站也只暂存一份。详细说明以及两个或更多 wiki 来源持有的目录条目的生成数量见 [docs/sources-wikis.zh-CN.md](docs/sources-wikis.zh-CN.md)。
+当前的 Miraheze 英文 wiki 以相同的文件名从旧 Fandom wiki 导入了文件。两者作为独立来源分别存档，各有自己的记录。请求 Fandom 文件时带上 `format=original`，否则它的 CDN 会返回转换后的 WebP。在 `data/sources/wikis.json` 记录的获取中，除少数几个文件名外，两个 wiki 都有的已接受文件名，Fandom 返回的这些字节都与 Miraheze 上同名文件完全相同，包括 Fandom API 为上传文件记录了另一个 SHA-1 和字节数的文件；这种差异会被记录，其原因没有得到确认，两个副本都不被说成是 Fandom 所记录的上传文件。其余 Fandom 文件作为单独的文件保留；如果 Fandom 返回的字节与两个 wiki 记录的上传文件不同，这条 Fandom 记录就标为平台转换（`transformed: true`）。多个来源中字节完全相同的文件合并为一个目录条目，列出所有来源记录，网站也只暂存一份。详细说明以及两个或更多 wiki 来源持有的目录条目的生成数量见 [docs/sources-wikis.zh-CN.md](docs/sources-wikis.zh-CN.md)。
 
 ## 来源记录模型
 
