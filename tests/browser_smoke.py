@@ -1573,7 +1573,8 @@ def check_subpath_requests(smoke, origin, mounts):
 
 
 def check_file_url(smoke, root: Path, catalog):
-    """Opened from disk: the archive lists the catalog and opens the viewer; the slideshow shows a slide."""
+    """Opened from disk: the archive lists the catalog and opens the viewer; the slideshow shows a slide, without the
+    screenshot button (a page opened from disk cannot export its images, so the picture would lack the artwork)."""
     page = smoke.page(None)
     page.goto((root / "archive.html").as_uri(), wait_until="load")
     page.wait_for_function("document.getElementById('count').textContent.includes('/')")
@@ -1588,6 +1589,7 @@ def check_file_url(smoke, root: Path, catalog):
     if any(asset["slideshow"] for asset in catalog["assets"]):
         smoke.goto(page, (root / "index.html").as_uri())
         page.wait_for_function(SLIDE_SHOWN, timeout=10_000)
+        assert page.locator(".github").is_visible() and not page.locator(".photo").is_visible()
     smoke.finish(page)
 
 

@@ -183,6 +183,8 @@ https://github.com/FridrichMethod/dynamix
             document.querySelector(".next").hidden = true;
             document.querySelector(".random button").setAttribute("aria-pressed", "false");
         }
+        // A page opened from disk cannot export its images, so a screenshot there would silently lack the artwork.
+        if (location.protocol === "file:") document.querySelector(".photo").hidden = true;
         // A deep link opens straight on that slide's notes; otherwise the page opens on the title card.
         if (requestedIndex >= 0) setIntro(false);
 
