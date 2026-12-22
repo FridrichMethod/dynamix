@@ -70,7 +70,6 @@ ALLIMAGES_PARAMS = {
 }
 FILE_PREFIX = "File:"
 COMPARED_FIELDS = ("sha1", "bytes", "width", "height", "mime", "timestamp")
-INTEGER_FIELDS = ("bytes", "width", "height")
 DEFAULT_MAX_PAGES = 200  # 100,000 files at 500 per page; reaching it leaves the listing incomplete
 MAX_TEXT = 300
 ROW_LIMIT = 100
