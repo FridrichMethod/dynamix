@@ -85,8 +85,10 @@ class SniffAndInspectTests(MediaTestCase):
         self.assertEqual((info["format"], info["mime"], info["ext"]), ("JPEG", "image/jpeg", "jpg"))
         self.assertEqual((info["width"], info["height"], info["frames"], info["animated"]), (64, 48, 2, False))
         self.assertEqual(info["sha256"], hashlib.sha256(data).hexdigest())
-        with self.assertRaises(media.MediaError):
-            media.inspect(self.write("camera-truncated.jpg", data[:-200]))
+        later = data.rindex(b"\xff\xd8")  # the second picture; Pillow raises IndexError and struct.error in its header
+        for end in (-200, later + 3, later + 4):
+            with self.subTest(end=end), self.assertRaises(media.MediaError):
+                media.inspect(self.write("camera-truncated.jpg", data[:end]))
 
     def test_every_picture_of_a_multi_picture_jpeg_is_size_checked(self):
         """The primary picture's size says nothing about the others. Pillow before 13 set up a later picture without
@@ -111,9 +113,13 @@ class SniffAndInspectTests(MediaTestCase):
             media.inspect(self.write("truncated.pdf", MINIMAL_PDF.replace(b"%%EOF", b"")))
 
     def test_corrupt_and_unknown_files(self):
-        png = encode("PNG", size=(64, 64))
+        png, gif = encode("PNG", size=(64, 64)), animated_gif()
+        last = gif.rindex(b"!\xf9")  # the graphic control extension of the last frame
         cases = {
             "truncated.png": png[: len(png) // 2],
+            "truncated.jpg": encode("JPEG", size=(64, 64))[:-20],  # only the full decode finds it
+            "truncated-extension.gif": gif[: last + 1],  # Pillow raises IndexError
+            "truncated-descriptor.gif": gif[: last + 9],  # Pillow raises struct.error
             "empty.png": b"",
             "html.png": b"<html>blocked</html>",
             "garbage.png": b"\x89PNG\r\n\x1a\n" + b"\x00" * 64,
