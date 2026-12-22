@@ -1514,13 +1514,26 @@ def check_screenshot_overlay(smoke, base, catalog):
     smoke.finish(page)
 
 
+# Takes a screenshot, noting each font the renderer sets on a canvas, as the canvas took it (it ignores an invalid one).
+DRAWN_FONTS = """() => { const font = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
+    window.drawnFonts = [];
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', {get() { return font.get.call(this); },
+        set(value) { font.set.call(this, value); window.drawnFonts.push(this.font); }});
+    screenshot(); }"""
+
+
 def check_forced_colors(smoke, base, catalog):
-    """With a light contrast theme (forced colors) the round controls keep the dark discs their white icons need."""
+    """With a light contrast theme (forced colors) the round controls keep the dark discs their white icons need, and a
+    saved screenshot draws its text in the page's fonts, not in the canvas's default."""
     if not any(asset["slideshow"] for asset in catalog["assets"]):
         raise Skip("the catalog has no slideshow images")
     page = open_slideshow(smoke, base, "", forced_colors="active", color_scheme="light")
     discs = page.evaluate("[...document.querySelectorAll('.bt')].map((disc) => getComputedStyle(disc).backgroundColor)")
     assert discs and set(discs) == {"rgb(32, 36, 44)"}, discs
+    page.evaluate(DRAWN_FONTS)
+    page.wait_for_function(OVERLAY_OPEN, timeout=20_000)
+    fonts = page.evaluate("window.drawnFonts")
+    assert fonts and "10px sans-serif" not in fonts, fonts
     smoke.finish(page)
 
 

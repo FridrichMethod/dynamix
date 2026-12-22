@@ -660,6 +660,9 @@ https://github.com/FridrichMethod/dynamix
         // a written ellipsis, so the picture never shows a silent cut. Then the words the page breaks across lines are
         // split (splitWrappedWords), so the picture keeps the page's line breaks.
         function markCuts(doc) {
+            // With forced colors Chrome computes font-variant as "text". html2canvas writes that into the canvas font,
+            // which is then invalid, so all text would be drawn in 10px sans-serif: the copy opts out of them.
+            doc.documentElement.style.forcedColorAdjust = "none";
             var view = doc.defaultView;
             doc.querySelectorAll(".slide-notes [data-full]").forEach(function(node) {
                 if (!isCut(node, view)) return;
