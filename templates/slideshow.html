@@ -477,12 +477,15 @@ https://github.com/FridrichMethod/dynamix
             });
         }
 
-        // Notes that would reach the bottom control row (or push the caption under it) give up their least needed parts
-        // in turn until they clear it: the packs row, the composer's row, a file reference's extra lines, the title's
-        // second line, then the eyebrow (see src/slideshow.css; the archive viewer shows them all). The illustrator's
-        // credit is never cut or dropped. The notes are measured as laid out, not as they move while turning.
+        // Notes that would reach the bottom control row (or push the caption under it), or that leave the artwork above
+        // them less than STAGE_MIN px on a portrait screen, give up their least needed parts in turn until they no longer
+        // do: the packs row, the composer's row, a file reference's extra lines, the title's second line, then the
+        // eyebrow (see src/slideshow.css; the archive viewer shows them all). The illustrator's credit is never cut or
+        // dropped. The notes are measured as laid out, not as they move while turning.
         var FIT_STEPS = ["collection", "composer", "reference", "title", "eyebrow"];
         var ROW_GAP = 4;
+        var STAGE_MIN = 80;
+        var artStage = document.querySelector(".slideshow-container");
         var controlRow = document.querySelectorAll(".photo, .github, .archive-link, .random");
 
         function reachesRow() {
@@ -507,7 +510,7 @@ https://github.com/FridrichMethod/dynamix
         function fitNotes() {
             var steps = [];
             slideNotes.removeAttribute("data-fit");
-            for (var i = 0; i < FIT_STEPS.length && reachesRow(); i++) {
+            for (var i = 0; i < FIT_STEPS.length && (reachesRow() || artStage.clientHeight < STAGE_MIN); i++) {
                 steps.push(FIT_STEPS[i]);
                 slideNotes.setAttribute("data-fit", steps.join(" "));
             }

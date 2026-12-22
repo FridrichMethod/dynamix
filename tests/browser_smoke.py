@@ -1205,10 +1205,10 @@ CUT = "[...document.querySelectorAll('.slide-notes [data-full][title]')].map((no
 # The parts notes too long for their screen give up, in this order (fitNotes() in templates/slideshow.html).
 FIT_STEPS = ["collection", "composer", "reference", "title", "eyebrow"]
 FIT = "document.querySelector('.slide-notes').dataset.fit || ''"
-# The height left for the artwork. Few slides' long titles take more of it, so the median over the show is held to a
-# minimum (px), which leaves the artwork the largest element on the smallest screens.
+# The height left for the artwork: no slide's notes leave it less than STAGE_MIN px (fitNotes() again), and the median
+# over the show stays above STAGE_MEDIAN px, which keeps the artwork the largest element on the smallest screens.
 STAGE = "document.querySelector('.slideshow-container').getBoundingClientRect().height"
-STAGE_MEDIAN = 120
+STAGE_MIN, STAGE_MEDIAN = 80, 120
 # Steps through `count` slides inside the page (one round trip for the whole show, not several per slide) and returns,
 # for each in turn, its ID and its CLEARANCE, FIT, CUT and STAGE as laid out on that slide.
 STEP_THROUGH = f"""([names, count]) => {{ const clearance = {CLEARANCE};
@@ -1219,10 +1219,10 @@ def check_short_screens(smoke, base, catalog, fixture):
     """On phones held sideways, short narrow landscape windows, short portrait phones and windows and short desktop
     windows, stepping through the whole show, the title card, every slide's notes and the caption stay on screen and
     clear of the bottom control row, the caption clear of the stage, the arrows, the language toggle and the notes, in
-    both languages, and the illustrator's whole credit is on screen. The artwork keeps its room (STAGE_MEDIAN). Notes
-    too long for their screen give up parts in the fixed order, never the illustrator's credit; a text cut short shows
-    its full wording in a tooltip (the fixture's crowded slides give up parts on the narrow short windows, and the Latin
-    one's file name is cut on a landscape phone)."""
+    both languages, and the illustrator's whole credit is on screen. The artwork keeps its room (STAGE_MIN,
+    STAGE_MEDIAN). Notes too long for their screen give up parts in the fixed order, never the illustrator's credit; a
+    text cut short shows its full wording in a tooltip (the fixture's crowded slides give up parts on the narrow short
+    windows, and the Latin one's file name is cut on a landscape phone)."""
     slides = [asset for asset in catalog["assets"] if asset["slideshow"]]
     if not slides:
         raise Skip("the catalog has no slideshow images")
@@ -1247,6 +1247,7 @@ def check_short_screens(smoke, base, catalog, fixture):
                 for full, tooltip in cuts:
                     assert tooltip == full, (lang, width, height, shown, full, tooltip)
                     cut.add((width, height, full))
+                assert stage >= STAGE_MIN, (lang, width, height, shown, "height left for the artwork", stage)
                 stages.append(stage)
             median = sorted(stages)[len(stages) // 2]
             assert median >= STAGE_MEDIAN, (lang, width, height, "median height left for the artwork", median)
