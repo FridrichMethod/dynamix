@@ -289,6 +289,26 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(record["url"], wayback)
         self.assertNotIn("key=12", record["message"])
 
+    def test_the_stored_url_rule_finds_every_pair_the_text_rule_finds(self):
+        """A credential pair counts wherever it stands in a URL (after ``;``, in a fragment route, in the path), so that
+        a URL http_url() accepts is one the text rule accepts too, and redact_url() makes either acceptable."""
+        for url, redacted in (
+            ("https://e.example/a?x=1;access_token=abc", "https://e.example/a?x=1;access_token=REDACTED"),
+            ("https://e.example/a#/p?access_token=abc", "https://e.example/a#/p?access_token=REDACTED"),
+            ("https://e.example/a;token=abc/b", "https://e.example/a;token=REDACTED"),
+            ("https://e.example/a?x=1&token=abc;d&y=2", "https://e.example/a?x=1&token=REDACTED&y=2"),
+        ):
+            with self.subTest(url=url):
+                self.assertTrue(schema.contains_credentials(url, strict=False))
+                self.assertIn("credential", checks.http_url(url) or "")
+                self.assertEqual(schema.redact_url(url, strict=False), redacted)
+                self.assertIsNone(checks.http_url(redacted))
+                self.assertFalse(schema.contains_credentials(redacted, strict=False))
+        for clean in ("https://e.example/a;v=1/b?x=1;y=2#/p?q=token", "https://e.example/token/a?token="):
+            with self.subTest(url=clean):
+                self.assertIsNone(checks.http_url(clean))
+                self.assertEqual(schema.redact_url(clean, strict=False), clean)
+
     def test_url_syntax_rules(self):
         """A backslash ends the authority for urllib3 but not for urlsplit, so it can smuggle a host past a suffix
         check; all ASCII characters RFC 3986 forbids are refused, non-ASCII (IRI) characters are allowed."""
