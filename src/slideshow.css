@@ -1143,7 +1143,7 @@ canvas {
    the tallest notes (about 121px: a title over three lines of credits), give the artwork 218-240px on phones; the
    caption keeps its three lines in smaller print.
    --chrome: 116px + 96px padding, the stage's 12px margin and the caption's 69.5px. Above 480px of width the bottom
-   padding stays 120px, so here and in the tiers below the text column can be 24px wider than a square artwork. */
+   padding stays 120px, 24px more than --chrome counts here and in the tiers below. */
 @media screen and (orientation: portrait) and (max-height: 700px) {
     .dynamix-view {
         --notes-reserve: clamp(124px, 20vh, 240px);
