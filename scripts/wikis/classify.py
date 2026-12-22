@@ -388,6 +388,8 @@ def page_evidence(
             song, song_page = (record.title if record else info.title), info.title
             context = f"Template:{ref.template}|Imgsuffix"
             detail = f"Imgsuffix = {ref.raw[:120]}"
+            if file_title != "File:" + ref.name:
+                detail += ", a file redirect to this file"
         elif ref.context == "template":
             context = f"Template:{ref.template}|{ref.param}"
             if config.SITE_UI_TEMPLATE_RE.match(f"Template:{ref.template}"):

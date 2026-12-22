@@ -1929,7 +1929,7 @@ class SongMappingTests(unittest.TestCase):
                 self.assertEqual(plan.candidate["title"], "Cosmic Pulse")
                 self.assertEqual(
                     [(item["field"], item["quote"]) for item in decision.mapping_evidence],
-                    [("Template:Song|Imgsuffix", "Imgsuffix = CosmicPulse.png")],
+                    [("Template:Song|Imgsuffix", "Imgsuffix = CosmicPulse.png, a file redirect to this file")],
                 )
 
     def test_cover_shown_only_by_another_songs_caption(self) -> None:
