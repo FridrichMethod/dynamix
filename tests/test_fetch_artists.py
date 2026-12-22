@@ -746,6 +746,28 @@ class ReleaseTests(ArtistsTestCase):
         self.assertEqual((credits["Kplecraft"]["field"], credits["Kplecraft"]["quote"]), (None, None))
         self.verify()
 
+    def test_the_uploader_biography_is_no_track_evidence(self):
+        # SoundCloud fills og:description with the uploader's biography when the track has no description.
+        url, wiki = "https://soundcloud.com/kuske-kuonrecords/track", "https://dynamix.miraheze.org/wiki/16383"
+        biography = '<meta property="og:description" content="Dynamix fan. Profile pic by Zero">'
+        page = fixture_text("soundcloud_track.html").replace("</head>", f"{biography}</head>")
+        page = page.replace('New Track for Rhythm Game \\"Dynamix\\". (2A03 + VRC6)', "")
+        routes = {
+            url: {"text": page},
+            "https://i1.sndcdn.com/artworks-000264879671-n9mjel-original.jpg": {
+                "bytes": image_bytes("JPEG", (40, 40)),
+                "content_type": "image/jpeg",
+            },
+        }
+        rule = {"match": ".*", "role": "song_art", "illustrators": ["Zero"], "credit_source": {"url": wiki}}
+        items, hosts = [{"url": url, "key": "track"}], ["soundcloud.com", ".sndcdn.com"]
+        seed = release_seed("artists:soundcloud:kuske-kuonrecords", url, items, [rule], hosts)
+        self.run_family([seed], FakeNetwork(routes))
+        [asset] = self.manifest()["assets"]
+        [credit] = asset["credit_evidence"]
+        self.assertEqual((credit["url"], credit["field"], credit["quote"]), (wiki, None, None))
+        self.verify()
+
     def test_credit_without_any_source_fails_verify(self):
         page = fixture_text("soundcloud_track.html")
         network = FakeNetwork(
