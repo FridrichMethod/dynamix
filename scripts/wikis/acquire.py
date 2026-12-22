@@ -1135,6 +1135,10 @@ class Acquirer:
             )
             self.log(f"REVIEW {cid}: the file downloads again; review its bytes")
             return self._finish(plan, "pending", None, attempted, reason=reason)
+        if archived is not None and result.sha256 != archived["sha256"]:
+            # resolve() left this record current, so the upstream revision is unchanged: other bytes are no re-upload.
+            Path(result.temp_path).unlink(missing_ok=True)
+            return self._repair_failed(plan, f"the host served other bytes (SHA-256 {result.sha256})")
         with self.lock:
             existing = self.state.asset_with_sha(source.source_id, result.sha256)
             if (

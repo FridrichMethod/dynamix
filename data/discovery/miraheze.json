@@ -1012,7 +1012,6 @@
         "Zekk"
       ],
       "collections": [
-        "Collaboration: OverRapid",
         "Premium"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Hatsukoi_Memories (Template:Song|Imgsuffix; Imgsuffix = 14435042_546226032230913_3439800803850379541_o.png); song_art <- https://dynamixc4cat.fandom.com/wiki/Hatsukoi_Memories (Template:Song|Imgsuffix; Imgsuffix = 14435042_546226032230913_3439800803850379541_o.png); song_art <- https://dynamix.miraheze.org/wiki/Premium (link; link=Hatsukoi Memories, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Premium (link; link=Hatsukoi Memories, image linked to an original-game song page)"
@@ -1242,7 +1241,6 @@
         "Event",
         "Open Submission",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)"
       ],
@@ -1864,9 +1862,9 @@
         "Event",
         "Free",
         "Collaboration: RAVON",
-        "Collaboration: Arcaea",
         "Open Submission (Gold)",
         "Open Submission",
+        "Collaboration: Arcaea",
         "Open Submission (Silver)",
         "Collaboration: OverRapid"
       ],
@@ -2395,7 +2393,6 @@
         "Event",
         "Open Submission (Silver)",
         "Open Submission",
-        "Collaboration: Arcaea",
         "Open Submission (Gold)"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:2nd Comeback in Nov 2019.jpg); reference <- archivist review (File:2nd Comeback in Nov 2019.jpg): visual_inspection: comeback lineup 'DynAMIX Upcoming Events': Nightmare Girl, Rain, CrossSoul; reference <- https://dynamix.miraheze.org/wiki/File:2nd_Comeback_in_Nov_2019.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:2nd_Comeback_in_Nov_2019.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -2885,8 +2882,7 @@
         "Event",
         "Collaboration: RAVON",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: Paradigm:Reboot"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:4th Event in April.jpg); reference <- archivist review (File:4th Event in April.jpg): visual_inspection: \"DynAMIX Upcoming Events\" lineup in the design the wiki captions as '<songs> Chart List' (e.g. File:List 1st Event in November.jpg): Between Boundaries, NextTime, OCCHOCO-REST-LESS"
     },
@@ -3341,7 +3337,8 @@
         "Kplecraft"
       ],
       "collections": [
-        "Song packs (IAP)"
+        "Song packs (IAP)",
+        "Kplecraft"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/8-Bit_Goa_4 (Template:Song|Imgsuffix; Imgsuffix = 8BitGoa4Dynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/8-Bit_Goa_4 (Template:Song|Imgsuffix; Imgsuffix = 8BitGoa4Dynamix.png); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Package > Song Package 8-16 > Kplecraft Collection, link=8-Bit Goa 4, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Package > Song Package 8-16 > Kplecraft Collection, link=8-Bit Goa 4, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/File:8BitGoa4Dynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:8BitGoa4Dynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
     },
@@ -7859,10 +7856,8 @@
         "Jun Kuroda"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/An%C3%B6kumene (Template:Song|Imgsuffix; Imgsuffix = AnokumeneDynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/An%C3%B6kumene (Template:Song|Imgsuffix; Imgsuffix = AnokumeneDynamix.png); song_art <- https://dynamix.miraheze.org/wiki/2018_Event (link; link=Anökumene, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=Anökumene, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #5', link=Anökumene, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=Anökumene, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2018_Event (link; section This page show any songs in 2018 Event (3.9-3.12 version)., link=Anökumene, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=Anökumene, image linked to an original-game song page); ... and 4 more"
@@ -8350,10 +8345,8 @@
         "Jun Kuroda"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Anökumene Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Anökumene Chart List'); reference <- https://dynamix.miraheze.org/wiki/File:An%C3%B6kumene_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:An%C3%B6kumene_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -8390,10 +8383,8 @@
         "Jun Kuroda"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Anökumene Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Anökumene Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/File:An%C3%B6kumene_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:An%C3%B6kumene_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -8434,10 +8425,8 @@
         "WONDERTRAVELER project"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Anökumene X JOACHIM : D Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/JOACHIM_:_D (gallery; section Gallery, caption 'Anökumene X JOACHIM : D Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Anökumene X JOACHIM : D Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/JOACHIM_:_D (gallery; section Gallery, caption 'Anökumene X JOACHIM : D Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/File:An%C3%B6kumene_X_JOACHIM_D_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:An%C3%B6kumene_X_JOACHIM_D_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -14364,7 +14353,6 @@
         "Collaboration: RAVON",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Between Boundaries RAVON.jpg); reference <- archivist review (File:Between Boundaries RAVON.jpg): visual_inspection: RAVON-side 'DynAMIX Pack 2 9月8日より配信!' with three titled jackets and one '?' slot (titles as printed: Caelus; OCCHOCO-REST-LESS; Between Boundaries); a pack/collaboration lineup whose primary content is the titled jackets of several songs is a list of songs (reference) under the coordinator decision of 2026-10-10, as the monthly event lineups (same layout: mascot, titled jackets) are; the collaboration's key visuals (logos, mascots, 'Collaboration Decision' teasers) stay promotional"
@@ -14412,8 +14400,7 @@
         "Event",
         "Collaboration: RAVON",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: Paradigm:Reboot"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/Between_Boundaries (gallery; section Gallery, caption 'Between Boundaries X NextTime X OCCHOCO-REST-LESS Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/Next_Time_(Feat.%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF) (gallery; section Gallery, caption 'Between Boundaries X Next Time (Feat.初音ミク) X OCCHOCO-REST-LESS Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/OCCHOCO-REST-LESS (gallery; section Gallery, caption 'Between Boundaries X Next Time (Feat.初音ミク) X OCCHOCO-REST-LESS Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/Between_Boundaries (gallery; section Gallery, caption 'Between Boundaries X NextTime X OCCHOCO-REST-LESS Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/Next_Time_(Feat.%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF) (gallery; section Gallery, caption 'Between Boundaries X Next Time (Feat.初音ミク) X OCCHOCO-REST-LESS Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/OCCHOCO-REST-LESS (gallery; section Gallery, caption 'Between Boundaries X Next Time (Feat.初音ミク) X OCCHOCO-REST-LESS Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/File:Between_Boundaries_X_NextTime_X_OCCHOCO-REST-LESS_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/..."
     },
@@ -14989,7 +14976,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
@@ -15097,7 +15083,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
@@ -15137,7 +15122,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
@@ -15176,7 +15160,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
@@ -15216,7 +15199,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
@@ -15258,7 +15240,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
@@ -19374,8 +19355,7 @@
       "collections": [
         "Collaboration: Arcaea",
         "Collaboration: OverRapid",
-        "Premium",
-        "Collaboration: RAVON"
+        "Premium"
       ],
       "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/Oracle (gallery; section Gallery, caption 'Background from the BGA', page-level gallery of a two-game song page (original-game event items)); background <- https://dynamixc4cat.fandom.com/wiki/Oracle (gallery; section Gallery, caption 'Background from the BGA', page-level gallery of a two-game song page (original-game event items))"
     },
@@ -19413,8 +19393,7 @@
       "collections": [
         "Collaboration: Arcaea",
         "Collaboration: OverRapid",
-        "Premium",
-        "Collaboration: RAVON"
+        "Premium"
       ],
       "notes": "role evidence: character <- https://dynamix.miraheze.org/wiki/Oracle (gallery; section Gallery, caption 'Character \"Carrot\" from the BGA', page-level gallery of a two-game song page (original-game event items)); character <- https://dynamixc4cat.fandom.com/wiki/Oracle (gallery; section Gallery, caption 'Character \"Carrot\" from the BGA', page-level gallery of a two-game song page (original-game event items))"
     },
@@ -19454,8 +19433,7 @@
       "collections": [
         "Collaboration: Arcaea",
         "Collaboration: OverRapid",
-        "Premium",
-        "Collaboration: RAVON"
+        "Premium"
       ],
       "notes": "role evidence: character <- https://dynamix.miraheze.org/wiki/Characters (link; section Special Characters); character <- https://dynamix.miraheze.org/wiki/Oracle (gallery; section Gallery, caption 'Raw Character Image \"Carrot\"', page-level gallery of a two-game song page (original-game event items)); character <- https://dynamixc4cat.fandom.com/wiki/Characters (link; section Special Characters); character <- https://dynamixc4cat.fandom.com/wiki/Oracle (gallery; section Gallery, caption 'Raw Character Image \"Carrot\"', page-level gallery of a two-game song page (original-game event items)); character <- https://dynamix.miraheze.org/wiki/File:Carrot-Raw.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/); character <- https://dynamixc4cat.fandom.com/wiki/File:Carrot-Raw.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/)"
     },
@@ -19497,8 +19475,7 @@
       "collections": [
         "Collaboration: Arcaea",
         "Collaboration: OverRapid",
-        "Premium",
-        "Collaboration: RAVON"
+        "Premium"
       ],
       "notes": "role evidence: character <- https://dynamix.miraheze.org/wiki/Characters (link; section Special Characters); character <- https://dynamix.miraheze.org/wiki/Oracle (gallery; section Gallery, caption '\"Carrot\" Character', page-level gallery of a two-game song page (original-game event items)); character <- https://dynamixc4cat.fandom.com/wiki/Characters (link; section Special Characters); character <- https://dynamixc4cat.fandom.com/wiki/Oracle (gallery; section Gallery, caption '\"Carrot\" Character', page-level gallery of a two-game song page (original-game event items)); game_ui <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Items > In Store); game_ui <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Items > In Store); character <- https://dynamix.miraheze.org/wiki/File:Carrot-Still.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/); character <- https://dynamixc4cat.fandom.com/wiki/File:Carrot-Still.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/)"
     },
@@ -19535,8 +19512,7 @@
       "collections": [
         "Collaboration: Arcaea",
         "Collaboration: OverRapid",
-        "Premium",
-        "Collaboration: RAVON"
+        "Premium"
       ],
       "notes": "role evidence: character <- archivist review (File:Carrot.jpg): visual_inspection: framed icon of the character Carrot (Characters page: Carrot-Still.png; the Oracle page notes 'The song's character Carrot is available to buy in the store')"
     },
@@ -19573,8 +19549,7 @@
       "collections": [
         "Collaboration: Arcaea",
         "Collaboration: OverRapid",
-        "Premium",
-        "Collaboration: RAVON"
+        "Premium"
       ],
       "notes": "role evidence: character <- archivist review (File:Carrot (Official Make gif).gif): visual_inspection: 480x270 2-frame 'Carrot' title card with the character Carrot, an official animation (GIF) used on the Oracle page; not a wiki capture of a character animation"
     },
@@ -19790,7 +19765,6 @@
         "HyuN feat. Syepias"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -19835,7 +19809,6 @@
         "HyuN feat. Syepias"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -23951,7 +23924,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -24017,7 +23989,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -24056,7 +24027,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -24767,7 +24737,6 @@
         "Event",
         "Open Submission (Gold)",
         "Open Submission",
-        "Collaboration: Arcaea",
         "Open Submission (Silver)"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/Justice_Justice (gallery; section Gallery, caption 'Comeback tracks polling Till 26 July 2018 12nn'); reference <- https://dynamix.miraheze.org/wiki/Persephone (gallery; section Gallery, caption 'Comeback tracks polling Till 26 July 2018 12nn'); reference <- https://dynamix.miraheze.org/wiki/Sakura_Fubuki (gallery; section Gallery, caption 'Comeback tracks polling Till 26 July 2018 12nn', page-level gallery of a two-game song page (original-game event items)); reference <- https://dynamix.miraheze.org/wiki/%E5%A4%A9%E6%B3%A3_-fracture- (gallery; section Gallery, caption 'Comeback tracks polling Till 26 July 2018 12nn'); reference <- https://dynamixc4cat.fandom.com/wiki/Justice_Justice (gallery; section Gallery, caption 'Comeback tracks polling Till 26 July 2018 12nn'); reference <- https://dynamixc4cat.fandom.com/wiki/Persephone (gallery; section Gallery, caption 'Comeback tracks polling Till 26 July 2018 12nn'); reference <- https://dynamixc4cat.fandom.com/wiki/Sakura_Fubuki (gallery; section Gallery, caption 'Comeback tracks polling Till 26 July 2018 12nn', page-level gallery of a two-game song page (original-game event items)); reference <- https://dynamixc4cat.fandom.com/wiki/%E5%A4%A9%E6%B3%A3_-fracture- (gallery; section Gallery, caption 'Comeback tracks polling Till 26 July 2018 12nn'); ... and 2 more"
@@ -24809,8 +24778,7 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: OverRapid"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Coming Events in 2018 April.jpg.jpg); reference <- archivist review (File:Coming Events in 2018 April.jpg.jpg): visual_inspection: \"DynAMIX Upcoming Events\" lineup in the design the wiki captions as '<songs> Chart List' (e.g. File:List 1st Event in November.jpg) (monthly 'Coming Events' lineup): Xetta, Oriental Landscape, Re_Construct and a 'STELLIGHTS Collaboration' panel (no song)"
     },
@@ -24896,8 +24864,7 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: Arcaea"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Coming Events in 2018 January.jpg); reference <- archivist review (File:Coming Events in 2018 January.jpg): visual_inspection: \"DynAMIX Upcoming Events\" lineup in the design the wiki captions as '<songs> Chart List' (e.g. File:List 1st Event in November.jpg) (monthly 'Coming Events' lineup): Hopeful Warrior, Cross†Soul, BOUNCE THE TECH, Speedster Trickster"
     },
@@ -25026,9 +24993,7 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: Arcaea",
-        "Collaboration: RAVON"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Coming Events in 2018 May.jpg); reference <- archivist review (File:Coming Events in 2018 May.jpg): visual_inspection: \"DynAMIX Upcoming Events\" lineup in the design the wiki captions as '<songs> Chart List' (e.g. File:List 1st Event in November.jpg) (monthly 'Coming Events' lineup): 交差して歪む過去と未来, Angel x Angel, Next Time(Feat.初音ミク), PUPA"
     },
@@ -25154,8 +25119,7 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: Arcaea"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Coming Events in November.jpg); reference <- archivist review (File:Coming Events in November.jpg): visual_inspection: \"DynAMIX Upcoming Events\" lineup in the design the wiki captions as '<songs> Chart List' (e.g. File:List 1st Event in November.jpg) (monthly 'Coming Events' lineup): a 'Comeback Tracks' panel (four unnamed jackets), The Endless for Traveler, Rocket Lanterns, Dement ~After Legend~"
     },
@@ -25198,7 +25162,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission"
       ],
@@ -27421,7 +27384,6 @@
         "Lunatic Sounds"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -27466,7 +27428,6 @@
         "Lunatic Sounds"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -27515,7 +27476,6 @@
         "HyuN feat. Syepias"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -27879,7 +27839,6 @@
         "HyuN feat. Syepias"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -27918,7 +27877,6 @@
         "HyuN feat. Syepias"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -27962,7 +27920,6 @@
       ],
       "collections": [
         "Song packs (IAP)",
-        "Collaboration: RAVON",
         "Two Square: Horoscope"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/CruX (Template:Song|Imgsuffix; Imgsuffix = CruXDynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/CruX (Template:Song|Imgsuffix; Imgsuffix = CruXDynamix.png); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Package > Song Package 1-7 > Two Square: Horoscope, link=CruX, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Two_Square:_Horoscope (link; link=CruX, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Package > Song Package 1-7 > Two Square: Horoscope, link=CruX, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Two_Square:_Horoscope (link; link=CruX, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/File:CruXDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:CruXDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
@@ -30597,7 +30554,8 @@
       "collections": [
         "Collaboration",
         "Song packs (IAP)",
-        "Collaboration: OverRapid"
+        "Collaboration: OverRapid",
+        "ArcStarCollaboration"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Danse_de_Romani (Template:Song|Imgsuffix; Imgsuffix = DanseDeRomaniDynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/Danse_de_Romani (Template:Song|Imgsuffix; Imgsuffix = DanseDeRomaniDynamix.png); song_art <- https://dynamix.miraheze.org/wiki/File:DanseDeRomaniDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:DanseDeRomaniDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
     },
@@ -31019,7 +30977,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -31064,7 +31021,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -31450,7 +31406,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -31651,7 +31606,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -31690,7 +31644,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -31729,7 +31682,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -31768,7 +31720,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -32910,7 +32861,6 @@
         "Lunatic Sounds"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -32953,7 +32903,6 @@
         "桃源郷華"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -32996,7 +32945,6 @@
         "Normal1zer"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission",
@@ -33036,7 +32984,6 @@
         "Lunatic Sounds"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -33075,7 +33022,6 @@
         "Lunatic Sounds"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -33114,7 +33060,6 @@
         "Lunatic Sounds"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -33157,7 +33102,6 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -33345,7 +33289,6 @@
       "collections": [
         "Collaboration: Arcaea",
         "Event",
-        "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -33391,7 +33334,6 @@
       "collections": [
         "Collaboration: Arcaea",
         "Event",
-        "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -34594,7 +34536,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: OverRapid",
         "Open Submission"
       ],
       "notes": "role evidence: character <- https://dynamix.miraheze.org/wiki/Characters (link; section Event Characters > 2018); character <- https://dynamix.miraheze.org/wiki/Re_Construct (gallery; section Gallery, caption 'Used Character \"Diana\"'); character <- https://dynamixc4cat.fandom.com/wiki/Characters (link; section Event Characters > 2018); character <- https://dynamixc4cat.fandom.com/wiki/Re_Construct (gallery; section Gallery, caption 'Used Character \"Diana\"'); character <- https://dynamix.miraheze.org/wiki/File:Diana-Raw.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/); character <- https://dynamixc4cat.fandom.com/wiki/File:Diana-Raw.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/)"
@@ -34639,7 +34580,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: OverRapid",
         "Open Submission"
       ],
       "notes": "role evidence: character <- https://dynamix.miraheze.org/wiki/Characters (link; section Event Characters > 2018); character <- https://dynamix.miraheze.org/wiki/Re_Construct (gallery; section Gallery, caption '\"Diana\" Character'); character <- https://dynamixc4cat.fandom.com/wiki/Characters (link; section Event Characters > 2018); character <- https://dynamixc4cat.fandom.com/wiki/Re_Construct (gallery; section Gallery, caption '\"Diana\" Character'); game_ui <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #4'); game_ui <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); game_ui <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #4); game_ui <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); ... and 2 more"
@@ -41716,7 +41656,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -41761,7 +41700,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -41810,7 +41748,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -41849,7 +41786,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -41888,7 +41824,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -41927,7 +41862,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -41966,7 +41900,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -42005,7 +41938,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -42044,7 +41976,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -44459,7 +44390,6 @@
         "Event",
         "Open Submission (Silver)",
         "Open Submission",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Bronze)"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Event in 2019 Apr.png); reference <- archivist review (File:Event in 2019 Apr.png): visual_inspection: monthly event lineup headed \"DynAMIX 四月活動預告 / April Events\" listing 4 event-song jackets with titles and composers (titles as printed: 涅槃を灯すシャーデンフロイデ; Class memories; CORONA; Magic of love (Dynamix Ver)); a \"復刻曲目 Comeback Tracks\" row of further song jackets above the header; store badges: a list of songs"
@@ -44762,7 +44692,6 @@
       "collections": [
         "Event",
         "Open Submission",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Event in 2019 Mar.png); reference <- archivist review (File:Event in 2019 Mar.png): visual_inspection: monthly event lineup headed \"DynAMIX 三月活動預告 / March Events\" listing 4 event-song jackets with titles and composers (titles as printed: New Story; Snowy Light; Dead Soul; HYPER-NOVA); a \"復刻曲目 Comeback Tracks\" row of further song jackets above the header; store badges: a list of songs"
@@ -45188,8 +45117,7 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: OverRapid"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Events in 2018 April.png); reference <- archivist review (File:Events in 2018 April.png): visual_inspection: monthly event lineup headed \"DynAMIX 四月活動預告 / April Events\" listing 3 event-song jackets with titles and composers (titles as printed: Xetta; Oriental Landscape; Re_Construct); a fourth slot for the STELLIGHTS collaboration (合作曲目) and a \"合作活動 Collaboration\" heading beside the Comeback Tracks row; a \"復刻曲目 Comeback Tracks\" row of further song jackets above the header; store badges: a list of songs"
     },
@@ -45273,9 +45201,7 @@
       "collections": [
         "Event",
         "Open Submission",
-        "Collaboration: Arcaea",
-        "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot"
+        "Open Submission (Gold)"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Events in 2018 Dec.png); reference <- archivist review (File:Events in 2018 Dec.png): visual_inspection: monthly event lineup headed \"DynAMIX 十二月活動預告 / December Events\" listing 4 event-song jackets with titles and composers (titles as printed: Little Flower; Anökumene; 炯眼の絶対零度; Kreuz); the Comeback Tracks row has two '?' slots; a \"復刻曲目 Comeback Tracks\" row of further song jackets above the header; store badges: a list of songs"
     },
@@ -45447,9 +45373,7 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: Arcaea",
-        "Collaboration: RAVON"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Events in 2018 May.png); reference <- archivist review (File:Events in 2018 May.png): visual_inspection: monthly event lineup headed \"DynAMIX 五月活動預告 / May Events\" listing 4 event-song jackets with titles and composers (titles as printed: 交差して歪む過去と未来; Angel x Angel; Next Time (feat.初音ミク); PUPA); a \"復刻曲目 Comeback Tracks\" row of further song jackets above the header; store badges: a list of songs"
     },
@@ -45576,7 +45500,6 @@
         "Event",
         "Open Submission (Gold)",
         "Open Submission",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)"
       ],
@@ -45710,7 +45633,6 @@
         "Event",
         "Open Submission",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Events in 2020 Feb.png); reference <- archivist review (File:Events in 2020 Feb.png): visual_inspection: monthly event lineup headed \"DynAMIX 二月活動預告 / February Events\" listing 4 event-song jackets with titles and composers (titles as printed: Chromosphere; Aujourd'hui; Tenebris; Encore); a \"復刻曲目 Comeback Tracks\" row of further song jackets above the header; store badges: a list of songs"
@@ -46225,8 +46147,7 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: OverRapid"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:Events in April 2018 Twitter.jpg); reference <- archivist review (File:Events in April 2018 Twitter.jpg): visual_inspection: monthly event-song banner headed \"DynAMIX 四月のイベント曲\" listing 3 event-song jackets with titles and composers (titles as printed: Xetta; Oriental Landscape; Re_Construct); a fourth slot for the STELLIGHTS collaboration (コラボレーション); a 1500x500 banner; no Comeback Tracks row; store badges: a list of songs"
     },
@@ -48710,18 +48631,18 @@
       "upstream_key": "File:FUNKTIME!!!Dynamix.png",
       "page_url": "https://dynamix.miraheze.org/wiki/File:FUNKTIME!!!Dynamix.png",
       "file_url": "https://static.wikitide.net/dynamixwiki/2/23/FUNKTIME%21%21%21Dynamix.png",
-      "title": "FUNKTIME!!!Dynamix",
+      "title": "FUNK TIME!!!",
       "role": "song_art",
       "game": "dynamix",
       "game_evidence": [
         "https://dynamix.miraheze.org/wiki/2024_Event (link; link=FUNK TIME!!!, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Event (link; link=FUNK TIME!!!, image linked to an original-game song page)",
+        "https://dynamix.miraheze.org/wiki/FUNK_TIME!!! (Template:Song|Imgsuffix; Imgsuffix = FUNK TIME!!!Dynamix.png, a file redirect to this file)",
         "https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page)",
-        "https://dynamix.miraheze.org/wiki/FUNK_TIME!!! (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=FUNK TIME!!!, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=FUNK TIME!!!, image linked to an original-game song page)",
-        "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page)",
-        "https://dynamixc4cat.fandom.com/wiki/FUNK_TIME!!! (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))"
+        "https://dynamixc4cat.fandom.com/wiki/FUNK_TIME!!! (Template:Song|Imgsuffix; Imgsuffix = FUNK TIME!!!Dynamix.png, a file redirect to this file)",
+        "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page)"
       ],
       "source_reported": {
         "url": "https://static.wikitide.net/dynamixwiki/2/23/FUNKTIME%21%21%21Dynamix.png",
@@ -48738,6 +48659,9 @@
       "song_titles": [
         "FUNK TIME!!!"
       ],
+      "illustrators": [
+        "HAT"
+      ],
       "composers": [
         "RAYの丼/VQMD"
       ],
@@ -48746,7 +48670,7 @@
         "Event",
         "Open Submission"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/2024_Event (link; link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/File:FUNKTIME!!!Dynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:FUNKTIME!!!Dynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/FUNK_TIME!!! (Template:Song|Imgsuffix; Imgsuffix = FUNK TIME!!!Dynamix.png, a file redirect to this file); song_art <- https://dynamixc4cat.fandom.com/wiki/FUNK_TIME!!! (Template:Song|Imgsuffix; Imgsuffix = FUNK TIME!!!Dynamix.png, a file redirect to this file); song_art <- https://dynamix.miraheze.org/wiki/2024_Event (link; link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page); ... and 2 more"
     },
     {
       "id": "wikis:miraheze:File:FUNK_TIME!!!BG-HQ.png",
@@ -50344,7 +50268,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: OverRapid",
         "Open Submission"
       ],
       "notes": "role evidence: part <- https://dynamix.miraheze.org/wiki/Parts (link; section Parts > 2018); part <- https://dynamix.miraheze.org/wiki/Re_Construct (gallery; section Gallery, caption 'Used \"Feathers\" Part'); part <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Parts > 2018); part <- https://dynamixc4cat.fandom.com/wiki/Re_Construct (gallery; section Gallery, caption 'Used \"Feathers\" Part'); part <- https://dynamix.miraheze.org/wiki/File:FeathersParts-HQ.png (filename; filename convention /Parts?(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); part <- https://dynamixc4cat.fandom.com/wiki/File:FeathersParts-HQ.png (filename; filename convention /Parts?(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
@@ -50389,7 +50312,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: OverRapid",
         "Open Submission"
       ],
       "notes": "role evidence: part <- https://dynamix.miraheze.org/wiki/Parts (link; section Parts > 2018); part <- https://dynamix.miraheze.org/wiki/Re_Construct (gallery; section Gallery, caption '\"Feathers\" Part'); part <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Parts > 2018); part <- https://dynamixc4cat.fandom.com/wiki/Re_Construct (gallery; section Gallery, caption '\"Feathers\" Part'); game_ui <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #4'); game_ui <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); game_ui <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #4); game_ui <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); ... and 2 more"
@@ -52056,7 +51978,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -52101,7 +52022,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -53155,7 +53075,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -53200,7 +53119,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -54886,7 +54804,6 @@
       ],
       "collections": [
         "Song packs (IAP)",
-        "Collaboration: RAVON",
         "Teardrops (Package)"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Galaxia (Template:Song|Imgsuffix; Imgsuffix = GalaxiaDynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/Galaxia (Template:Song|Imgsuffix; Imgsuffix = GalaxiaDynamix.png); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Package > Song Package 8-16 > Teardrops, link=Galaxia, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Teardrops_(Package) (link; link=Galaxia, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Package > Song Package 8-16 > Teardrops, link=Galaxia, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Teardrops_(Package) (link; link=Galaxia, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/File:GalaxiaDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:GalaxiaDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
@@ -55784,7 +55701,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission"
       ],
@@ -59031,7 +58947,6 @@
         "HyuN feat. Syepias"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -59072,7 +58987,6 @@
         "HyuN feat. Syepias"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -60383,7 +60297,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -62566,7 +62479,6 @@
         "ARForest"
       ],
       "collections": [
-        "Collaboration: OverRapid",
         "Premium"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Hemisphere (gallery; section Gallery, caption 'April Fools Artwork of \"ǝɹǝɥdsᴉɯǝH\"'); song_art <- https://dynamixc4cat.fandom.com/wiki/Hemisphere (gallery; section Gallery, caption 'April Fools Artwork of \"ǝɹǝɥdsᴉɯǝH\"'); song_art <- https://dynamix.miraheze.org/wiki/File:HemishereAPDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:HemishereAPDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
@@ -62602,7 +62514,6 @@
         "ARForest"
       ],
       "collections": [
-        "Collaboration: OverRapid",
         "Premium"
       ],
       "notes": "role evidence: song_art <- archivist review (File:HemisphereDynamix-0.png): visual_inspection: the same earth-and-leaves illustration as File:HemisphereDynamix.png (Hemisphere cover), 1000x559; User:Tranze captions it 'Very pretty but very badass'"
@@ -62641,7 +62552,6 @@
         "ARForest"
       ],
       "collections": [
-        "Collaboration: OverRapid",
         "Premium"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Hemisphere (Template:Song|Imgsuffix; Imgsuffix = HemisphereDynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/Hemisphere (Template:Song|Imgsuffix; Imgsuffix = HemisphereDynamix.png); song_art <- https://dynamix.miraheze.org/wiki/Premium (link; link=Hemisphere, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Premium (link; link=Hemisphere, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/File:HemisphereDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:HemisphereDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
@@ -64681,7 +64591,7 @@
       "upstream_key": "File:HoshizoratoraberuDynamix.png",
       "page_url": "https://dynamix.miraheze.org/wiki/File:HoshizoratoraberuDynamix.png",
       "file_url": "https://static.wikitide.net/dynamixwiki/0/04/HoshizoratoraberuDynamix.png",
-      "title": "HoshizoratoraberuDynamix",
+      "title": "ほしぞらトラベル",
       "role": "song_art",
       "game": "dynamix",
       "game_evidence": [
@@ -64689,7 +64599,7 @@
         "https://dynamix.miraheze.org/wiki/Event (link; link=ほしぞらトラベル, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #3', link=ほしぞらトラベル, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page)",
-        "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
+        "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB (Template:Song|Imgsuffix; Imgsuffix = Hoshizoratoraberu.png, a file redirect to this file)",
         "https://dynamixc4cat.fandom.com/wiki/2018_Event (link; section This page show any songs in 2018 Event (3.9-3.12 version)., link=ほしぞらトラベル, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=ほしぞらトラベル, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #3, link=ほしぞらトラベル, image linked to an original-game song page)",
@@ -64710,6 +64620,9 @@
       "song_titles": [
         "ほしぞらトラベル"
       ],
+      "illustrators": [
+        "BerryVerrine"
+      ],
       "composers": [
         "奏音"
       ],
@@ -64718,7 +64631,7 @@
         "Open Submission (Gold)",
         "Open Submission"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/2018_Event (link; link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #3', link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2018_Event (link; section This page show any songs in 2018 Event (3.9-3.12 version)., link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #3, link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page); ... and 2 more"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB (Template:Song|Imgsuffix; Imgsuffix = Hoshizoratoraberu.png, a file redirect to this file); song_art <- https://dynamix.miraheze.org/wiki/2018_Event (link; link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #3', link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2018_Event (link; section This page show any songs in 2018 Event (3.9-3.12 version)., link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #3, link=ほしぞらトラベル, image linked to an original-game song page); ... and 3 more"
     },
     {
       "id": "wikis:miraheze:File:How_to_edit.png",
@@ -70133,7 +70046,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission",
@@ -73389,7 +73301,6 @@
         "Zekk"
       ],
       "collections": [
-        "Collaboration: OverRapid",
         "Premium"
       ],
       "notes": "role evidence: gameplay_screenshot <- https://dynamix.miraheze.org/wiki/Hatsukoi_Memories (link; section Trivia, caption 'K for Koi', image in a song page's trivia/notes section); gameplay_screenshot <- https://dynamixc4cat.fandom.com/wiki/Hatsukoi_Memories (link; section Trivia, caption 'K for Koi', image in a song page's trivia/notes section)"
@@ -84497,7 +84408,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
@@ -84543,7 +84453,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
@@ -89791,8 +89700,8 @@
       "game": "dynamix",
       "game_evidence": [
         "https://dynamix.miraheze.org/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page)",
+        "https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle (Template:Song|Imgsuffix; Imgsuffix = Ad6637f81a4c510fa47513a66759252dd52aa5f8.jpg, a file redirect to this file)",
         "https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page)",
-        "https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Moonlight_of_Sand_Castle (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))"
@@ -89812,6 +89721,9 @@
       "song_titles": [
         "Moonlight of Sand Castle"
       ],
+      "illustrators": [
+        "NanoKun"
+      ],
       "composers": [
         "旅人E"
       ],
@@ -89819,7 +89731,7 @@
         "Collaboration: Arcaea",
         "Free"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page)"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle (Template:Song|Imgsuffix; Imgsuffix = Ad6637f81a4c510fa47513a66759252dd52aa5f8.jpg, a file redirect to this file); song_art <- https://dynamix.miraheze.org/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page)"
     },
     {
       "id": "wikis:miraheze:File:MoonlitWandererBG-HQ.png",
@@ -90193,7 +90105,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -90238,7 +90149,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -94706,7 +94616,6 @@
       ],
       "collections": [
         "Song packs (IAP)",
-        "Collaboration: OverRapid",
         "Teardrops (Package)"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Nible (Template:Song|Imgsuffix; Imgsuffix = NibleDynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/Nible (Template:Song|Imgsuffix; Imgsuffix = NibleDynamix.png); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Package > Song Package 8-16 > Teardrops, link=Nible, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Teardrops_(Package) (link; link=Nible, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Package > Song Package 8-16 > Teardrops, link=Nible, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Teardrops_(Package) (link; link=Nible, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/File:NibleDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:NibleDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
@@ -95382,7 +95291,6 @@
         "くるぶっこちゃん"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission",
@@ -95826,7 +95734,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission"
       ],
@@ -95872,7 +95779,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission"
       ],
@@ -97749,7 +97655,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission"
       ],
@@ -97795,7 +97700,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission"
       ],
@@ -97845,7 +97749,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission"
       ],
@@ -97885,7 +97788,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission"
       ],
@@ -97928,7 +97830,6 @@
         "Collaboration: RAVON",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:OCCHOCO-REST-LESS RAVON.jpg); reference <- archivist review (File:OCCHOCO-REST-LESS RAVON.jpg): visual_inspection: RAVON-side 'DynAMIX Pack 2 9月8日より配信!' with two titled jackets and two '?' slots (titles as printed: Caelus; OCCHOCO-REST-LESS); a pack/collaboration lineup whose primary content is the titled jackets of several songs is a list of songs (reference) under the coordinator decision of 2026-10-10, as the monthly event lineups (same layout: mascot, titled jackets) are; the collaboration's key visuals (logos, mascots, 'Collaboration Decision' teasers) stay promotional"
@@ -97967,7 +97868,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission"
       ],
@@ -98012,7 +97912,6 @@
         "Event",
         "Open Submission (Gold)",
         "Open Submission",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/Next_Time_(Feat.%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF) (gallery; section Gallery, caption 'OCCHOCO-REST-LESS X Next Time (Feat.初音ミク) Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/OCCHOCO-REST-LESS (gallery; section Gallery, caption 'OCCHOCO-REST-LESS X Next Time (Feat.初音ミク) Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/Next_Time_(Feat.%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF) (gallery; section Gallery, caption 'OCCHOCO-REST-LESS X Next Time (Feat.初音ミク) Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/OCCHOCO-REST-LESS (gallery; section Gallery, caption 'OCCHOCO-REST-LESS X Next Time (Feat.初音ミク) Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/File:OCCHOCO-REST-LESS_X_Next_Time_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:OCCHOCO-REST-LESS_X_Next_Time_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -99302,8 +99201,7 @@
       "collections": [
         "Collaboration: Arcaea",
         "Collaboration: OverRapid",
-        "Premium",
-        "Collaboration: RAVON"
+        "Premium"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Oracle (Template:Song|Imgsuffix; Imgsuffix = oracle.png); song_art <- https://dynamixc4cat.fandom.com/wiki/Oracle (Template:Song|Imgsuffix; Imgsuffix = oracle.png); song_art <- https://dynamix.miraheze.org/wiki/Premium (link; link=Oracle, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Premium (link; link=Oracle, image linked to an original-game song page)"
     },
@@ -99340,8 +99238,7 @@
       "collections": [
         "Collaboration: Arcaea",
         "Collaboration: OverRapid",
-        "Premium",
-        "Collaboration: RAVON"
+        "Premium"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Oracle (gallery; section Gallery, caption 'April Fools \"Cover Art\"'); song_art <- https://dynamixc4cat.fandom.com/wiki/Oracle (gallery; section Gallery, caption 'April Fools \"Cover Art\"'); song_art <- https://dynamix.miraheze.org/wiki/File:Oracle41Dynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:Oracle41Dynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
     },
@@ -99379,8 +99276,7 @@
       "collections": [
         "Collaboration: Arcaea",
         "Collaboration: OverRapid",
-        "Premium",
-        "Collaboration: RAVON"
+        "Premium"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/Oracle (gallery; section Gallery, caption 'April Fools \"New Chart\"', page-level gallery of a two-game song page (original-game event items)); reference <- https://dynamixc4cat.fandom.com/wiki/Oracle (gallery; section Gallery, caption 'April Fools \"New Chart\"', page-level gallery of a two-game song page (original-game event items)); reference <- https://dynamix.miraheze.org/wiki/File:Oracle_41_New_Chart.png (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:Oracle_41_New_Chart.png (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
     },
@@ -99420,8 +99316,7 @@
       "collections": [
         "Collaboration: Arcaea",
         "Collaboration: OverRapid",
-        "Premium",
-        "Collaboration: RAVON"
+        "Premium"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Oracle (Template:SongUV|Imgsuffix; Imgsuffix = Oracle_cover.png); song_art <- https://dynamixc4cat.fandom.com/wiki/Oracle (Template:SongUV|Imgsuffix; Imgsuffix = Oracle_cover.png); song_art <- https://dynamix.miraheze.org/wiki/File:Oracle_cover.png (filename; filename convention /(?:^|[ _])cover\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:Oracle_cover.png (filename; filename convention /(?:^|[ _])cover\\.(?:png|jpe?g)$/)"
     },
@@ -100765,10 +100660,8 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: RAVON",
         "Open Submission"
       ],
       "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/PUPA (gallery; section Gallery, caption 'Background from the BGA'); background <- https://dynamixc4cat.fandom.com/wiki/PUPA (gallery; section Gallery, caption 'Background from the BGA')"
@@ -100805,10 +100698,8 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: RAVON",
         "Open Submission"
       ],
       "notes": "role evidence: character <- https://dynamix.miraheze.org/wiki/PUPA (gallery; section Gallery, caption 'Character \"PUPA\" from the BGA'); character <- https://dynamixc4cat.fandom.com/wiki/PUPA (gallery; section Gallery, caption 'Character \"PUPA\" from the BGA')"
@@ -100844,10 +100735,8 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: RAVON",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:PUPA Chart List.png); reference <- archivist review (File:PUPA Chart List.png): visual_inspection: chart announcement 'PUPA / モリモリあつし', 'COMING SOON', level diamonds 7/10/3; chart difficulty levels are shown: reference under the amended coordinator decision of 2026-10-10 (D1: an announcement graphic that displays chart difficulty levels is reference, for one song as for several); reference <- https://dynamix.miraheze.org/wiki/File:PUPA_Chart_List.png (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:PUPA_Chart_List.png (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -100884,10 +100773,8 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: RAVON",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/PUPA (gallery; section Gallery, caption 'PUPA Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/PUPA (gallery; section Gallery, caption 'PUPA Chart List'); reference <- https://dynamix.miraheze.org/wiki/File:PUPA_Chart_List_2.png (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:PUPA_Chart_List_2.png (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -100924,10 +100811,8 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: RAVON",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/PUPA (gallery; section Gallery, caption 'PUPA Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/PUPA (gallery; section Gallery, caption 'PUPA Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/File:PUPA_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:PUPA_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -100970,9 +100855,7 @@
       "collections": [
         "Event",
         "Open Submission",
-        "Collaboration: Arcaea",
-        "Open Submission (Gold)",
-        "Collaboration: RAVON"
+        "Open Submission (Gold)"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/Fireworks (gallery; section Gallery, caption 'PUPA X Fireworks Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/PUPA (gallery; section Gallery, caption 'PUPA X Fireworks Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/Fireworks (gallery; section Gallery, caption 'PUPA X Fireworks Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/PUPA (gallery; section Gallery, caption 'PUPA X Fireworks Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/File:PUPA_X_Fireworks_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:PUPA_X_Fireworks_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
     },
@@ -101602,7 +101485,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission",
@@ -102162,7 +102044,7 @@
       ],
       "collections": [
         "Song packs (IAP)",
-        "Collaboration: RAVON"
+        "Two Square: Horoscope"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/PARALLEL_ADDRESS (Template:Song|Imgsuffix; Imgsuffix = Parallel Address BG.png); song_art <- https://dynamixc4cat.fandom.com/wiki/PARALLEL_ADDRESS (Template:Song|Imgsuffix; Imgsuffix = Parallel Address BG.png); background <- https://dynamix.miraheze.org/wiki/File:Parallel_Address_BG.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); background <- https://dynamixc4cat.fandom.com/wiki/File:Parallel_Address_BG.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
     },
@@ -104217,7 +104099,6 @@
       "collections": [
         "Event",
         "Collaboration: Arcaea",
-        "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -104284,7 +104165,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission",
@@ -107687,10 +107567,8 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: RAVON",
         "Open Submission"
       ],
       "notes": "role evidence: character <- https://dynamix.miraheze.org/wiki/Characters (link; section Event Characters > 2018); character <- https://dynamix.miraheze.org/wiki/PUPA (gallery; section Gallery, caption 'Used Character \"PUPA\"'); character <- https://dynamixc4cat.fandom.com/wiki/Characters (link; section Event Characters > 2018); character <- https://dynamixc4cat.fandom.com/wiki/PUPA (gallery; section Gallery, caption 'Used Character \"PUPA\"'); character <- https://dynamix.miraheze.org/wiki/File:Pupa-Raw.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/); character <- https://dynamixc4cat.fandom.com/wiki/File:Pupa-Raw.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/)"
@@ -107733,10 +107611,8 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: RAVON",
         "Open Submission"
       ],
       "notes": "role evidence: character <- https://dynamix.miraheze.org/wiki/Characters (link; section Event Characters > 2018); character <- https://dynamix.miraheze.org/wiki/PUPA (gallery; section Gallery, caption '\"PUPA\" Character'); character <- https://dynamixc4cat.fandom.com/wiki/Characters (link; section Event Characters > 2018); character <- https://dynamixc4cat.fandom.com/wiki/PUPA (gallery; section Gallery, caption '\"PUPA\" Character'); game_ui <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #4'); game_ui <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); game_ui <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #4); game_ui <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); ... and 2 more"
@@ -107775,10 +107651,8 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: RAVON",
         "Open Submission"
       ],
       "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018); background <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018); background <- https://dynamix.miraheze.org/wiki/File:PupaBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); background <- https://dynamixc4cat.fandom.com/wiki/File:PupaBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
@@ -107821,10 +107695,8 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: RAVON",
         "Open Submission"
       ],
       "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018); background <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018); game_ui <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #4'); game_ui <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); game_ui <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #4); game_ui <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); background <- https://dynamix.miraheze.org/wiki/File:PupaBG.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); background <- https://dynamixc4cat.fandom.com/wiki/File:PupaBG.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
@@ -107871,10 +107743,8 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: RAVON",
         "Open Submission"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/PUPA (Template:Song|Imgsuffix; Imgsuffix = PupaDynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/PUPA (Template:Song|Imgsuffix; Imgsuffix = PupaDynamix.png); song_art <- https://dynamix.miraheze.org/wiki/2018_Event (link; link=PUPA, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=PUPA, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #4', link=PUPA, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=PUPA, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2018_Event (link; section This page show any songs in 2018 Event (3.9-3.12 version)., link=PUPA, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=PUPA, image linked to an original-game song page); ... and 4 more"
@@ -108662,7 +108532,6 @@
       "collections": [
         "Collaboration",
         "Song packs (IAP)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "RAVON Collaboration"
       ],
@@ -108703,7 +108572,6 @@
       "collections": [
         "Collaboration",
         "Song packs (IAP)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "RAVON Collaboration"
       ],
@@ -108746,7 +108614,6 @@
       "collections": [
         "Collaboration",
         "Song packs (IAP)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "RAVON Collaboration"
       ],
@@ -108914,7 +108781,6 @@
       "collections": [
         "Collaboration",
         "Song packs (IAP)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "RAVON Collaboration"
       ],
@@ -109206,7 +109072,6 @@
       "collections": [
         "Collaboration: Arcaea",
         "Event",
-        "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -109246,7 +109111,6 @@
       "collections": [
         "Collaboration: Arcaea",
         "Event",
-        "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -109286,7 +109150,6 @@
       "collections": [
         "Collaboration: Arcaea",
         "Event",
-        "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -109330,7 +109193,6 @@
       "collections": [
         "Collaboration: Arcaea",
         "Event",
-        "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission",
         "Open Submission (Gold)"
@@ -111611,7 +111473,6 @@
         "Roon_kun"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission",
@@ -111663,7 +111524,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: OverRapid",
         "Open Submission"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Re_Construct (Template:Song|Imgsuffix; Imgsuffix = ReConstructDynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/Re_Construct (Template:Song|Imgsuffix; Imgsuffix = ReConstructDynamix.png); song_art <- https://dynamix.miraheze.org/wiki/2018_Event (link; link=Re_Construct, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=Re_Construct, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #4', link=Re_Construct, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=Re_Construct, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2018_Event (link; section This page show any songs in 2018 Event (3.9-3.12 version)., link=Re_Construct, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=Re_Construct, image linked to an original-game song page); ... and 4 more"
@@ -111909,7 +111769,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: OverRapid",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/Re_Construct (gallery; section Gallery, caption 'Re_Construct Chart List (First)'); reference <- https://dynamixc4cat.fandom.com/wiki/Re_Construct (gallery; section Gallery, caption 'Re_Construct Chart List (First)'); reference <- https://dynamix.miraheze.org/wiki/File:Re_Construct_Chart_List.png (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:Re_Construct_Chart_List.png (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -111948,7 +111807,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: OverRapid",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/Re_Construct (gallery; section Gallery, caption 'Re_Construct Chart List (Final)'); reference <- https://dynamixc4cat.fandom.com/wiki/Re_Construct (gallery; section Gallery, caption 'Re_Construct Chart List (Final)'); reference <- https://dynamix.miraheze.org/wiki/File:Re_Construct_Chart_List_Version2.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:Re_Construct_Chart_List_Version2.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -111987,7 +111845,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: OverRapid",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/Re_Construct (gallery; section Gallery, caption 'Re_Construct Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/Re_Construct (gallery; section Gallery, caption 'Re_Construct Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/File:Re_Construct_Comeback_Chart_List_.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:Re_Construct_Comeback_Chart_List_.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -112026,7 +111883,6 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: OverRapid",
         "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/Re_Construct (gallery; section Gallery, caption 'Re_Construct New Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/Re_Construct (gallery; section Gallery, caption 'Re_Construct New Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/File:Re_Construct_New_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:Re_Construct_New_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
@@ -112069,8 +111925,7 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: OverRapid"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/Flarebirds_of_Scarlet_Prism (gallery; section Gallery, caption 'Re_Construct X Flarebirds of Scarlet Prism Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/Re_Construct (gallery; section Gallery, caption 'Re_Construct X Flarebirds of Scarlet Prism Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/Flarebirds_of_Scarlet_Prism (gallery; section Gallery, caption 'Re_Construct X Flarebirds of Scarlet Prism Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/Re_Construct (gallery; section Gallery, caption 'Re_Construct X Flarebirds of Scarlet Prism Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/File:Re_Construct_X_Flarebirds_of_Scarlet_Prism_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:Re_Construct_X_Flarebirds_of_Scarlet_Prism_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
     },
@@ -117655,7 +117510,6 @@
         "Street"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -117700,7 +117554,6 @@
         "Street"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -117749,7 +117602,6 @@
         "Street"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -117788,7 +117640,6 @@
         "Street"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -117827,7 +117678,6 @@
         "Street"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -117872,8 +117722,7 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: Arcaea"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- https://dynamix.miraheze.org/wiki/Arcana_Idola (gallery; section Gallery, caption 'Sakura Fubuki X Arcana Idola Comeback Chart List'); reference <- https://dynamix.miraheze.org/wiki/Sakura_Fubuki (gallery; section Gallery, caption 'Sakura Fubuki X Arcana Idola Comeback Chart List', page-level gallery of a two-game song page (original-game event items)); reference <- https://dynamixc4cat.fandom.com/wiki/Arcana_Idola (gallery; section Gallery, caption 'Sakura Fubuki X Arcana Idola Comeback Chart List'); reference <- https://dynamixc4cat.fandom.com/wiki/Sakura_Fubuki (gallery; section Gallery, caption 'Sakura Fubuki X Arcana Idola Comeback Chart List', page-level gallery of a two-game song page (original-game event items)); reference <- https://dynamix.miraheze.org/wiki/File:Sakura_Fubuki_X_Arcana_Idola_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:Sakura_Fubuki_X_Arcana_Idola_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
     },
@@ -117914,7 +117763,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Arcaea",
         "Open Submission (Gold)",
         "Open Submission"
       ],
@@ -117954,7 +117802,6 @@
         "Street"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"
@@ -119235,10 +119082,8 @@
         "Jun Kuroda"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission"
       ],
       "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Used Background \"Schiffskompass\"'); background <- https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018); background <- https://dynamixc4cat.fandom.com/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Used Background \"Schiffskompass\"'); background <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018); background <- https://dynamix.miraheze.org/wiki/File:SchiffskompassBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); background <- https://dynamixc4cat.fandom.com/wiki/File:SchiffskompassBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
@@ -119281,10 +119126,8 @@
         "Jun Kuroda"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission"
       ],
       "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Background \"Schiffskompass\"'); background <- https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018); background <- https://dynamixc4cat.fandom.com/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Background \"Schiffskompass\"'); background <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018); game_ui <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #5'); game_ui <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); game_ui <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #5); game_ui <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); ... and 2 more"
@@ -120044,7 +119887,6 @@
       "collections": [
         "Collaboration: Arcaea",
         "Event",
-        "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -121001,12 +120843,12 @@
       "upstream_key": "File:SetFreeDynamix.jpg",
       "page_url": "https://dynamix.miraheze.org/wiki/File:SetFreeDynamix.jpg",
       "file_url": "https://static.wikitide.net/dynamixwiki/8/80/SetFreeDynamix.jpg",
-      "title": "SetFreeDynamix",
+      "title": "Set Free -KIVΛ Edition-",
       "role": "song_art",
       "game": "dynamix",
       "game_evidence": [
+        "https://dynamix.miraheze.org/wiki/Set_Free_-KIV%CE%9B_Edition- (Template:Song|Imgsuffix; Imgsuffix = 13308579_499783163541867_1196217679721054840_o.jpg, a file redirect to this file)",
         "https://dynamix.miraheze.org/wiki/Premium (embedded; page game: dynamix (Category:Dynamix); not referenced directly in the page text (transcluded or template-built))",
-        "https://dynamix.miraheze.org/wiki/Set_Free_-KIV%CE%9B_Edition- (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/Premium (embedded; page game: dynamix (Category:Dynamix); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/Set_Free_-KIV%CE%9B_Edition- (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))"
       ],
@@ -121031,7 +120873,7 @@
       "collections": [
         "Premium"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/File:SetFreeDynamix.jpg (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:SetFreeDynamix.jpg (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Set_Free_-KIV%CE%9B_Edition- (Template:Song|Imgsuffix; Imgsuffix = 13308579_499783163541867_1196217679721054840_o.jpg, a file redirect to this file); song_art <- https://dynamix.miraheze.org/wiki/File:SetFreeDynamix.jpg (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:SetFreeDynamix.jpg (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
     },
     {
       "id": "wikis:miraheze:File:Setsunann.jpg",
@@ -122316,10 +122158,8 @@
         "Jun Kuroda"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission"
       ],
       "notes": "role evidence: character <- https://dynamix.miraheze.org/wiki/An%C3%B6kumene (gallery; section Gallery, caption '\"Siedler\" Character Effect'); character <- https://dynamix.miraheze.org/wiki/File:Siedler-Effect.png (file category; Category:Character images); character <- https://dynamixc4cat.fandom.com/wiki/An%C3%B6kumene (gallery; section Gallery, caption '\"Siedler\" Character Effect'); character <- https://dynamixc4cat.fandom.com/wiki/File:Siedler-Effect.png (file category; Category:Character images); character <- https://dynamix.miraheze.org/wiki/File:Siedler-Effect.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/); character <- https://dynamixc4cat.fandom.com/wiki/File:Siedler-Effect.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/)"
@@ -122358,10 +122198,8 @@
         "Jun Kuroda"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission"
       ],
       "notes": "role evidence: character <- https://dynamix.miraheze.org/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Used Character \"Siedler\"'); character <- https://dynamix.miraheze.org/wiki/Characters (link; section Event Characters > 2018); character <- https://dynamix.miraheze.org/wiki/File:Siedler-Raw.png (file category; Category:Character images); character <- https://dynamixc4cat.fandom.com/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Used Character \"Siedler\"'); character <- https://dynamixc4cat.fandom.com/wiki/Characters (link; section Event Characters > 2018); character <- https://dynamixc4cat.fandom.com/wiki/File:Siedler-Raw.png (file category; Category:Character images); character <- https://dynamix.miraheze.org/wiki/File:Siedler-Raw.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/); character <- https://dynamixc4cat.fandom.com/wiki/File:Siedler-Raw.png (filename; filename convention /-(?:Raw|Still|Animated|Effect)\\.(?:png|gif|jpe?g)$/)"
@@ -122404,10 +122242,8 @@
         "Jun Kuroda"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission"
       ],
       "notes": "role evidence: character <- https://dynamix.miraheze.org/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Character \"Siedler\"'); character <- https://dynamix.miraheze.org/wiki/Characters (link; section Event Characters > 2018); character <- https://dynamixc4cat.fandom.com/wiki/An%C3%B6kumene (gallery; section Gallery, caption 'Character \"Siedler\"'); character <- https://dynamixc4cat.fandom.com/wiki/Characters (link; section Event Characters > 2018); game_ui <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #5'); game_ui <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); game_ui <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #5); game_ui <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018); ... and 2 more"
@@ -126360,7 +126196,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -126401,7 +126236,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -126446,7 +126280,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: OverRapid",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -127517,15 +127350,15 @@
       "upstream_key": "File:SpookyMacaronDynamix.png",
       "page_url": "https://dynamix.miraheze.org/wiki/File:SpookyMacaronDynamix.png",
       "file_url": "https://static.wikitide.net/dynamixwiki/b/b1/SpookyMacaronDynamix.png",
-      "title": "SpookyMacaronDynamix",
+      "title": "Spooky Macaron",
       "role": "song_art",
       "game": "dynamix",
       "game_evidence": [
         "https://dynamix.miraheze.org/wiki/2022_Event (link; link=Spooky Macaron, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Event (link; link=Spooky Macaron, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #11', link=Spooky Macaron, image linked to an original-game song page)",
+        "https://dynamix.miraheze.org/wiki/Spooky_Macaron (Template:Song|Imgsuffix; Imgsuffix = SpookyMacaron.png, a file redirect to this file)",
         "https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page)",
-        "https://dynamix.miraheze.org/wiki/Spooky_Macaron (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/2022_Event (link; section This page show any songs in 2022 Event (3.16 version)., link=Spooky Macaron, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=Spooky Macaron, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #11, link=Spooky Macaron, image linked to an original-game song page)",
@@ -127554,7 +127387,7 @@
         "Open Submission (Gold)",
         "Open Submission"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/2022_Event (link; link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #11', link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2022_Event (link; section This page show any songs in 2022 Event (3.16 version)., link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #11, link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page); ... and 2 more"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Spooky_Macaron (Template:Song|Imgsuffix; Imgsuffix = SpookyMacaron.png, a file redirect to this file); song_art <- https://dynamixc4cat.fandom.com/wiki/Spooky_Macaron (Template:Song|Imgsuffix; Imgsuffix = SpookyMacaron.png, a file redirect to this file); song_art <- https://dynamix.miraheze.org/wiki/2022_Event (link; link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #11', link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2022_Event (link; section This page show any songs in 2022 Event (3.16 version)., link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=Spooky Macaron, image linked to an original-game song page); ... and 4 more"
     },
     {
       "id": "wikis:miraheze:File:SpookyMacaronParts-HQ.png",
@@ -134449,18 +134282,18 @@
       "upstream_key": "File:TheDystopia'sTomorrowDynamix.png",
       "page_url": "https://dynamix.miraheze.org/wiki/File:TheDystopia%27sTomorrowDynamix.png",
       "file_url": "https://static.wikitide.net/dynamixwiki/f/ff/TheDystopia%27sTomorrowDynamix.png",
-      "title": "TheDystopia'sTomorrowDynamix",
+      "title": "The Dystopia's Tomorrow",
       "role": "song_art",
       "game": "dynamix",
       "game_evidence": [
         "https://dynamix.miraheze.org/wiki/2024_Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page)",
-        "https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
+        "https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow (Template:Song|Imgsuffix; Imgsuffix = The Dystopia's TomorrowDynamix.png, a file redirect to this file)",
         "https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=The Dystopia's Tomorrow, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=The Dystopia's Tomorrow, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page)",
-        "https://dynamixc4cat.fandom.com/wiki/The_Dystopia%27s_Tomorrow (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))"
+        "https://dynamixc4cat.fandom.com/wiki/The_Dystopia%27s_Tomorrow (Template:Song|Imgsuffix; Imgsuffix = The Dystopia's TomorrowDynamix.png, a file redirect to this file)"
       ],
       "source_reported": {
         "url": "https://static.wikitide.net/dynamixwiki/f/ff/TheDystopia%27sTomorrowDynamix.png",
@@ -134477,6 +134310,9 @@
       "song_titles": [
         "The Dystopia's Tomorrow"
       ],
+      "illustrators": [
+        "HAT"
+      ],
       "composers": [
         "Moonset"
       ],
@@ -134485,7 +134321,7 @@
         "Event",
         "Open Submission"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/2024_Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/File:TheDystopia'sTomorrowDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:TheDystopia'sTomorrowDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow (Template:Song|Imgsuffix; Imgsuffix = The Dystopia's TomorrowDynamix.png, a file redirect to this file); song_art <- https://dynamixc4cat.fandom.com/wiki/The_Dystopia%27s_Tomorrow (Template:Song|Imgsuffix; Imgsuffix = The Dystopia's TomorrowDynamix.png, a file redirect to this file); song_art <- https://dynamix.miraheze.org/wiki/2024_Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page); ..."
     },
     {
       "id": "wikis:miraheze:File:TheEndlessforTravellerDynamix.png",
@@ -146681,7 +146517,6 @@
         "Ryazan"
       ],
       "collections": [
-        "Collaboration: RAVON",
         "Open Submission (Silver)",
         "Open Submission",
         "Wave Test"
@@ -148949,7 +148784,6 @@
       "collections": [
         "Collaboration",
         "Song packs (IAP)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "RAVON Collaboration"
       ],
@@ -149101,7 +148935,6 @@
       "collections": [
         "Collaboration",
         "Song packs (IAP)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "RAVON Collaboration"
       ],
@@ -149143,7 +148976,6 @@
       "collections": [
         "Collaboration",
         "Song packs (IAP)",
-        "Collaboration: Paradigm:Reboot",
         "Collaboration: RAVON",
         "RAVON Collaboration"
       ],
@@ -153097,7 +152929,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -153142,7 +152973,6 @@
       ],
       "collections": [
         "Event",
-        "Collaboration: Paradigm:Reboot",
         "Open Submission (Silver)",
         "Open Submission"
       ],
@@ -160599,8 +160429,7 @@
       "collections": [
         "Event",
         "Open Submission (Gold)",
-        "Open Submission",
-        "Collaboration: Arcaea"
+        "Open Submission"
       ],
       "notes": "role evidence: reference <- list and chart-announcement rule (coordinator decision 2026-10-10, amended): an announcement graphic that displays chart difficulty levels, for one song or several, or whose primary content is a list of songs or charts (lineups; pack/collaboration cards printing several titled jackets) is kind reference regardless of the wiki category or caption that files it as promotional; list evidence: the archivist review (File:紅 & Sakura Fubuki Comeback Chart List.jpg); reference <- archivist review (File:紅 & Sakura Fubuki Comeback Chart List.jpg): visual_inspection: comeback chart list \"We're back\": 紅 / Sakura Fubuki; reference <- https://dynamix.miraheze.org/wiki/File:%E7%B4%85_&_Sakura_Fubuki_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/); reference <- https://dynamixc4cat.fandom.com/wiki/File:%E7%B4%85_&_Sakura_Fubuki_Comeback_Chart_List.jpg (filename; filename convention /chart[ _]*list|(?:^|[ _])(?:comeback|new[ _]charts?)(?:[ _.(]|$)|version[ _]update|update[ _]log/)"
     },
@@ -160640,7 +160469,6 @@
         "モリモリあつし"
       ],
       "collections": [
-        "Collaboration: Arcaea",
         "Event",
         "Open Submission (Gold)",
         "Open Submission"

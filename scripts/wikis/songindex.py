@@ -109,8 +109,10 @@ def _add(values: list[str], items: Iterable[str]) -> None:
             values.append(item)
 
 
-def category_collections(categories: Iterable[str]) -> list[str]:
-    """Pack/event/collaboration names from original-game song categories (Universe categories ignored)."""
+def category_collections(categories: Iterable[str], page: str = "") -> list[str]:
+    """Pack/event/collaboration names from original-game song categories (Universe categories ignored) of the song page
+    titled ``page``: no collaboration name for a song the category's own page lists as none
+    (config.NON_COLLABORATION_SONGS)."""
     result: list[str] = []
     for category in categories:
         if classify._universe_category(category):
@@ -122,13 +124,19 @@ def category_collections(categories: Iterable[str]) -> list[str]:
         elif SUBMISSION_TRACK.match(category):
             _add(result, [f"Open Submission ({SUBMISSION_TRACK.match(category).group(1)})"])
         elif COLLAB_SONGS.match(category) and COLLAB_SONGS.match(category).group(1) not in NOT_COLLAB:
-            _add(result, [f"Collaboration: {COLLAB_SONGS.match(category).group(1)}"])
+            if page not in config.NON_COLLABORATION_SONGS.get(category, ()):
+                _add(result, [f"Collaboration: {COLLAB_SONGS.match(category).group(1)}"])
     return result
 
 
 def package_members(inventory: Inventory, pages: Mapping[str, classify.PageInfo]) -> dict[str, list[str]]:
-    """Song page title -> original-game package names, from ``[[File:...|link=Song]]`` entries on package pages."""
+    """Song page title -> original-game package names, from ``[[File:...|link=Song]]`` entries on package pages. A link
+    that is no page title (a page redirect, or a title with ``#``) names the only song page with the same loose key."""
     members: dict[str, list[str]] = {}
+    songs: dict[str, list[str]] = {}
+    for title, info in pages.items():
+        if info.songs:
+            songs.setdefault(wikitext.normalize_key(title), []).append(title)
     for title, info in pages.items():
         if not info.package or info.game != "dynamix":
             continue
@@ -137,6 +145,9 @@ def package_members(inventory: Inventory, pages: Mapping[str, classify.PageInfo]
         for ref in wikitext.file_refs(content):
             if ref.link:
                 target = wikitext.canonical_page_title(ref.link)
+                if target not in pages:
+                    same_key = songs.get(wikitext.normalize_key(ref.link), [])
+                    target = same_key[0] if len(same_key) == 1 else target
                 if target and target != title:
                     _add(members.setdefault(target, []), [name])
     return members
@@ -154,7 +165,6 @@ def _credit(source: config.WikiSource, record: classify.SongRecord, collections:
         composer_field=record.composer_field,
         illustrator_raw=record.illustrator_raw,
         composer_raw=record.composer_raw,
-        imgsuffix=record.imgsuffix,
         collections=list(collections),
     )
 
@@ -186,9 +196,8 @@ def build(inventories: Mapping[str, Inventory], ja_lists: Mapping[str, list[jawi
             if entry is None:
                 main = (originals or others or universe)[0].title
                 entry = entries[title] = SongEntry(key=title, title=main)
-            collections = category_collections(info.categories) + [
-                name for name in packages.get(title, []) if name not in category_collections(info.categories)
-            ]
+            collections = category_collections(info.categories, title)
+            _add(collections, packages.get(title, []))
             per_wiki.setdefault(title, {})[key] = {
                 "original": originals,
                 "universe": universe,

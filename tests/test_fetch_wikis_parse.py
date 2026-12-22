@@ -1787,6 +1787,51 @@ class SmallHelperTests(unittest.TestCase):
             ["Event", "Open Submission (Gold)", "Collaboration: RAVON"],
         )
 
+    def test_package_members_through_redirects_and_hash_titles(self) -> None:
+        """A package page's link= that is no page title (a page redirect left out of the page list, or a "#" that a
+        page title cannot hold) names the one song page whose title differs only in case, spacing or punctuation."""
+        songs = ("Danse de Romani", "8-Bit Goa 4", "HOPE", "Hope!!", "Kinnara")
+        links = ("Danse De Romani", "8-Bit Goa #4", "Hope", "Kinnara", "Dynamix")
+        pages = {title: _song_page(title, title + ".png") for title in songs}
+        content = "\n".join(f"[[File:{index}.png|link={link}]]" for index, link in enumerate(links))
+        pages["Kplecraft"] = {
+            "title": "Kplecraft",
+            "ns": 0,
+            "fullurl": "u",
+            "categories": [{"title": "Category:Song Package"}, {"title": "Category:Dynamix"}],
+            "revision": {"content": content},
+        }
+        inventory = discover.Inventory(config.MIRAHEZE, "", "", pages=pages)
+        index = songindex.build({"miraheze": inventory}, {})
+        self.assertEqual(
+            {title: index.lookup(title).collections for title in songs},
+            {title: [] if title in ("HOPE", "Hope!!") else ["Kplecraft"] for title in songs},  # "Hope": two songs
+        )
+
+    def test_non_collaboration_songs_get_no_collaboration_collection(self) -> None:
+        """A game's song category also holds songs its page lists under "Non Collaboration Songs"
+        (config.NON_COLLABORATION_SONGS): only that game's label is left out, other collections stay."""
+        pages = {}
+        for title, categories in (
+            ("Sakura Fubuki", ["Category:Event songs", "Category:Arcaea Songs"]),
+            ("Essence of Twilight", ["Category:Collaboration Songs", "Category:Arcaea Songs"]),
+            ("Oracle", ["Category:Arcaea Songs", "Category:RAVON Songs"]),
+        ):
+            page = _song_page(title, title + ".png")
+            pages[title] = dict(page, categories=[{"title": category} for category in categories])
+        inventories = {
+            source.key: discover.Inventory(source, "", "", pages=pages) for source in (config.MIRAHEZE, config.FANDOM)
+        }
+        index = songindex.build(inventories, {})
+        self.assertEqual(
+            {title: index.lookup(title).collections for title in pages},
+            {
+                "Sakura Fubuki": ["Event"],
+                "Essence of Twilight": ["Collaboration", "Collaboration: Arcaea"],
+                "Oracle": ["Collaboration: Arcaea"],
+            },
+        )
+
 
 def _song_page(title: str, imgsuffix: str, gallery: str = "", extra: str = "") -> dict:
     text = f"{{{{Song\n|Artist = Composer of {title}\n|Imgsuffix = {imgsuffix}\n}}}}\n"
@@ -1851,6 +1896,41 @@ class SongMappingTests(unittest.TestCase):
             )
         character = self.decide(evidence["File:Nova-Raw.png"])
         self.assertEqual((character.role, character.songs), ("character", ["Nova Highway"]))
+
+    def test_cover_named_through_a_file_redirect(self) -> None:
+        """The song page's Imgsuffix keeps the old name of a renamed file, which is a redirect now: the file is the
+        song's cover on both wikis, although only one reports the redirect. A broken Imgsuffix stays no evidence."""
+        page = _song_page("Cosmic Pulse", "CosmicPulse.png")
+        text = page["revision"]["content"].replace("|Imgsuffix", "|Cover Artist = ariiol\n|Imgsuffix")
+        page["revision"] = dict(page["revision"], content=text)
+        pages = {"Cosmic Pulse": page, "Broken Link": _song_page("Broken Link", "Missing.png")}
+        files = {"File:CosmicPulseDynamix.png": {"mime": "image/png"}}
+        redirect = {"ns": 6, "title": "File:CosmicPulse.png", "redirect": True}
+        inventories = {
+            "miraheze": discover.Inventory(
+                config.MIRAHEZE,
+                "",
+                "",
+                files=files,
+                pages=pages,
+                filepages={"File:CosmicPulseDynamix.png": {"linkshere": [redirect]}},
+            ),
+            "fandom": discover.Inventory(config.FANDOM, "", "", files=files, pages=pages),
+        }
+        index = songindex.build(inventories, {})
+        plans = discover.build_plans(inventories, index, include_animated=False, review_table={}, note_table={})
+        for key, [plan] in plans.items():
+            with self.subTest(wiki=key):
+                decision = plan.decision
+                self.assertEqual(
+                    (decision.role, decision.game, decision.mapping), ("song_art", "dynamix", "confirmed_wiki")
+                )
+                self.assertEqual((plan.song_titles, plan.illustrators), (["Cosmic Pulse"], ["ariiol"]))
+                self.assertEqual(plan.candidate["title"], "Cosmic Pulse")
+                self.assertEqual(
+                    [(item["field"], item["quote"]) for item in decision.mapping_evidence],
+                    [("Template:Song|Imgsuffix", "Imgsuffix = CosmicPulse.png, a file redirect to this file")],
+                )
 
     def test_cover_shown_only_by_another_songs_caption(self) -> None:
         """No Imgsuffix names the file: a 'Cover Art of "<song>"' caption in another song's gallery names the cover's

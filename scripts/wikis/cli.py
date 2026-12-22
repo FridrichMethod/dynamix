@@ -90,10 +90,6 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     return args
 
 
-class _Interrupted(Exception):
-    pass
-
-
 class Runner:
     def __init__(
         self,
@@ -368,7 +364,7 @@ class Runner:
             raise errors[0]
 
     def exit_code(self) -> int:
-        if any(not self.inventories[key].complete for key in self.mediawiki_selected):
+        if self.mediawiki_selected and not self.evidence_complete:  # either English wiki, also the unselected one
             return 2
         if any(page.error for key in self.selected if key in self.ja for page in self.ja[key]):
             return 2

@@ -346,10 +346,12 @@ def page_evidence(
     files: Mapping[str, Mapping[str, Any]],
     song_pages: Mapping[str, list[SongRecord]],
     song_titles: Mapping[str, tuple[str, str]] | None = None,
+    redirects: Mapping[str, str] | None = None,
 ) -> list[tuple[str, Evidence]]:
     """``(file title, Evidence)`` for every file reference on an article page. ``song_titles`` (see
     :func:`original_song_titles`) lets a cover-art caption that quotes another original-game song's title name that
-    song instead of the host page's."""
+    song instead of the host page's. ``redirects`` (title of a file redirect -> the file) resolves an ``Imgsuffix``
+    that keeps the old name of a renamed cover."""
     content = (page.get("revision") or {}).get("content") or ""
     found_regions = wikitext.regions(content)
     found_headings = wikitext.headings(content)
@@ -357,6 +359,9 @@ def page_evidence(
     imgsuffix = {(song.template, song.imgsuffix): song for song in info.songs if song.imgsuffix}
     for ref in wikitext.file_refs(content):
         file_title = "File:" + ref.name
+        is_imgsuffix = ref.context == "template" and ref.template in SONG_TEMPLATES and ref.param == "Imgsuffix"
+        if is_imgsuffix and redirects:
+            file_title = redirects.get(file_title, file_title)
         if file_title not in files:
             continue  # broken file link or a title another wiki has; usage lists cover real embeddings
         inside = wikitext.regions_at(found_regions, ref.offset)
@@ -377,12 +382,14 @@ def page_evidence(
         role, strength, song, song_page, context = None, 0, None, None, ref.context
         other_games: tuple[str, ...] = ()
         listed = False
-        if ref.context == "template" and ref.template in SONG_TEMPLATES and ref.param == "Imgsuffix":
+        if is_imgsuffix:
             record = imgsuffix.get((ref.template, ref.name))
             role, strength, game = "song_art", 3, SONG_TEMPLATES[ref.template]
             song, song_page = (record.title if record else info.title), info.title
             context = f"Template:{ref.template}|Imgsuffix"
             detail = f"Imgsuffix = {ref.raw[:120]}"
+            if file_title != "File:" + ref.name:
+                detail += ", a file redirect to this file"
         elif ref.context == "template":
             context = f"Template:{ref.template}|{ref.param}"
             if config.SITE_UI_TEMPLATE_RE.match(f"Template:{ref.template}"):
@@ -1007,11 +1014,17 @@ def collect(
     evidence: dict[str, list[Evidence]] = {title: [] for title in files}
     direct: dict[str, set[str]] = {title: set() for title in files}
     titles = original_song_titles(pages.values())
+    filepages = filepages or {}
+    redirects = {
+        entry["title"]: file_title
+        for file_title in files
+        for entry in filepages.get(file_title, {}).get("linkshere") or []
+        if entry.get("redirect") and isinstance(entry.get("title"), str) and entry["title"] not in files
+    }
     for title, page in sorted(raw_pages.items()):
-        for file_title, item in page_evidence(source, page, pages[title], files, by_page_title, titles):
+        for file_title, item in page_evidence(source, page, pages[title], files, by_page_title, titles, redirects):
             evidence[file_title].append(item)
             direct[file_title].add(title)
-    filepages = filepages or {}
     for file_title in files:
         evidence[file_title].extend(
             usage_evidence(source, file_title, usage.get(file_title, {}), pages, direct[file_title])
