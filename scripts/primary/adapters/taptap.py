@@ -9,7 +9,8 @@ thumbnail, is a ``video_placeholder`` and the icon a ``game_ui`` exclusion; ever
 ``app_videos`` (``thumbnail``, and ``raw_cover``: the video's first frame, ``video-picture/<id>/first.jpg``) is a
 ``video_placeholder`` exclusion too, so each image of the payload is accounted for. A screenshot entry without a
 readable ``original_url`` is a ``pending`` candidate and a discovery error, and it keeps ``app-screenshots`` open, so a
-payload change never marks archived screenshots as removed upstream.
+payload change never marks archived screenshots as removed upstream. An app object that lists no screenshot is a
+discovery error that keeps it open too.
 """
 
 from __future__ import annotations
@@ -243,6 +244,8 @@ def discover(ctx: Any, seed: Mapping[str, Any]) -> model.Discovery:
         try:
             html, _, _ = ctx.client.get_text(page_url)
             app = find_app(nuxt_payload(html), identifier)
+            if app is not None and not app.get("screenshots"):
+                raise ValueError("the app object lists no screenshots")
         except net.FetchError as error:
             discovery.candidates.append(
                 model.error_draft(base.page_key(page_url), page_url, "TapTap app page", error, phase="discover")

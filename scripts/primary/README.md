@@ -55,8 +55,8 @@ python -I scripts/fetch_<family>.py [--metadata-only] [--resume] [--verify] [--r
   page or post failed to read in this run (a discovery error draft names that page), or while a list that holds it
   (`Discovery.holds`) is open. These lists hold: a Wayback CDX query (the captures it matches); the iTunes lookup
   list (its lookup screenshots); a seed page of `page_links` (not read, no matching link, or a link skipped), Google
-  Play (not read, or no screenshot found), the App Store (not read, or shelves not recognized) or TapTap (not read,
-  payload not recognized, or no app object of the identifier), with the earlier candidates of that page (for
+  Play, the App Store or TapTap (not read, shelves or payload not recognized, no app object of the identifier, or no
+  screenshot found), with the earlier candidates of that page (for
   `page_links` also a file that another seed page linked first: the candidate's `Also linked from <url>.` notes name
   the other seed pages that link it, and keep naming one that linked it earlier while that page is not read
   completely, also when another page lists the file again (a page read completely without the file is no longer
