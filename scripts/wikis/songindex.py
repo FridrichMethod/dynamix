@@ -165,7 +165,6 @@ def _credit(source: config.WikiSource, record: classify.SongRecord, collections:
         composer_field=record.composer_field,
         illustrator_raw=record.illustrator_raw,
         composer_raw=record.composer_raw,
-        imgsuffix=record.imgsuffix,
         collections=list(collections),
     )
 

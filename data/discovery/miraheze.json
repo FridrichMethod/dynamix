@@ -48631,18 +48631,18 @@
       "upstream_key": "File:FUNKTIME!!!Dynamix.png",
       "page_url": "https://dynamix.miraheze.org/wiki/File:FUNKTIME!!!Dynamix.png",
       "file_url": "https://static.wikitide.net/dynamixwiki/2/23/FUNKTIME%21%21%21Dynamix.png",
-      "title": "FUNKTIME!!!Dynamix",
+      "title": "FUNK TIME!!!",
       "role": "song_art",
       "game": "dynamix",
       "game_evidence": [
         "https://dynamix.miraheze.org/wiki/2024_Event (link; link=FUNK TIME!!!, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Event (link; link=FUNK TIME!!!, image linked to an original-game song page)",
+        "https://dynamix.miraheze.org/wiki/FUNK_TIME!!! (Template:Song|Imgsuffix; Imgsuffix = FUNK TIME!!!Dynamix.png)",
         "https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page)",
-        "https://dynamix.miraheze.org/wiki/FUNK_TIME!!! (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=FUNK TIME!!!, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=FUNK TIME!!!, image linked to an original-game song page)",
-        "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page)",
-        "https://dynamixc4cat.fandom.com/wiki/FUNK_TIME!!! (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))"
+        "https://dynamixc4cat.fandom.com/wiki/FUNK_TIME!!! (Template:Song|Imgsuffix; Imgsuffix = FUNK TIME!!!Dynamix.png)",
+        "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page)"
       ],
       "source_reported": {
         "url": "https://static.wikitide.net/dynamixwiki/2/23/FUNKTIME%21%21%21Dynamix.png",
@@ -48659,6 +48659,9 @@
       "song_titles": [
         "FUNK TIME!!!"
       ],
+      "illustrators": [
+        "HAT"
+      ],
       "composers": [
         "RAYの丼/VQMD"
       ],
@@ -48667,7 +48670,7 @@
         "Event",
         "Open Submission"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/2024_Event (link; link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/File:FUNKTIME!!!Dynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:FUNKTIME!!!Dynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/FUNK_TIME!!! (Template:Song|Imgsuffix; Imgsuffix = FUNK TIME!!!Dynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/FUNK_TIME!!! (Template:Song|Imgsuffix; Imgsuffix = FUNK TIME!!!Dynamix.png); song_art <- https://dynamix.miraheze.org/wiki/2024_Event (link; link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=FUNK TIME!!!, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=ISERA (DNX Edit), image linked to an original-game song page); ... and 2 more"
     },
     {
       "id": "wikis:miraheze:File:FUNK_TIME!!!BG-HQ.png",
@@ -64588,7 +64591,7 @@
       "upstream_key": "File:HoshizoratoraberuDynamix.png",
       "page_url": "https://dynamix.miraheze.org/wiki/File:HoshizoratoraberuDynamix.png",
       "file_url": "https://static.wikitide.net/dynamixwiki/0/04/HoshizoratoraberuDynamix.png",
-      "title": "HoshizoratoraberuDynamix",
+      "title": "ほしぞらトラベル",
       "role": "song_art",
       "game": "dynamix",
       "game_evidence": [
@@ -64596,7 +64599,7 @@
         "https://dynamix.miraheze.org/wiki/Event (link; link=ほしぞらトラベル, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #3', link=ほしぞらトラベル, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page)",
-        "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
+        "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB (Template:Song|Imgsuffix; Imgsuffix = Hoshizoratoraberu.png)",
         "https://dynamixc4cat.fandom.com/wiki/2018_Event (link; section This page show any songs in 2018 Event (3.9-3.12 version)., link=ほしぞらトラベル, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=ほしぞらトラベル, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #3, link=ほしぞらトラベル, image linked to an original-game song page)",
@@ -64617,6 +64620,9 @@
       "song_titles": [
         "ほしぞらトラベル"
       ],
+      "illustrators": [
+        "BerryVerrine"
+      ],
       "composers": [
         "奏音"
       ],
@@ -64625,7 +64631,7 @@
         "Open Submission (Gold)",
         "Open Submission"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/2018_Event (link; link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #3', link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2018_Event (link; section This page show any songs in 2018 Event (3.9-3.12 version)., link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #3, link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page); ... and 2 more"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB (Template:Song|Imgsuffix; Imgsuffix = Hoshizoratoraberu.png); song_art <- https://dynamix.miraheze.org/wiki/2018_Event (link; link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #3', link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2018_Event (link; section This page show any songs in 2018 Event (3.9-3.12 version)., link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=ほしぞらトラベル, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #3, link=ほしぞらトラベル, image linked to an original-game song page); ... and 3 more"
     },
     {
       "id": "wikis:miraheze:File:How_to_edit.png",
@@ -89694,8 +89700,8 @@
       "game": "dynamix",
       "game_evidence": [
         "https://dynamix.miraheze.org/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page)",
+        "https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle (Template:Song|Imgsuffix; Imgsuffix = Ad6637f81a4c510fa47513a66759252dd52aa5f8.jpg)",
         "https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page)",
-        "https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Moonlight_of_Sand_Castle (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))"
@@ -89715,6 +89721,9 @@
       "song_titles": [
         "Moonlight of Sand Castle"
       ],
+      "illustrators": [
+        "NanoKun"
+      ],
       "composers": [
         "旅人E"
       ],
@@ -89722,7 +89731,7 @@
         "Collaboration: Arcaea",
         "Free"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page)"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle (Template:Song|Imgsuffix; Imgsuffix = Ad6637f81a4c510fa47513a66759252dd52aa5f8.jpg); song_art <- https://dynamix.miraheze.org/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Free (link; link=Moonlight of Sand Castle, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page)"
     },
     {
       "id": "wikis:miraheze:File:MoonlitWandererBG-HQ.png",
@@ -120834,12 +120843,12 @@
       "upstream_key": "File:SetFreeDynamix.jpg",
       "page_url": "https://dynamix.miraheze.org/wiki/File:SetFreeDynamix.jpg",
       "file_url": "https://static.wikitide.net/dynamixwiki/8/80/SetFreeDynamix.jpg",
-      "title": "SetFreeDynamix",
+      "title": "Set Free -KIVΛ Edition-",
       "role": "song_art",
       "game": "dynamix",
       "game_evidence": [
+        "https://dynamix.miraheze.org/wiki/Set_Free_-KIV%CE%9B_Edition- (Template:Song|Imgsuffix; Imgsuffix = 13308579_499783163541867_1196217679721054840_o.jpg)",
         "https://dynamix.miraheze.org/wiki/Premium (embedded; page game: dynamix (Category:Dynamix); not referenced directly in the page text (transcluded or template-built))",
-        "https://dynamix.miraheze.org/wiki/Set_Free_-KIV%CE%9B_Edition- (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/Premium (embedded; page game: dynamix (Category:Dynamix); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/Set_Free_-KIV%CE%9B_Edition- (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))"
       ],
@@ -120864,7 +120873,7 @@
       "collections": [
         "Premium"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/File:SetFreeDynamix.jpg (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:SetFreeDynamix.jpg (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Set_Free_-KIV%CE%9B_Edition- (Template:Song|Imgsuffix; Imgsuffix = 13308579_499783163541867_1196217679721054840_o.jpg); song_art <- https://dynamix.miraheze.org/wiki/File:SetFreeDynamix.jpg (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:SetFreeDynamix.jpg (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
     },
     {
       "id": "wikis:miraheze:File:Setsunann.jpg",
@@ -127341,15 +127350,15 @@
       "upstream_key": "File:SpookyMacaronDynamix.png",
       "page_url": "https://dynamix.miraheze.org/wiki/File:SpookyMacaronDynamix.png",
       "file_url": "https://static.wikitide.net/dynamixwiki/b/b1/SpookyMacaronDynamix.png",
-      "title": "SpookyMacaronDynamix",
+      "title": "Spooky Macaron",
       "role": "song_art",
       "game": "dynamix",
       "game_evidence": [
         "https://dynamix.miraheze.org/wiki/2022_Event (link; link=Spooky Macaron, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Event (link; link=Spooky Macaron, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #11', link=Spooky Macaron, image linked to an original-game song page)",
+        "https://dynamix.miraheze.org/wiki/Spooky_Macaron (Template:Song|Imgsuffix; Imgsuffix = SpookyMacaron.png)",
         "https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page)",
-        "https://dynamix.miraheze.org/wiki/Spooky_Macaron (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/2022_Event (link; section This page show any songs in 2022 Event (3.16 version)., link=Spooky Macaron, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=Spooky Macaron, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #11, link=Spooky Macaron, image linked to an original-game song page)",
@@ -127378,7 +127387,7 @@
         "Open Submission (Gold)",
         "Open Submission"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/2022_Event (link; link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #11', link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2022_Event (link; section This page show any songs in 2022 Event (3.16 version)., link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event_Bundles (link; section Event Bundle #11, link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page); ... and 2 more"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Spooky_Macaron (Template:Song|Imgsuffix; Imgsuffix = SpookyMacaron.png); song_art <- https://dynamixc4cat.fandom.com/wiki/Spooky_Macaron (Template:Song|Imgsuffix; Imgsuffix = SpookyMacaron.png); song_art <- https://dynamix.miraheze.org/wiki/2022_Event (link; link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #11', link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2022_Event (link; section This page show any songs in 2022 Event (3.16 version)., link=Spooky Macaron, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=Spooky Macaron, image linked to an original-game song page); ... and 4 more"
     },
     {
       "id": "wikis:miraheze:File:SpookyMacaronParts-HQ.png",
@@ -134273,18 +134282,18 @@
       "upstream_key": "File:TheDystopia'sTomorrowDynamix.png",
       "page_url": "https://dynamix.miraheze.org/wiki/File:TheDystopia%27sTomorrowDynamix.png",
       "file_url": "https://static.wikitide.net/dynamixwiki/f/ff/TheDystopia%27sTomorrowDynamix.png",
-      "title": "TheDystopia'sTomorrowDynamix",
+      "title": "The Dystopia's Tomorrow",
       "role": "song_art",
       "game": "dynamix",
       "game_evidence": [
         "https://dynamix.miraheze.org/wiki/2024_Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page)",
         "https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page)",
-        "https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
+        "https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow (Template:Song|Imgsuffix; Imgsuffix = The Dystopia's TomorrowDynamix.png)",
         "https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=The Dystopia's Tomorrow, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=The Dystopia's Tomorrow, image linked to an original-game song page)",
         "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page)",
-        "https://dynamixc4cat.fandom.com/wiki/The_Dystopia%27s_Tomorrow (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))"
+        "https://dynamixc4cat.fandom.com/wiki/The_Dystopia%27s_Tomorrow (Template:Song|Imgsuffix; Imgsuffix = The Dystopia's TomorrowDynamix.png)"
       ],
       "source_reported": {
         "url": "https://static.wikitide.net/dynamixwiki/f/ff/TheDystopia%27sTomorrowDynamix.png",
@@ -134301,6 +134310,9 @@
       "song_titles": [
         "The Dystopia's Tomorrow"
       ],
+      "illustrators": [
+        "HAT"
+      ],
       "composers": [
         "Moonset"
       ],
@@ -134309,7 +134321,7 @@
         "Event",
         "Open Submission"
       ],
-      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/2024_Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/File:TheDystopia'sTomorrowDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:TheDystopia'sTomorrowDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
+      "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow (Template:Song|Imgsuffix; Imgsuffix = The Dystopia's TomorrowDynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/The_Dystopia%27s_Tomorrow (Template:Song|Imgsuffix; Imgsuffix = The Dystopia's TomorrowDynamix.png); song_art <- https://dynamix.miraheze.org/wiki/2024_Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Event (link; link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/2024_Event (link; section This page show any songs in 2024 Event (3.17-3.18 version)., link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Event (link; section This page show all songs for Special and Event., link=The Dystopia's Tomorrow, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page); ... and 2 more"
     },
     {
       "id": "wikis:miraheze:File:TheEndlessforTravellerDynamix.png",

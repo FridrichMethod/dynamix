@@ -123,7 +123,6 @@ class SongCredit:
     composer_field: str | None
     illustrator_raw: str
     composer_raw: str
-    imgsuffix: str | None
     collections: list[str]
 
 
@@ -466,9 +465,11 @@ def _attach_songs(plan: Plan, items: list[classify.Evidence], song_index: Any) -
                 plan.credit_evidence.append(
                     _credit("composer", name, credit, credit.composer_field, credit.composer_raw)
                 )
-        # Illustrators only for the song's own cover: this file is the Imgsuffix of its Template:Song on some wiki.
+        # Illustrators only for the song's own cover: this file is the Imgsuffix of its Template:Song on some wiki
+        # (named directly or through a file redirect, see classify.page_evidence).
         is_cover = decision.role == "song_art" and any(
-            credit.imgsuffix and "File:" + credit.imgsuffix == plan.title for credit in entry.credits
+            item.context in ("Template:Song|Imgsuffix", "Template:SongOther|Imgsuffix") and item.song_page == entry.key
+            for item in items
         )
         for name in entry.illustrators if is_cover else []:
             credit = next((c for c in entry.credits if name in c.illustrators), None)

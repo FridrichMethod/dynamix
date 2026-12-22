@@ -13183,7 +13183,7 @@
       "id": "wikis:fandom:0af37de217185368",
       "source_id": "wikis:fandom",
       "candidate_id": "wikis:fandom:File:SpookyMacaronDynamix.png",
-      "title": "SpookyMacaronDynamix",
+      "title": "Spooky Macaron",
       "kind": "song_art",
       "game": "dynamix",
       "page_url": "https://dynamixc4cat.fandom.com/wiki/File:SpookyMacaronDynamix.png",
@@ -13214,54 +13214,18 @@
         "Open Submission (Gold)",
         "Open Submission"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
-          "url": "https://dynamix.miraheze.org/wiki/2022_Event",
-          "field": "link",
-          "quote": "link=Spooky Macaron, image linked to an original-game song page",
+          "url": "https://dynamix.miraheze.org/wiki/Spooky_Macaron",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = SpookyMacaron.png",
           "source_id": "wikis:miraheze"
         },
         {
-          "url": "https://dynamix.miraheze.org/wiki/Event",
-          "field": "link",
-          "quote": "link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Event_Bundles",
-          "field": "link",
-          "quote": "tab 'Event Bundle #11', link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/2022_Event",
-          "field": "link",
-          "quote": "section This page show any songs in 2022 Event (3.16 version)., link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event",
-          "field": "link",
-          "quote": "section This page show all songs for Special and Event., link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event_Bundles",
-          "field": "link",
-          "quote": "section Event Bundle #11, link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page",
+          "url": "https://dynamixc4cat.fandom.com/wiki/Spooky_Macaron",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = SpookyMacaron.png",
           "source_id": "wikis:fandom"
         }
       ],
@@ -16536,7 +16500,7 @@
       "id": "wikis:fandom:0de3e5c90dd33ec3",
       "source_id": "wikis:fandom",
       "candidate_id": "wikis:fandom:File:SetFreeDynamix.jpg",
-      "title": "SetFreeDynamix",
+      "title": "Set Free -KIVΛ Edition-",
       "kind": "song_art",
       "game": "dynamix",
       "page_url": "https://dynamixc4cat.fandom.com/wiki/File:SetFreeDynamix.jpg",
@@ -16565,19 +16529,13 @@
       "collections": [
         "Premium"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
           "url": "https://dynamix.miraheze.org/wiki/Set_Free_-KIV%CE%9B_Edition-",
-          "field": "embedded",
-          "quote": "embedded by the page of the original-game song 'Set Free -KIVΛ Edition-' (its only Template:Song); role from the filename convention",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = 13308579_499783163541867_1196217679721054840_o.jpg",
           "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Set_Free_-KIV%CE%9B_Edition-",
-          "field": "embedded",
-          "quote": "embedded by the page of the original-game song 'Set Free -KIVΛ Edition-' (its only Template:Song); role from the filename convention",
-          "source_id": "wikis:fandom"
         }
       ],
       "quality": {
@@ -47908,7 +47866,7 @@
       "id": "wikis:fandom:2824d34f572c22f8",
       "source_id": "wikis:fandom",
       "candidate_id": "wikis:fandom:File:TheDystopia'sTomorrowDynamix.png",
-      "title": "TheDystopia'sTomorrowDynamix",
+      "title": "The Dystopia's Tomorrow",
       "kind": "song_art",
       "game": "dynamix",
       "page_url": "https://dynamixc4cat.fandom.com/wiki/File:TheDystopia%27sTomorrowDynamix.png",
@@ -47924,7 +47882,9 @@
       "width": 1024,
       "height": 576,
       "fetched_at": "2026-10-10T17:43:45Z",
-      "illustrators": [],
+      "illustrators": [
+        "HAT"
+      ],
       "composers": [
         "Moonset"
       ],
@@ -47939,42 +47899,18 @@
         "Event",
         "Open Submission"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
-          "url": "https://dynamix.miraheze.org/wiki/2024_Event",
-          "field": "link",
-          "quote": "link=The Dystopia's Tomorrow, image linked to an original-game song page",
+          "url": "https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = The Dystopia's TomorrowDynamix.png",
           "source_id": "wikis:miraheze"
         },
         {
-          "url": "https://dynamix.miraheze.org/wiki/Event",
-          "field": "link",
-          "quote": "link=The Dystopia's Tomorrow, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/2024_Event",
-          "field": "link",
-          "quote": "section This page show any songs in 2024 Event (3.17-3.18 version)., link=The Dystopia's Tomorrow, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event",
-          "field": "link",
-          "quote": "section This page show all songs for Special and Event., link=The Dystopia's Tomorrow, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page",
+          "url": "https://dynamixc4cat.fandom.com/wiki/The_Dystopia%27s_Tomorrow",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = The Dystopia's TomorrowDynamix.png",
           "source_id": "wikis:fandom"
         }
       ],
@@ -47986,7 +47922,7 @@
       },
       "rights": {
         "holder": "C4Cat Entertainment Limited and/or the credited artist",
-        "creator": null,
+        "creator": "HAT",
         "url": "https://dynamixc4cat.fandom.com/wiki/File:TheDystopia%27sTomorrowDynamix.png",
         "license": null,
         "restrictions": null
@@ -48023,6 +47959,13 @@
           "url": "https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow",
           "field": "Template:Song|Compound Artist Link",
           "quote": "[[Artists#Moonset|Moonset]]"
+        },
+        {
+          "role": "illustrator",
+          "name": "HAT",
+          "url": "https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow",
+          "field": "Template:Song|Cover Artist",
+          "quote": "HAT"
         }
       ],
       "upstream_status": "current"
@@ -53812,7 +53755,9 @@
       "width": 1920,
       "height": 1080,
       "fetched_at": "2026-10-10T17:43:11Z",
-      "illustrators": [],
+      "illustrators": [
+        "NanoKun"
+      ],
       "composers": [
         "旅人E"
       ],
@@ -53826,31 +53771,13 @@
         "Collaboration: Arcaea",
         "Free"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
-          "url": "https://dynamix.miraheze.org/wiki/Free",
-          "field": "link",
-          "quote": "link=Moonlight of Sand Castle, image linked to an original-game song page",
+          "url": "https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = Ad6637f81a4c510fa47513a66759252dd52aa5f8.jpg",
           "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Free",
-          "field": "link",
-          "quote": "link=Moonlight of Sand Castle, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
         }
       ],
       "quality": {
@@ -53861,7 +53788,7 @@
       },
       "rights": {
         "holder": "C4Cat Entertainment Limited and/or the credited artist",
-        "creator": null,
+        "creator": "NanoKun",
         "url": "https://dynamixc4cat.fandom.com/wiki/File:Moonlight_of_Sand_Castle.jpg",
         "license": null,
         "restrictions": null
@@ -53898,6 +53825,13 @@
           "url": "https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle",
           "field": "Template:Song|Compound Artist Link",
           "quote": "[[Artists#EBICO_.2F_.E6.97.85.E4.BA.BAE_.2F_ICBM|旅人E]]"
+        },
+        {
+          "role": "illustrator",
+          "name": "NanoKun",
+          "url": "https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle",
+          "field": "Template:Song|Cover Artist",
+          "quote": "NanoKun"
         }
       ],
       "upstream_status": "current",
@@ -209122,7 +209056,7 @@
       "id": "wikis:fandom:a1981b9f4b87d016",
       "source_id": "wikis:fandom",
       "candidate_id": "wikis:fandom:File:FUNKTIME!!!Dynamix.png",
-      "title": "FUNKTIME!!!Dynamix",
+      "title": "FUNK TIME!!!",
       "kind": "song_art",
       "game": "dynamix",
       "page_url": "https://dynamixc4cat.fandom.com/wiki/File:FUNKTIME!!!Dynamix.png",
@@ -209138,7 +209072,9 @@
       "width": 1024,
       "height": 576,
       "fetched_at": "2026-10-10T17:42:42Z",
-      "illustrators": [],
+      "illustrators": [
+        "HAT"
+      ],
       "composers": [
         "RAYの丼/VQMD"
       ],
@@ -209153,30 +209089,18 @@
         "Event",
         "Open Submission"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
-          "url": "https://dynamix.miraheze.org/wiki/2024_Event",
-          "field": "link",
-          "quote": "link=FUNK TIME!!!, image linked to an original-game song page",
+          "url": "https://dynamix.miraheze.org/wiki/FUNK_TIME!!!",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = FUNK TIME!!!Dynamix.png",
           "source_id": "wikis:miraheze"
         },
         {
-          "url": "https://dynamix.miraheze.org/wiki/Event",
-          "field": "link",
-          "quote": "link=FUNK TIME!!!, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/2024_Event",
-          "field": "link",
-          "quote": "section This page show any songs in 2024 Event (3.17-3.18 version)., link=FUNK TIME!!!, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event",
-          "field": "link",
-          "quote": "section This page show all songs for Special and Event., link=FUNK TIME!!!, image linked to an original-game song page",
+          "url": "https://dynamixc4cat.fandom.com/wiki/FUNK_TIME!!!",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = FUNK TIME!!!Dynamix.png",
           "source_id": "wikis:fandom"
         }
       ],
@@ -209188,7 +209112,7 @@
       },
       "rights": {
         "holder": "C4Cat Entertainment Limited and/or the credited artist",
-        "creator": null,
+        "creator": "HAT",
         "url": "https://dynamixc4cat.fandom.com/wiki/File:FUNKTIME!!!Dynamix.png",
         "license": null,
         "restrictions": null
@@ -209225,6 +209149,13 @@
           "url": "https://dynamix.miraheze.org/wiki/FUNK_TIME!!!",
           "field": "Template:Song|Compound Artist Link",
           "quote": "[[Artists#RAYの丼|RAYの丼]]/[[Artists#VQMD|VQMD]]"
+        },
+        {
+          "role": "illustrator",
+          "name": "HAT",
+          "url": "https://dynamix.miraheze.org/wiki/FUNK_TIME!!!",
+          "field": "Template:Song|Cover Artist",
+          "quote": "HAT"
         }
       ],
       "upstream_status": "current"
@@ -268004,7 +267935,7 @@
       "id": "wikis:fandom:d366410b7dc6ea23",
       "source_id": "wikis:fandom",
       "candidate_id": "wikis:fandom:File:HoshizoratoraberuDynamix.png",
-      "title": "HoshizoratoraberuDynamix",
+      "title": "ほしぞらトラベル",
       "kind": "song_art",
       "game": "dynamix",
       "page_url": "https://dynamixc4cat.fandom.com/wiki/File:HoshizoratoraberuDynamix.png",
@@ -268020,7 +267951,9 @@
       "width": 1024,
       "height": 576,
       "fetched_at": "2026-10-10T17:42:51Z",
-      "illustrators": [],
+      "illustrators": [
+        "BerryVerrine"
+      ],
       "composers": [
         "奏音"
       ],
@@ -268035,55 +267968,13 @@
         "Open Submission (Gold)",
         "Open Submission"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
-          "url": "https://dynamix.miraheze.org/wiki/2018_Event",
-          "field": "link",
-          "quote": "link=ほしぞらトラベル, image linked to an original-game song page",
+          "url": "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = Hoshizoratoraberu.png",
           "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Event",
-          "field": "link",
-          "quote": "link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Event_Bundles",
-          "field": "link",
-          "quote": "tab 'Event Bundle #3', link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/2018_Event",
-          "field": "link",
-          "quote": "section This page show any songs in 2018 Event (3.9-3.12 version)., link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event",
-          "field": "link",
-          "quote": "section This page show all songs for Special and Event., link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event_Bundles",
-          "field": "link",
-          "quote": "section Event Bundle #3, link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
         }
       ],
       "quality": {
@@ -268094,7 +267985,7 @@
       },
       "rights": {
         "holder": "C4Cat Entertainment Limited and/or the credited artist",
-        "creator": null,
+        "creator": "BerryVerrine",
         "url": "https://dynamixc4cat.fandom.com/wiki/File:HoshizoratoraberuDynamix.png",
         "license": null,
         "restrictions": null
@@ -268131,6 +268022,13 @@
           "url": "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB",
           "field": "Template:Song|Artist",
           "quote": "奏音"
+        },
+        {
+          "role": "illustrator",
+          "name": "BerryVerrine",
+          "url": "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB",
+          "field": "Template:Song|Cover Artist",
+          "quote": "BerryVerrine"
         }
       ],
       "upstream_status": "current"
@@ -338593,7 +338491,7 @@
       "id": "wikis:miraheze:0af37de217185368",
       "source_id": "wikis:miraheze",
       "candidate_id": "wikis:miraheze:File:SpookyMacaronDynamix.png",
-      "title": "SpookyMacaronDynamix",
+      "title": "Spooky Macaron",
       "kind": "song_art",
       "game": "dynamix",
       "page_url": "https://dynamix.miraheze.org/wiki/File:SpookyMacaronDynamix.png",
@@ -338624,54 +338522,18 @@
         "Open Submission (Gold)",
         "Open Submission"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
-          "url": "https://dynamix.miraheze.org/wiki/2022_Event",
-          "field": "link",
-          "quote": "link=Spooky Macaron, image linked to an original-game song page",
+          "url": "https://dynamix.miraheze.org/wiki/Spooky_Macaron",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = SpookyMacaron.png",
           "source_id": "wikis:miraheze"
         },
         {
-          "url": "https://dynamix.miraheze.org/wiki/Event",
-          "field": "link",
-          "quote": "link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Event_Bundles",
-          "field": "link",
-          "quote": "tab 'Event Bundle #11', link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/2022_Event",
-          "field": "link",
-          "quote": "section This page show any songs in 2022 Event (3.16 version)., link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event",
-          "field": "link",
-          "quote": "section This page show all songs for Special and Event., link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event_Bundles",
-          "field": "link",
-          "quote": "section Event Bundle #11, link=Spooky Macaron, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2022, link=Spooky Macaron, image linked to an original-game song page",
+          "url": "https://dynamixc4cat.fandom.com/wiki/Spooky_Macaron",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = SpookyMacaron.png",
           "source_id": "wikis:fandom"
         }
       ],
@@ -341946,7 +341808,7 @@
       "id": "wikis:miraheze:0de3e5c90dd33ec3",
       "source_id": "wikis:miraheze",
       "candidate_id": "wikis:miraheze:File:SetFreeDynamix.jpg",
-      "title": "SetFreeDynamix",
+      "title": "Set Free -KIVΛ Edition-",
       "kind": "song_art",
       "game": "dynamix",
       "page_url": "https://dynamix.miraheze.org/wiki/File:SetFreeDynamix.jpg",
@@ -341975,19 +341837,13 @@
       "collections": [
         "Premium"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
           "url": "https://dynamix.miraheze.org/wiki/Set_Free_-KIV%CE%9B_Edition-",
-          "field": "embedded",
-          "quote": "embedded by the page of the original-game song 'Set Free -KIVΛ Edition-' (its only Template:Song); role from the filename convention",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = 13308579_499783163541867_1196217679721054840_o.jpg",
           "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Set_Free_-KIV%CE%9B_Edition-",
-          "field": "embedded",
-          "quote": "embedded by the page of the original-game song 'Set Free -KIVΛ Edition-' (its only Template:Song); role from the filename convention",
-          "source_id": "wikis:fandom"
         }
       ],
       "quality": {
@@ -373604,7 +373460,7 @@
       "id": "wikis:miraheze:2824d34f572c22f8",
       "source_id": "wikis:miraheze",
       "candidate_id": "wikis:miraheze:File:TheDystopia'sTomorrowDynamix.png",
-      "title": "TheDystopia'sTomorrowDynamix",
+      "title": "The Dystopia's Tomorrow",
       "kind": "song_art",
       "game": "dynamix",
       "page_url": "https://dynamix.miraheze.org/wiki/File:TheDystopia%27sTomorrowDynamix.png",
@@ -373620,7 +373476,9 @@
       "width": 1024,
       "height": 576,
       "fetched_at": "2026-10-10T17:25:28Z",
-      "illustrators": [],
+      "illustrators": [
+        "HAT"
+      ],
       "composers": [
         "Moonset"
       ],
@@ -373635,42 +373493,18 @@
         "Event",
         "Open Submission"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
-          "url": "https://dynamix.miraheze.org/wiki/2024_Event",
-          "field": "link",
-          "quote": "link=The Dystopia's Tomorrow, image linked to an original-game song page",
+          "url": "https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = The Dystopia's TomorrowDynamix.png",
           "source_id": "wikis:miraheze"
         },
         {
-          "url": "https://dynamix.miraheze.org/wiki/Event",
-          "field": "link",
-          "quote": "link=The Dystopia's Tomorrow, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/2024_Event",
-          "field": "link",
-          "quote": "section This page show any songs in 2024 Event (3.17-3.18 version)., link=The Dystopia's Tomorrow, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event",
-          "field": "link",
-          "quote": "section This page show all songs for Special and Event., link=The Dystopia's Tomorrow, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2024, link=The Dystopia's Tomorrow, image linked to an original-game song page",
+          "url": "https://dynamixc4cat.fandom.com/wiki/The_Dystopia%27s_Tomorrow",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = The Dystopia's TomorrowDynamix.png",
           "source_id": "wikis:fandom"
         }
       ],
@@ -373682,7 +373516,7 @@
       },
       "rights": {
         "holder": "C4Cat Entertainment Limited and/or the credited artist",
-        "creator": null,
+        "creator": "HAT",
         "url": "https://dynamix.miraheze.org/wiki/File:TheDystopia%27sTomorrowDynamix.png",
         "license": null,
         "restrictions": null
@@ -373719,6 +373553,13 @@
           "url": "https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow",
           "field": "Template:Song|Compound Artist Link",
           "quote": "[[Artists#Moonset|Moonset]]"
+        },
+        {
+          "role": "illustrator",
+          "name": "HAT",
+          "url": "https://dynamix.miraheze.org/wiki/The_Dystopia%27s_Tomorrow",
+          "field": "Template:Song|Cover Artist",
+          "quote": "HAT"
         }
       ],
       "upstream_status": "current"
@@ -379508,7 +379349,9 @@
       "width": 1920,
       "height": 1080,
       "fetched_at": "2026-10-10T17:25:02Z",
-      "illustrators": [],
+      "illustrators": [
+        "NanoKun"
+      ],
       "composers": [
         "旅人E"
       ],
@@ -379522,31 +379365,13 @@
         "Collaboration: Arcaea",
         "Free"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
-          "url": "https://dynamix.miraheze.org/wiki/Free",
-          "field": "link",
-          "quote": "link=Moonlight of Sand Castle, image linked to an original-game song page",
+          "url": "https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = Ad6637f81a4c510fa47513a66759252dd52aa5f8.jpg",
           "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Free",
-          "field": "link",
-          "quote": "link=Moonlight of Sand Castle, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > New charts, link=Moonlight of Sand Castle, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
         }
       ],
       "quality": {
@@ -379557,7 +379382,7 @@
       },
       "rights": {
         "holder": "C4Cat Entertainment Limited and/or the credited artist",
-        "creator": null,
+        "creator": "NanoKun",
         "url": "https://dynamix.miraheze.org/wiki/File:Moonlight_of_Sand_Castle.jpg",
         "license": null,
         "restrictions": null
@@ -379594,6 +379419,13 @@
           "url": "https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle",
           "field": "Template:Song|Compound Artist Link",
           "quote": "[[Artists#EBICO_.2F_.E6.97.85.E4.BA.BAE_.2F_ICBM|旅人E]]"
+        },
+        {
+          "role": "illustrator",
+          "name": "NanoKun",
+          "url": "https://dynamix.miraheze.org/wiki/Moonlight_of_Sand_Castle",
+          "field": "Template:Song|Cover Artist",
+          "quote": "NanoKun"
         }
       ],
       "upstream_status": "current",
@@ -535848,7 +535680,7 @@
       "id": "wikis:miraheze:a1981b9f4b87d016",
       "source_id": "wikis:miraheze",
       "candidate_id": "wikis:miraheze:File:FUNKTIME!!!Dynamix.png",
-      "title": "FUNKTIME!!!Dynamix",
+      "title": "FUNK TIME!!!",
       "kind": "song_art",
       "game": "dynamix",
       "page_url": "https://dynamix.miraheze.org/wiki/File:FUNKTIME!!!Dynamix.png",
@@ -535864,7 +535696,9 @@
       "width": 1024,
       "height": 576,
       "fetched_at": "2026-10-10T17:24:40Z",
-      "illustrators": [],
+      "illustrators": [
+        "HAT"
+      ],
       "composers": [
         "RAYの丼/VQMD"
       ],
@@ -535879,30 +535713,18 @@
         "Event",
         "Open Submission"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
-          "url": "https://dynamix.miraheze.org/wiki/2024_Event",
-          "field": "link",
-          "quote": "link=FUNK TIME!!!, image linked to an original-game song page",
+          "url": "https://dynamix.miraheze.org/wiki/FUNK_TIME!!!",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = FUNK TIME!!!Dynamix.png",
           "source_id": "wikis:miraheze"
         },
         {
-          "url": "https://dynamix.miraheze.org/wiki/Event",
-          "field": "link",
-          "quote": "link=FUNK TIME!!!, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/2024_Event",
-          "field": "link",
-          "quote": "section This page show any songs in 2024 Event (3.17-3.18 version)., link=FUNK TIME!!!, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event",
-          "field": "link",
-          "quote": "section This page show all songs for Special and Event., link=FUNK TIME!!!, image linked to an original-game song page",
+          "url": "https://dynamixc4cat.fandom.com/wiki/FUNK_TIME!!!",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = FUNK TIME!!!Dynamix.png",
           "source_id": "wikis:fandom"
         }
       ],
@@ -535914,7 +535736,7 @@
       },
       "rights": {
         "holder": "C4Cat Entertainment Limited and/or the credited artist",
-        "creator": null,
+        "creator": "HAT",
         "url": "https://dynamix.miraheze.org/wiki/File:FUNKTIME!!!Dynamix.png",
         "license": null,
         "restrictions": null
@@ -535951,6 +535773,13 @@
           "url": "https://dynamix.miraheze.org/wiki/FUNK_TIME!!!",
           "field": "Template:Song|Compound Artist Link",
           "quote": "[[Artists#RAYの丼|RAYの丼]]/[[Artists#VQMD|VQMD]]"
+        },
+        {
+          "role": "illustrator",
+          "name": "HAT",
+          "url": "https://dynamix.miraheze.org/wiki/FUNK_TIME!!!",
+          "field": "Template:Song|Cover Artist",
+          "quote": "HAT"
         }
       ],
       "upstream_status": "current"
@@ -595575,7 +595404,7 @@
       "id": "wikis:miraheze:d366410b7dc6ea23",
       "source_id": "wikis:miraheze",
       "candidate_id": "wikis:miraheze:File:HoshizoratoraberuDynamix.png",
-      "title": "HoshizoratoraberuDynamix",
+      "title": "ほしぞらトラベル",
       "kind": "song_art",
       "game": "dynamix",
       "page_url": "https://dynamix.miraheze.org/wiki/File:HoshizoratoraberuDynamix.png",
@@ -595591,7 +595420,9 @@
       "width": 1024,
       "height": 576,
       "fetched_at": "2026-10-10T17:24:46Z",
-      "illustrators": [],
+      "illustrators": [
+        "BerryVerrine"
+      ],
       "composers": [
         "奏音"
       ],
@@ -595606,55 +595437,13 @@
         "Open Submission (Gold)",
         "Open Submission"
       ],
-      "mapping_status": "inferred",
+      "mapping_status": "confirmed_wiki",
       "mapping_evidence": [
         {
-          "url": "https://dynamix.miraheze.org/wiki/2018_Event",
-          "field": "link",
-          "quote": "link=ほしぞらトラベル, image linked to an original-game song page",
+          "url": "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB",
+          "field": "Template:Song|Imgsuffix",
+          "quote": "Imgsuffix = Hoshizoratoraberu.png",
           "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Event",
-          "field": "link",
-          "quote": "link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Event_Bundles",
-          "field": "link",
-          "quote": "tab 'Event Bundle #3', link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamix.miraheze.org/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:miraheze"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/2018_Event",
-          "field": "link",
-          "quote": "section This page show any songs in 2018 Event (3.9-3.12 version)., link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event",
-          "field": "link",
-          "quote": "section This page show all songs for Special and Event., link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Event_Bundles",
-          "field": "link",
-          "quote": "section Event Bundle #3, link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
-        },
-        {
-          "url": "https://dynamixc4cat.fandom.com/wiki/Store/Dynamix",
-          "field": "link",
-          "quote": "section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, link=ほしぞらトラベル, image linked to an original-game song page",
-          "source_id": "wikis:fandom"
         }
       ],
       "quality": {
@@ -595665,7 +595454,7 @@
       },
       "rights": {
         "holder": "C4Cat Entertainment Limited and/or the credited artist",
-        "creator": null,
+        "creator": "BerryVerrine",
         "url": "https://dynamix.miraheze.org/wiki/File:HoshizoratoraberuDynamix.png",
         "license": null,
         "restrictions": null
@@ -595702,6 +595491,13 @@
           "url": "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB",
           "field": "Template:Song|Artist",
           "quote": "奏音"
+        },
+        {
+          "role": "illustrator",
+          "name": "BerryVerrine",
+          "url": "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB",
+          "field": "Template:Song|Cover Artist",
+          "quote": "BerryVerrine"
         }
       ],
       "upstream_status": "current"
