@@ -90,7 +90,8 @@ class SniffAndInspectTests(MediaTestCase):
 
     def test_every_picture_of_a_multi_picture_jpeg_is_size_checked(self):
         """The primary picture's size says nothing about the others. Pillow before 13 set up a later picture without
-        any check: an oversized one was decoded, and one with more channels was written past the primary's buffer."""
+        any check: an oversized one was decoded, and a color one after a grayscale primary of the same size was written
+        past the primary's buffer."""
         buffer = io.BytesIO()
         Image.new("L", (8, 8)).save(buffer, "MPO", save_all=True, append_images=[Image.new("L", (64, 64))])
         file = self.write("bomb.jpg", buffer.getvalue())
