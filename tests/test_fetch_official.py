@@ -1683,6 +1683,29 @@ class FacebookTests(OfficialTestCase):
         self.assertEqual(self.manifest()["failures"], [])
         self.verify()
 
+    def test_photo_permalink_resolves_to_the_photo_url_of_the_same_id(self):
+        photo = "https://www.facebook.com/c4cat.dynamix/photos/a.299148080272044/1622507284602777/"
+        rules = [{"match": "^1622507284602777$", "role": "promotional", "evidence_quotes": ["Own The Night"]}]
+        for fbid, disposition in (("1622507284602777", "downloaded"), ("1622507284602778", "pending")):
+            with self.subTest(fbid=fbid), tempfile.TemporaryDirectory() as temp:
+                self.root = Path(temp)
+                page = text("facebook_post.html").replace(
+                    "https://www.facebook.com/c4cat.dynamix/posts/comeback-track-event/1848526438667526/",
+                    f"https://www.facebook.com/photo/?fbid={fbid}&amp;set=a.299148080272044",
+                )
+                network = FakeNetwork(
+                    {
+                        photo: {"text": page},
+                        self.IMAGE: {"bytes": image_bytes("JPEG", (60, 34)), "content_type": "image/jpeg"},
+                    }
+                )
+                self.run_family([self.seed([{"key": "1622507284602777", "url": photo}], rules)], network)
+                candidate = self.candidates("official:facebook")["1622507284602777"]
+                self.assertEqual(candidate["disposition"], disposition, candidate.get("reason"))
+                if disposition == "pending":
+                    self.assertIn("not the c4cat.dynamix page", candidate["reason"])
+                self.verify()
+
     def test_permalink_leaving_the_page_is_held(self):
         page = text("facebook_post.html").replace(
             "https://www.facebook.com/c4cat.dynamix/posts/", "https://www.facebook.com/someone.else/posts/"
