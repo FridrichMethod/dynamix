@@ -510,7 +510,7 @@ https://github.com/FridrichMethod/dynamix
         function fitNotes() {
             var steps = [];
             slideNotes.removeAttribute("data-fit");
-            for (var i = 0; i < FIT_STEPS.length && (reachesRow() || artStage.clientHeight < STAGE_MIN); i++) {
+            for (var i = 0; i < FIT_STEPS.length && (reachesRow() || artStage.getBoundingClientRect().height < STAGE_MIN); i++) {
                 steps.push(FIT_STEPS[i]);
                 slideNotes.setAttribute("data-fit", steps.join(" "));
             }
