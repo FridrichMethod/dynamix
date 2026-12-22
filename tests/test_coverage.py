@@ -178,6 +178,23 @@ class FixtureCoverageTests(Base):
             ],
         )
 
+    def test_identical_files_in_different_variant_groups_are_reported(self):
+        self.assertEqual(coverage.build(self.root)["mismatches"]["record_disagreements"], [])
+        cosmic = fx.find_record(self.root, source_id="artists:x:ariiol_", kind="song_art")
+        copy = fx.add_record(
+            self.root, fx.copy_record(self.root, cosmic, "wikis:fixture-mirror", variant_group="fixture-other-group")
+        )
+        self.assertEqual(
+            coverage.build(self.root)["mismatches"]["record_disagreements"],
+            [
+                {
+                    "sha256": cosmic["sha256"],
+                    "field": "variant_group",
+                    "values": {cosmic["id"]: cosmic.get("variant_group"), copy["id"]: "fixture-other-group"},
+                }
+            ],
+        )
+
     def test_a_successor_merged_under_another_primary_is_reported(self):
         self.assertEqual(coverage.build(self.root)["mismatches"]["successor_not_primary"], [])
         current = fx.find_record(self.root, title="Dynamix background 03", upstream_status="current")

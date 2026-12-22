@@ -299,7 +299,7 @@
 
 - **曲目索引分歧。** 当 wiki 之间对某首曲目有分歧时，曲目索引保留一条 `disagreements` 记录，写明曲目、字段和各来源的值。以这种方式记录的字段包括 `title`（例如 Miraheze 与日文 wiki 拼写不同的曲名）、`composers`、`presence`（某来源列出、但英文 wiki 上没有曲目页面的曲目）、`release_status`（出现在日文删除曲目列表中的曲目）和 `in_original_game`。`fetch_wikis.py` 在 `data/discovery/song-index.wikis.json` 中提出这些记录；覆盖率报告统计的是 `data/sources/song-index.json` 中整合后的列表，即 `mismatches.song_index_disagreements`（曲目和字段）。
 - **来源声明不一致。** `mismatches.source_reported` 列出来源声明的值（SHA-1、字节数、尺寸或 MIME 类型）与保存的字节不一致的每条记录。来源没有声明的值无法比较，从不算作不一致。
-- **记录之间的分歧。** `mismatches.record_disagreements` 列出字节相同、但不同来源的记录对类型或版本组意见不一的文件。
+- **记录之间的分歧。** `mismatches.record_disagreements` 列出字节相同、但不同来源的记录对版本组意见不一的文件。同一文件的记录对类型意见不一时，构建会直接失败。
 - **曲目索引与记录的对照。** `mismatches.song_index_artwork` 列出曲目索引中的 `artwork_asset_ids` 与写明该曲目的当前曲绘不一致的曲目；当前曲绘指任一类别中类型为 `song_art`、且 `upstream_status` 不是 `removed` 或 `superseded` 的记录。`fetch_wikis.py` 只提出 wiki 的记录，因此其他类别的曲绘在整合后的索引写入它之前会列在这里。
 - **其他交叉检查。** `mismatches.transformed_records` 列出已知的平台重新编码；`successor_not_primary` 列出继任记录不是其目录条目主记录的被替换记录。
 
