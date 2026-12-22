@@ -7,7 +7,8 @@ those are platform-served files, so a cover is never called the illustrator's ma
 rendition the page advertises (``artwork_url``, ``og:image``); the upgraded URL is only the download URL. A release cover is **external
 release art** until a seed rule ties it to the in-game jacket, and a page that announces a *rejected submission* is
 excluded by the model guard regardless of any Dynamix keyword on it. With ``params.handle`` the uploader's SoundCloud
-permalink must match, otherwise the candidate is held as ``pending``.
+permalink must match, otherwise the candidate is held as ``pending``. A SoundCloud page without the sound object (its
+HTTP 200 answer for a track that does not exist) is a failed read, never judged by its Open Graph tags alone.
 
 A ``{"tracks_of": "<handle>"}`` item reads the account's ``soundcloud.com/<handle>/tracks`` page once and adds every
 server-rendered track (``<article itemprop="track">`` links) as an item keyed by its permalink, so an official account's
@@ -25,6 +26,7 @@ import json
 import re
 from collections.abc import Iterable, Mapping
 from typing import Any
+from urllib.parse import urlsplit
 
 from lib import net
 
@@ -181,6 +183,9 @@ def discover(ctx: Any, seed: Mapping[str, Any]) -> model.Discovery:
         title = item.get("title") or key
         try:
             html, final_url, _ = ctx.client.get_text(page_url)
+            sound = soundcloud_sound(html)
+            if sound is None and urlsplit(page_url).hostname == "soundcloud.com":
+                raise net.FetchError("the page holds no track data", url=page_url, http_status=200)
         except net.FetchError as error:
             discovery.candidates.append(model.error_draft(key, page_url, title, error, phase="discover"))
             base.mark_unread(discovery, "seed-pages", error)
@@ -189,7 +194,6 @@ def discover(ctx: Any, seed: Mapping[str, Any]) -> model.Discovery:
         texts: dict[str, str] = {}
         image = None
         reported_time = None
-        sound = soundcloud_sound(html)
         if sound is not None:
             user = sound.get("user") if isinstance(sound.get("user"), dict) else {}
             texts.update(

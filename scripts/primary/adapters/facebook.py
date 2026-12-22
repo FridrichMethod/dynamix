@@ -91,8 +91,9 @@ _REACTIONS = re.compile(r"^[\d.,KM]+\s+reactions?(?:\s*·\s*[\d.,KM]+\s+(?:share
 
 
 def on_page(url: str | None, page: str, item_url: str) -> bool:
-    """Whether the resolved page is the seed page's own content: a URL under ``/<page>/``, or the ``/reel/<id>/`` that
-    the page's own ``/videos/<id>`` permalink redirects to (same numeric ID)."""
+    """Whether the resolved page is the seed page's own content: a URL under ``/<page>/``, the ``/reel/<id>/`` that the
+    page's own ``/videos/<id>`` permalink redirects to, or the ``/photo/?fbid=<id>`` that is the canonical URL of its own
+    ``/photos/.../<id>`` permalink (same numeric ID)."""
     if not url:
         return False
     parts = urlsplit(url)
@@ -100,6 +101,9 @@ def on_page(url: str | None, page: str, item_url: str) -> bool:
         return False
     if parts.path.rstrip("/") == f"/{page}" or parts.path.startswith(f"/{page}/"):
         return True
+    photo = re.search(r"/photos/(?:[^/]+/)?(\d+)/?$", urlsplit(item_url).path)
+    if photo and parts.path.rstrip("/") == "/photo":
+        return parse_qs(parts.query).get("fbid") == [photo.group(1)]
     reel = re.fullmatch(r"/reel/(\d+)/?", parts.path)
     video = re.search(r"/videos/(?:[^/]+/)?(\d+)/?$", urlsplit(item_url).path)
     return bool(reel and video and reel.group(1) == video.group(1))
@@ -165,6 +169,7 @@ def discover(ctx: Any, seed: Mapping[str, Any]) -> model.Discovery:
             if item.get("notes"):
                 draft.candidate_extra["notes"] = item["notes"]
             discovery.candidates.append(draft)
+            base.mark_unread(discovery, "seed-permalinks", net.BlockedError("login redirect", url=url))
             continue
         if not on_page(og.get("og:url") or final_url, page, url):
             rule = model.hold(

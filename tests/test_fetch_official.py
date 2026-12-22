@@ -271,6 +271,14 @@ class AppleTests(OfficialTestCase):
         self.assertEqual(statuses, {"mzl.aaaa.png": "current", "mzl.bbbb.png": "current"})
         self.verify()
 
+    def test_a_lookup_app_without_screenshots_keeps_the_list_open(self):
+        snapshot, statuses = self.lookup_rerun([])
+        self.assertEqual(snapshot["continuation"]["itunes-lookup"], "no-screenshots-hk")
+        self.assertFalse(snapshot["discovery_complete"])
+        self.assertTrue(any(error["message"].startswith("lookup hk:") for error in snapshot["errors"]))
+        self.assertEqual(statuses, {"mzl.aaaa.png": "current", "mzl.bbbb.png": "current"})
+        self.verify()
+
     def test_a_lookup_screenshot_no_longer_listed_is_removed(self):
         snapshot, statuses = self.lookup_rerun([self.LOOKUP_SIZED + "mzl.aaaa.png/406x228bb.png"])
         self.assertTrue(snapshot["discovery_complete"])
@@ -289,6 +297,41 @@ class AppleTests(OfficialTestCase):
                 self.assertEqual(snapshot["continuation"]["product-media-shelves"], token)
                 self.assertFalse(snapshot["discovery_complete"])
                 self.assertEqual(self.manifest()["assets"], [])
+
+    def test_a_product_page_without_a_readable_screenshot_keeps_the_shelves_open(self):
+        # Renamed shelves or items and empty shelves list nothing, and a screenshot without a usable template names no
+        # upload (alone or among readable ones): no evidence that the archived files were removed.
+        page, sized = text("apple_page.html"), "https://is1-ssl.mzstatic.com/image/thumb/Purple123/v4/f0/9c/ad/"
+        files = {
+            f"{sized}{name}": {"bytes": image_bytes("PNG", (80, 37 + index)), "content_type": "image/png"}
+            for index, name in enumerate(
+                (
+                    "f09cad41-0b41-d96d-5c48-be8c76b110f4/pr_source.png/2688x1242bb.png",
+                    "a89c0c45-e49f-72ab-0a80-754c422d057f/pr_source.png/2732x2048bb.png",
+                )
+            )
+        }
+        upload = f'": "{sized}a89c0c45-e49f-72ab-0a80-754c422d057f/'
+        for old, new, message in (
+            ('"product_media_', '"media_', "lists a screenshot"),
+            ('"screenshot"', '"image"', "lists a screenshot"),
+            ('"items": [{', '"items": [], "entries": [{', "lists a screenshot"),
+            ('"template"', '"urlTemplate"', "phone screenshot 1 has no usable template"),
+            (f'"template{upload}', f'"urlTemplate{upload}', "pad screenshot 1 has no usable template"),
+        ):
+            with self.subTest(changed=old), tempfile.TemporaryDirectory() as temp:
+                self.root = Path(temp)
+                self.run_family([self.seed([{"url": self.PAGE}])], FakeNetwork({self.PAGE: {"text": page}, **files}))
+                self.assertEqual(len(self.manifest()["assets"]), 2)
+                self.assertIn(old, page)
+                answer = {"text": page.replace(old, new)}
+                self.run_family([self.seed([{"url": self.PAGE}])], FakeNetwork({self.PAGE: answer, **files}))
+                snapshot = manifest.load_discovery(self.root, "official:apple-store")
+                self.assertEqual(snapshot["continuation"]["product-media-shelves"], "structure-not-recognized")
+                self.assertFalse(snapshot["discovery_complete"])
+                self.assertTrue(any(message in error["message"] for error in snapshot["errors"]))
+                self.assertEqual({a["upstream_status"] for a in self.manifest()["assets"]}, {"current"})
+                self.verify()
 
     def test_an_unread_product_page_keeps_its_earlier_candidates(self):
         """A trailer placeholder (excluded) and a screenshot whose download failed have no archived bytes: an unread or
@@ -427,6 +470,21 @@ class GooglePlayTests(OfficialTestCase):
                 ("AAA", [f"{lh}AAA=w526-h296"]),  # the srcset holds one (unusable) URL, not a BBB screenshot
                 ("CCC", [f"{lh}CCC=w526-h296", f"{lh}CCC=w1052-h592", f"{lh}CCC=w1578-h888"]),
             ],
+        )
+
+    def test_a_marker_on_the_button_around_the_image_is_read(self):
+        lh = "https://play-lh.googleusercontent.com/"
+        page = (
+            "<html><body>"
+            f'<button data-screenshot-index="0"><img alt="Screenshot 1 of 2" src="{lh}AAA=w526-h296"></button>'
+            f'<button data-screenshot-index="1"><img alt="Screenshot 2 of 2" src="{lh}BBB=w526-h296" '
+            f'srcset="{lh}BBB=w1052-h592 2x"></button>'
+            f'<img alt="A reviewer" src="{lh}CCC=s64">'
+            "</body></html>"
+        )
+        self.assertEqual(
+            [(shot["token"], shot["srcs"]) for shot in google_play.screenshots(page, self.EN)],
+            [("AAA", [f"{lh}AAA=w526-h296"]), ("BBB", [f"{lh}BBB=w526-h296", f"{lh}BBB=w1052-h592"])],
         )
 
     def test_an_unread_listing_keeps_its_earlier_candidates(self):
@@ -672,9 +730,9 @@ class TapTapTests(OfficialTestCase):
         self.assertIn(f"archived as {exact['id']}", copy["quality"]["notes"])
         self.verify()
 
-    def screenshot_rerun(self, change=None, answer=None):
-        """Archive both fixture screenshots, then rerun with ``change(payload)`` applied to the page's devalue array
-        (or with the page route ``answer``)."""
+    def screenshot_rerun(self, change=None, answer=None, match="^screenshot:"):
+        """Archive the fixture images whose key ``match`` admits (both screenshots), then rerun with ``change(payload)``
+        applied to the page's devalue array (or with the page route ``answer``)."""
         page = text("taptap_app.html")
         head, rest = page.split('data-ssr="true">', 1)
         body, tail = rest.split("</script>", 1)
@@ -692,6 +750,10 @@ class TapTapTests(OfficialTestCase):
                 "bytes": image_bytes("JPEG", (13, 7)),
                 "content_type": "image/jpeg",
             },
+            f"{base}4395ff13f01cca52f28efb2a1694bce9.jpg": {
+                "bytes": image_bytes("JPEG", (102, 50)),
+                "content_type": "image/jpeg",
+            },
         }
         seed = {
             "id": "official:taptap",
@@ -703,7 +765,7 @@ class TapTapTests(OfficialTestCase):
             "params": {"identifier": "com.c4cat.dynamix"},
             "quality": QUALITY,
             "items": [{"url": "https://www.taptap.cn/app/7082"}],
-            "rules": [{"match": "^screenshot:", "role": "store_screenshot"}],
+            "rules": [{"match": match, "role": "store_screenshot"}],
         }
         self.run_family([seed], FakeNetwork({seed["url"]: {"text": page}, **files}))
         self.assertEqual({a["upstream_status"] for a in self.manifest()["assets"]}, {"current"})
@@ -811,6 +873,32 @@ class TapTapTests(OfficialTestCase):
 
         snapshot = self.assert_unread_page_keeps_screenshots_current("app-not-found", change=other_app)
         self.assertTrue(any("com.c4cat.dynamix" in error["message"] for error in snapshot["errors"]))
+
+    def test_an_app_without_screenshots_keeps_the_list_open(self):
+        def empty(payload):
+            self.screenshot_entries(payload).clear()
+
+        def undefined(payload):
+            next(v for v in payload if isinstance(v, dict) and "screenshots" in v)["screenshots"] = -1
+
+        for change in (empty, undefined):
+            with self.subTest(change=change.__name__), tempfile.TemporaryDirectory() as temp:
+                self.root = Path(temp)
+                snapshot = self.assert_unread_page_keeps_screenshots_current("structure-not-recognized", change=change)
+                self.assertTrue(any("lists no screenshots" in error["message"] for error in snapshot["errors"]))
+
+    def test_an_unparseable_banner_keeps_the_list_open(self):
+        def undefined_url(payload):
+            app = next(v for v in payload if isinstance(v, dict) and "screenshots" in v)
+            payload[app["banner"]]["original_url"] = -1
+
+        snapshot, statuses = self.screenshot_rerun(undefined_url, match="^(screenshot|banner):")
+        self.assertEqual(snapshot["continuation"]["app-screenshots"], "structure-not-recognized")
+        self.assertFalse(snapshot["discovery_complete"])
+        self.assertTrue(any("banner" in error["message"] for error in snapshot["errors"]))
+        self.assertEqual(statuses.pop("4395ff13f01cca52f28efb2a1694bce9.jpg"), "current")
+        self.assertEqual(set(statuses.values()), {"current"})
+        self.verify()
 
     def test_a_screenshot_no_longer_listed_is_removed(self):
         def drop_second(payload):
@@ -1594,11 +1682,36 @@ class FacebookTests(OfficialTestCase):
         found = self.candidates("official:facebook")
         self.assertEqual(found["1"]["disposition"], "blocked")
         self.assertIn("login page", found["1"]["reason"])
+        snapshot = manifest.load_discovery(self.root, "official:facebook")
+        self.assertEqual(snapshot["continuation"]["seed-permalinks"], "not-read:blocked")  # the photo was not read
         self.assertEqual(found["258082247123314"]["disposition"], "downloaded")
         asset = self.manifest()["assets"][0]
         self.assertTrue(asset["title"].startswith("[Comeback Track Event"))  # reaction counter dropped
         self.assertEqual(self.manifest()["failures"], [])
         self.verify()
+
+    def test_photo_permalink_resolves_to_the_photo_url_of_the_same_id(self):
+        photo = "https://www.facebook.com/c4cat.dynamix/photos/a.299148080272044/1622507284602777/"
+        rules = [{"match": "^1622507284602777$", "role": "promotional", "evidence_quotes": ["Own The Night"]}]
+        for fbid, disposition in (("1622507284602777", "downloaded"), ("1622507284602778", "pending")):
+            with self.subTest(fbid=fbid), tempfile.TemporaryDirectory() as temp:
+                self.root = Path(temp)
+                page = text("facebook_post.html").replace(
+                    "https://www.facebook.com/c4cat.dynamix/posts/comeback-track-event/1848526438667526/",
+                    f"https://www.facebook.com/photo/?fbid={fbid}&amp;set=a.299148080272044",
+                )
+                network = FakeNetwork(
+                    {
+                        photo: {"text": page},
+                        self.IMAGE: {"bytes": image_bytes("JPEG", (60, 34)), "content_type": "image/jpeg"},
+                    }
+                )
+                self.run_family([self.seed([{"key": "1622507284602777", "url": photo}], rules)], network)
+                candidate = self.candidates("official:facebook")["1622507284602777"]
+                self.assertEqual(candidate["disposition"], disposition, candidate.get("reason"))
+                if disposition == "pending":
+                    self.assertIn("not the c4cat.dynamix page", candidate["reason"])
+                self.verify()
 
     def test_permalink_leaving_the_page_is_held(self):
         page = text("facebook_post.html").replace(

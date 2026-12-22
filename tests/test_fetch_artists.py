@@ -662,6 +662,42 @@ class ReleaseTests(ArtistsTestCase):
         self.assertIn("16383", " ".join(e["quote"] for e in asset["mapping_evidence"]))
         self.verify()
 
+    def test_a_soundcloud_page_without_the_track_data_is_a_failed_read(self):
+        # SoundCloud answers HTTP 200 with a page that has no ``sound`` object for a track that does not exist. Without
+        # that object neither the uploader nor the artwork is known, and og:image may be the uploader's avatar.
+        account, source = "https://soundcloud.com/kuske-kuonrecords", "artists:soundcloud:kuske-kuonrecords"
+        page = fixture_text("soundcloud_track.html")
+        shell = page.replace('"hydratable":"sound"', '"hydratable":"features"')
+        routes = {f"{account}/track": {"text": page}, f"{account}/gone": {"text": shell}}
+        for name in ("artworks-000264879671-n9mjel", "avatars-000000000001-aaaaaa"):
+            routes[f"https://i1.sndcdn.com/{name}-original.jpg"] = {
+                "bytes": image_bytes("JPEG", (40, 40), (1, 2, len(routes))),
+                "content_type": "image/jpeg",
+            }
+        seed = release_seed(
+            source,
+            account,
+            [{"url": f"{account}/track", "key": "track"}, {"url": f"{account}/gone", "key": "gone"}],
+            [{"match": ".*", "role": "song_art"}],
+            ["soundcloud.com", ".sndcdn.com"],
+            {"handle": "kuske-kuonrecords"},
+        )
+        self.run_family([seed], FakeNetwork(routes))
+        found, snapshot = self.candidates(source), self.snapshot(source)
+        self.assertEqual((found["track"]["disposition"], found["gone"]["disposition"]), ("downloaded", "failed"))
+        self.assertIn("no track data", found["gone"]["reason"])
+        self.assertEqual(snapshot["continuation"]["seed-pages"], "not-read:other")
+        self.assertFalse(snapshot["discovery_complete"])
+        self.verify()
+        # An archived cover stays the current record when its own page later answers without the track data.
+        routes[f"{account}/track"] = {"text": shell}
+        self.run_family([seed], FakeNetwork(routes))
+        self.assertEqual(
+            [(a["original_filename"], a["upstream_status"]) for a in self.manifest()["assets"]],
+            [("artworks-000264879671-n9mjel-original.jpg", "current")],
+        )
+        self.verify()
+
     def test_unstated_credit_and_unnamed_title_are_not_claimed_from_the_page(self):
         page = fixture_text("soundcloud_track.html")
         network = FakeNetwork(

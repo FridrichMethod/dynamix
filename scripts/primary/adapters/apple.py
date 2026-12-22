@@ -19,7 +19,9 @@ page no longer shows. Those URLs (``.../mzl.xxxx.png/406x228bb.png``) are small 
 native size (it does not enlarge); the stored size is decoded from the bytes and ``source_reported`` keeps the
 advertised URL (and its format only when the requested rendition has the same one). A screenshot listed by several
 storefronts is one candidate whose notes name every storefront. A listed URL of another shape is a discovery error and
-keeps ``itunes-lookup`` open, so it never marks an archived screenshot as removed upstream.
+keeps ``itunes-lookup`` open, so it never marks an archived screenshot as removed upstream; the same holds for a
+storefront whose answer lists no screenshot, and for a product page whose shelves list none or one without a usable
+``template`` (``product-media-shelves``).
 """
 
 from __future__ import annotations
@@ -159,6 +161,12 @@ def discover_lookup(ctx: Any, seed: Mapping[str, Any], item: Mapping[str, Any], 
                 model.discovery_error("discover", LOOKUP, f"lookup {country}: no result for {item['lookup_id']}")
             )
             discovery.continuation["itunes-lookup"] = f"no-result-{country}"
+            continue
+        if not app.get("screenshotUrls") and not app.get("ipadScreenshotUrls"):  # no evidence either
+            discovery.errors.append(
+                model.discovery_error("discover", LOOKUP, f"lookup {country}: no screenshots of {item['lookup_id']}")
+            )
+            discovery.continuation["itunes-lookup"] = f"no-screenshots-{country}"
             continue
         for device, field in (("phone", "screenshotUrls"), ("pad", "ipadScreenshotUrls")):
             for index, url in enumerate(app.get(field) or [], start=1):
@@ -320,6 +328,8 @@ def discover(ctx: Any, seed: Mapping[str, Any]) -> model.Discovery:
         try:
             html, _, _ = ctx.client.get_text(page_url)
             mapping = shelves(server_data(html))
+            if not any(isinstance(media.get("screenshot"), dict) for _, _, media in media_items(mapping)):
+                raise ValueError("no product_media_* shelf lists a screenshot")
         except net.FetchError as error:
             discovery.candidates.append(
                 model.error_draft(base.page_key(page_url), page_url, "App Store page", error, phase="discover")
@@ -352,7 +362,11 @@ def discover(ctx: Any, seed: Mapping[str, Any]) -> model.Discovery:
             rendition = native_rendition(artwork)
             uuid = _UUID.search(artwork.get("template") or "")
             key = f"{device}:{uuid.group(1) if uuid else index}"
-            if rendition is None:
+            if rendition is None:  # no evidence that an archived screenshot is gone: the list stays open
+                discovery.errors.append(
+                    model.discovery_error("discover", page_url, f"{device} screenshot {index} has no usable template")
+                )
+                discovery.continuation["product-media-shelves"] = "structure-not-recognized"
                 discovery.candidates.append(
                     model.Draft(
                         upstream_key=key,

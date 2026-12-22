@@ -55,8 +55,8 @@ python -I scripts/fetch_<family>.py [--metadata-only] [--resume] [--verify] [--r
   page or post failed to read in this run (a discovery error draft names that page), or while a list that holds it
   (`Discovery.holds`) is open. These lists hold: a Wayback CDX query (the captures it matches); the iTunes lookup
   list (its lookup screenshots); a seed page of `page_links` (not read, no matching link, or a link skipped), Google
-  Play (not read, or no screenshot found), the App Store (not read, or shelves not recognized) or TapTap (not read,
-  payload not recognized, or no app object of the identifier), with the earlier candidates of that page (for
+  Play, the App Store or TapTap (not read, shelves or payload not recognized, no app object of the identifier, or no
+  screenshot found), with the earlier candidates of that page (for
   `page_links` also a file that another seed page linked first: the candidate's `Also linked from <url>.` notes name
   the other seed pages that link it, and keep naming one that linked it earlier while that page is not read
   completely, also when another page lists the file again (a page read completely without the file is no longer
@@ -66,7 +66,7 @@ python -I scripts/fetch_<family>.py [--metadata-only] [--resume] [--verify] [--r
   SoundCloud `tracks:<handle>` list or an X embed timeline whose read failed or listed nothing (the earlier candidates
   of the account's track pages or posts that no explicit item names; an explicit item is read on its own). Every other
   candidate that a run does not list leaves the snapshot, also while its list is open: a `/tracks` page that renders
-  only part of the list, a timeline sample that was read, and a TapTap page read with an unparsed screenshot entry hold
+  only part of the list, a timeline sample that was read, and an App Store or TapTap page with an unparsed image hold
   nothing. A read that holds nothing and no longer lists it, or seeds that no longer name its page or list, drop it; an
   earlier read-failure placeholder (`page:<url>`, a `discover` Failure) is never kept that way. So an interrupted or
   empty CDX answer between two listings neither loses the query's exclusions nor closes the list, and an unreadable
