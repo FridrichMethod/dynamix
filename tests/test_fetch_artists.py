@@ -1604,6 +1604,13 @@ class BilibiliTests(ArtistsTestCase):
                 self.assertEqual(candidate["disposition"], "failed")
                 self.assertIn("holds no post", candidate["reason"])
                 self.assertEqual(self.snapshot(self.SOURCE)["continuation"]["seed-posts"], "not-read:other")
+        # A picture without a readable author is a post that was read: it is held for its author.
+        payload = bilibili_payload(12345, "ariiol", pics=BILI_PICS[:1])
+        del payload["data"]["item"]["modules"][0]
+        self.run_family([bilibili_seed({"mid": "12345"})], FakeNetwork(bilibili_routes(payload)))
+        candidate = self.candidates(self.SOURCE)[f"{BILI_OPUS}:1"]
+        self.assertEqual(candidate["disposition"], "pending")
+        self.assertIn("author: not stated in the API answer", candidate["game_evidence"])
         # A post that was read and has no picture is excluded, and the list is complete.
         network = FakeNetwork(bilibili_routes(bilibili_payload(12345, "ariiol", pics=[])))
         self.run_family([bilibili_seed({"mid": "12345"})], network)
