@@ -62151,12 +62151,12 @@
       "upstream_key": "File:GalaxyBG-HQ.png",
       "page_url": "https://dynamixc4cat.fandom.com/wiki/File:GalaxyBG-HQ.png",
       "file_url": "https://static.wikia.nocookie.net/dynamixc4cat/images/8/87/GalaxyBG-HQ.png/revision/latest?cb=20180302164847",
-      "title": "GalaxyBG-HQ",
+      "title": "Used \"Galaxy\" Background",
       "role": "background",
       "game": "dynamix",
       "game_evidence": [
         "https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018)",
-        "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
+        "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB (gallery; section Gallery, caption 'Used \"Galaxy\" Background', named HoshizoratoraberuBG-HQ.png, a file redirect to this file)",
         "https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018)",
         "https://dynamixc4cat.fandom.com/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))"
       ],
@@ -62172,7 +62172,18 @@
       },
       "disposition": "downloaded",
       "asset_id": "wikis:fandom:db8184ea5be57cab",
-      "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018); background <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018); background <- https://dynamix.miraheze.org/wiki/File:GalaxyBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); background <- https://dynamixc4cat.fandom.com/wiki/File:GalaxyBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
+      "song_titles": [
+        "ほしぞらトラベル"
+      ],
+      "composers": [
+        "奏音"
+      ],
+      "collections": [
+        "Event",
+        "Open Submission (Gold)",
+        "Open Submission"
+      ],
+      "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018); background <- https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB (gallery; section Gallery, caption 'Used \"Galaxy\" Background', named HoshizoratoraberuBG-HQ.png, a file redirect to this file); background <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018); background <- https://dynamix.miraheze.org/wiki/File:GalaxyBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); background <- https://dynamixc4cat.fandom.com/wiki/File:GalaxyBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
     },
     {
       "id": "wikis:fandom:File:GalaxyBG.png",
@@ -104289,12 +104300,12 @@
       "upstream_key": "File:NovaHighwayBG-HQ.png",
       "page_url": "https://dynamixc4cat.fandom.com/wiki/File:NovaHighwayBG-HQ.png",
       "file_url": "https://static.wikia.nocookie.net/dynamixc4cat/images/3/32/NovaHighwayBG-HQ.png/revision/latest?cb=20180615155658",
-      "title": "NovaHighwayBG-HQ",
+      "title": "Used \"Nova Highway\" Background",
       "role": "background",
       "game": "dynamix",
       "game_evidence": [
+        "https://dynamix.miraheze.org/wiki/Nova_Highway (gallery; section Gallery, caption 'Used \"Nova Highway\" Background', named NovaHighway-BG-HQ.png, a file redirect to this file)",
         "https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018)",
-        "https://dynamix.miraheze.org/wiki/Nova_Highway (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018)",
         "https://dynamixc4cat.fandom.com/wiki/Nova_Highway (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))"
       ],
@@ -104310,7 +104321,18 @@
       },
       "disposition": "downloaded",
       "asset_id": "wikis:fandom:f97bf529960490c0",
-      "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018); background <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018); background <- https://dynamix.miraheze.org/wiki/File:NovaHighwayBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); background <- https://dynamixc4cat.fandom.com/wiki/File:NovaHighwayBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
+      "song_titles": [
+        "Nova Highway"
+      ],
+      "composers": [
+        "aoWAVE"
+      ],
+      "collections": [
+        "Event",
+        "Open Submission (Gold)",
+        "Open Submission"
+      ],
+      "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/Nova_Highway (gallery; section Gallery, caption 'Used \"Nova Highway\" Background', named NovaHighway-BG-HQ.png, a file redirect to this file); background <- https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018); background <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018); background <- https://dynamix.miraheze.org/wiki/File:NovaHighwayBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); background <- https://dynamixc4cat.fandom.com/wiki/File:NovaHighwayBG-HQ.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
     },
     {
       "id": "wikis:fandom:File:NovaHighwayBG.png",
@@ -104318,14 +104340,14 @@
       "upstream_key": "File:NovaHighwayBG.png",
       "page_url": "https://dynamixc4cat.fandom.com/wiki/File:NovaHighwayBG.png",
       "file_url": "https://static.wikia.nocookie.net/dynamixc4cat/images/9/97/NovaHighwayBG.png/revision/latest?cb=20210422075925",
-      "title": "NovaHighwayBG",
+      "title": "\"Nova Highway\" Background",
       "role": "background",
       "game": "dynamix",
       "game_evidence": [
+        "https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #4', named File:NovaHighway-BG.png, a file redirect to this file)",
+        "https://dynamix.miraheze.org/wiki/Nova_Highway (gallery; section Gallery, caption '\"Nova Highway\" Background', named NovaHighway-BG.png, a file redirect to this file)",
         "https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018)",
-        "https://dynamix.miraheze.org/wiki/Nova_Highway (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
-        "https://dynamix.miraheze.org/wiki/Event_Bundles (embedded; page game: dynamix (reviewed original-game page); not referenced directly in the page text (transcluded or template-built))",
-        "https://dynamix.miraheze.org/wiki/Store/Dynamix (embedded; page game: dynamix (original-game subpage (/Dynamix)); not referenced directly in the page text (transcluded or template-built))",
+        "https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, named File:NovaHighway-BG.png, a file redirect to this file)",
         "https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018)",
         "https://dynamixc4cat.fandom.com/wiki/Nova_Highway (embedded; page game: dynamix (Template:Song); not referenced directly in the page text (transcluded or template-built))",
         "https://dynamixc4cat.fandom.com/wiki/Event_Bundles (embedded; page game: dynamix (reviewed original-game page); not referenced directly in the page text (transcluded or template-built))",
@@ -104343,7 +104365,18 @@
       },
       "disposition": "downloaded",
       "asset_id": "wikis:fandom:5adb0d9e0bd6ea24",
-      "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018); background <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018); background <- https://dynamix.miraheze.org/wiki/File:NovaHighwayBG.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); background <- https://dynamixc4cat.fandom.com/wiki/File:NovaHighwayBG.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
+      "song_titles": [
+        "Nova Highway"
+      ],
+      "composers": [
+        "aoWAVE"
+      ],
+      "collections": [
+        "Event",
+        "Open Submission (Gold)",
+        "Open Submission"
+      ],
+      "notes": "role evidence: background <- https://dynamix.miraheze.org/wiki/Nova_Highway (gallery; section Gallery, caption '\"Nova Highway\" Background', named NovaHighway-BG.png, a file redirect to this file); background <- https://dynamix.miraheze.org/wiki/Parts (link; section Background > 2018); background <- https://dynamixc4cat.fandom.com/wiki/Parts (link; section Background > 2018); game_ui <- https://dynamix.miraheze.org/wiki/Event_Bundles (link; tab 'Event Bundle #4', named File:NovaHighway-BG.png, a file redirect to this file); game_ui <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Tracks > Event songs > Event songs & collectibles > 2016 & 2017 > 2018, named File:NovaHighway-BG.png, a file redirect to this file); background <- https://dynamix.miraheze.org/wiki/File:NovaHighwayBG.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); background <- https://dynamixc4cat.fandom.com/wiki/File:NovaHighwayBG.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
     },
     {
       "id": "wikis:fandom:File:NovaHighwayDynamix.png",
