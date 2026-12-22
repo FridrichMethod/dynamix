@@ -243,8 +243,14 @@ CAPTION_ROLES = (
     # 'Background from the BGA' a background), and a collaboration/unit logo shown in it is promotional.
     (re.compile(r"\bscene\s*\d+\b", re.I), "gameplay_screenshot"),
     (re.compile(r"\blogo\b.*\bBGA\b|\bBGA\b.*\blogo\b", re.I), "promotional"),
-    # Covers of separate music releases ("Cover Art from Circle 2: Light Evolved Diodes", "Single" jacket).
-    (re.compile(r"\balbum\b|cover\s*art\s+from\b|\b(?:single|EP)\b[^|]*\bjacket\b", re.I), "external_release_art"),
+    # Covers of separate music releases ("Cover Art from Circle 2: Light Evolved Diodes", "Single" jacket), and the
+    # different cover that the rhythm game Hachi Hachi gave a song ("Persephone Hachi Hachi cover art").
+    (
+        re.compile(
+            r"\balbum\b|cover\s*art\s+from\b|\b(?:single|EP)\b[^|]*\bjacket\b|\bhachi\s+hachi\s+cover\s*art\b", re.I
+        ),
+        "external_release_art",
+    ),
     (re.compile(r"\bartwork\b|cover\s*art|\bjacket\b|\billustration\b", re.I), "song_art"),
     (re.compile(r"\bcharacter\b", re.I), "character"),
     (re.compile(r"\bbackground\b|\bBG\b", re.I), "background"),

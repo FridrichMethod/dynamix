@@ -446,6 +446,26 @@ class DecideTests(unittest.TestCase):
         ravon = self.decide([found["File:WHIRLWIND Squared.png"]])
         self.assertEqual((ravon.disposition, ravon.game, ravon.associations), ("download", "mixed", ["ravon"]))
 
+    def test_a_cover_made_for_hachi_hachi_is_excluded(self) -> None:
+        """'Persephone Hachi Hachi cover art': the song's page says that the rhythm game Hachi Hachi used a different
+        cover, so the picture is not the original game's; another cover caption stays song art."""
+        self.assertEqual(classify._caption_role("Persephone Hachi Hachi cover art"), "external_release_art")
+        self.assertEqual(classify._caption_role("Persephone cover art"), "song_art")
+        text = (
+            "{{Song\n|Artist = EBICO\n|Imgsuffix = PersephoneDynamix.png\n}}\n<gallery>\n"
+            "Songs 31 background 0.png|Persephone Hachi Hachi cover art\n</gallery>"
+        )
+        page = {"title": "Persephone", "revision": {"content": text, "revid": 1}, "categories": []}
+        info = classify.analyze_page(config.MIRAHEZE, page)
+        name = "File:Songs 31 background 0.png"
+        files = {name: {"mime": "image/png", "width": 1024, "height": 768}}
+        found = dict(classify.page_evidence(config.MIRAHEZE, page, info, files, {}))
+        decision = self.decide([found[name]])
+        self.assertEqual(
+            (decision.disposition, decision.reason.split(":")[0], decision.songs),
+            ("excluded", "external_release_art", []),
+        )
+
     def test_embedding_song_page_maps_filename_only_song_art(self) -> None:
         """A cover named only by the filename convention, embedded by one original-game song page: inferred."""
         name = classify.filename_evidence(config.MIRAHEZE, "File:SetFreeDynamix.jpg")
