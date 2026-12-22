@@ -218,10 +218,11 @@ def edges(catalog: dict) -> tuple[dict, dict, str]:
 
 class Monitor:
     """Every sign of trouble on the pages it watches: uncaught exceptions, console errors, HTTP errors, failed requests,
-    JavaScript dialogs and requests outside the allowed mounts (blocked before they leave the browser). Loads a check
-    makes fail on purpose are expected (expect(url) first, and the failure must then happen before that check ends; the
-    expectation does not outlive it); requests still pending when the smoke leaves a page are released. Each problem
-    names the check during which it happened."""
+    JavaScript dialogs and requests outside the allowed mounts (blocked before they leave the browser). An image load the
+    page itself superseded (Next in the viewer before the image arrived) is not a failure. Loads a check makes fail on
+    purpose are expected (expect(url) first, and the failure must then happen before that check ends; the expectation
+    does not outlive it); requests still pending when the smoke leaves a page are released. Each problem names the check
+    during which it happened."""
 
     def __init__(self):
         self.problems, self.urls, self.blocked = [], [], []
@@ -262,6 +263,8 @@ class Monitor:
             pending.discard(request)
             if request in self.released or request.url in self.blocked:
                 return
+            if request.failure == "net::ERR_ABORTED" and request.resource_type == "image":
+                return  # the page replaced or removed an <img> source that was still loading
             if not self.deliberate(request.url):
                 self.report(f"request failed ({request.failure}): {request.url}")
 
@@ -514,6 +517,89 @@ def check_archive_filters(smoke, base, catalog):
     smoke.finish(page)
 
 
+def check_search_folding(smoke, base, catalog):
+    """Plain typing finds a title recorded with accents and a typographic apostrophe, and the other way round, while a
+    kana voicing mark, which changes the syllable, still counts."""
+    asset = find(catalog, lambda a: a["gallery"])
+    if asset is None:
+        raise Skip("the catalog has no gallery images")
+    title = "Me\u0301chanism\u00f3s of Elph\u2019s Heaven's \u30ac\u30e9\u30b9"
+    page = smoke.page(base)
+    body = catalog_js({**catalog, "assets": [{**asset, "title": title}]})
+    page.route(urljoin(base, "data/catalog.js"), lambda route: route.fulfill(body=body, content_type="text/javascript"))
+    open_archive(smoke, page, base)
+    for query, matches in (
+        ("mechanismos", 1),
+        ("M\u00c9CHANISMOS", 1),
+        ("elph's", 1),
+        ("elph\u2019s", 1),
+        ("heaven\u2019s", 1),
+        ("\u304c\u3089\u3059", 1),
+        ("\u30ab\u30e9\u30b9", 0),
+    ):
+        page.locator("#query").fill(query)
+        assert count(page) == matches, (query, count(page))
+    smoke.finish(page)
+
+
+def hold(page, url):
+    """Keeps the page's requests for url waiting; returns their routes, to continue later."""
+    held = []
+    page.route(url, lambda route: held.append(route))
+    return held
+
+
+def check_early_input(smoke, base, catalog):
+    """The form takes input while the catalog (held back here) downloads: Enter does not reload the page, and what was
+    typed or chosen wins over the URL when the catalog arrives, with the URL's other filters and language kept. A file
+    the URL names opens unless that input hides it; the URL's own filters give way to it."""
+
+    def word(asset):
+        return max((part for part in asset["title"].split() if part.isalnum()), key=len, default=None)
+
+    asset = find(catalog, lambda a: a["gallery"] and word(a))
+    typed = word(asset) if asset else ""
+    reference = find(
+        catalog,
+        lambda a: not a["gallery"] and word(a) and typed.lower() not in json.dumps(a, ensure_ascii=False).lower(),
+    )
+    if asset is None or reference is None:
+        raise Skip("the catalog has no gallery image and reference file with different titles")
+    for lang, named, text, kind in (
+        ("en", None, typed, asset["kind"]),
+        ("zh-CN", asset, typed, asset["kind"]),
+        ("en", reference, typed, asset["kind"]),
+        ("en", reference, word(reference), "reference"),
+    ):
+        opens = named is not None and text == word(named)
+        page = smoke.page(base)
+        requested = []
+        page.on("request", path_recorder(requested))
+        held = hold(page, urljoin(base, "data/catalog.js"))
+        fragment = "#" + quote(named["id"], safe="") if named else ""
+        query = f"?query=nothing-like-this&kind={asset['kind']}" + ("&lang=zh-CN" if lang == "zh-CN" else "")
+        page.goto(urljoin(base, "archive.html" + query + fragment), wait_until="commit")
+        page.locator("#sort").select_option("title")
+        page.locator("#query").press_sequentially(text)
+        page.keyboard.press("Enter")
+        page.keyboard.press("Home")
+        page.wait_for_timeout(200)
+        assert requested.count(urlparse(urljoin(base, "archive.html")).path) == 1, "Enter reloaded the page"
+        assert page.url == urljoin(base, "archive.html" + query + fragment), page.url
+        for route in held:
+            route.continue_()
+        page.wait_for_function("document.getElementById('count').textContent.includes('/')")
+        state = page.evaluate("['query', 'kind', 'sort'].map((id) => document.getElementById(id).value)")
+        assert state == [text, kind, "title"], (lang, named and named["id"], state)
+        assert 1 <= count(page) <= sum(a["kind"] == kind for a in catalog["assets"])
+        assert page.evaluate("document.documentElement.lang") == lang and f"query={quote(text)}" in page.url, page.url
+        assert page.evaluate("document.getElementById('viewer').open") == opens, (lang, named and named["id"])
+        if not opens:  # typing goes on where it was
+            page.keyboard.type("x")
+            assert page.locator("#query").input_value() == "x" + text
+        smoke.finish(page)
+
+
 def check_pagination(smoke, base):
     page = smoke.page(base)
     open_archive(smoke, page, base)
@@ -622,6 +708,21 @@ def check_viewer(smoke, base, catalog, fixture):
             assert page.evaluate("DYNAMIX_I18N.t('credit.unknown')") in credits
     assert provenance_links, "no provenance link opens a new tab, so their rel was never checked"
     smoke.finish(page)
+    # Each file opens at its title, however far the last file's text was scrolled.
+    page = smoke.page(base, *VIEWPORTS["phone"])
+    open_archive(smoke, page, base)
+    if count(page) > 1:
+        info = page.locator(".viewer-info")
+        page.locator(".card-image").first.click()
+        for reopen in (False, True):
+            assert info.evaluate("(el) => { el.scrollTop = el.scrollHeight; return el.scrollTop; }") > 0
+            if reopen:
+                page.keyboard.press("Escape")
+                page.locator(".card-image").first.click()
+            else:
+                page.keyboard.press("ArrowRight")
+            assert info.evaluate("(el) => el.scrollTop") == 0, "reopened" if reopen else "next file"
+    smoke.finish(page)
 
 
 def check_provenance_text(smoke, base, catalog):
@@ -728,7 +829,8 @@ def check_injection(smoke, base, catalog):
 
 def check_previews(smoke, base, catalog, fixture):
     """Cards show previews and never request a previewed original; small files without a preview show the original;
-    a failing preview falls back once to a published original, and to a labelled tile for an archive-only file."""
+    a failing preview falls back once to a published original, and to a labelled tile when that fails too or for an
+    archive-only file."""
     if not any(asset["gallery"] for asset in catalog["assets"]):
         raise Skip("the catalog has no gallery images")
     page = smoke.page(base)
@@ -754,13 +856,17 @@ def check_previews(smoke, base, catalog, fixture):
         return
     site_thumb = find(catalog, lambda a: a["gallery"] and a["site_original"] and a["thumb"])
     archive_thumb = find(catalog, lambda a: a["gallery"] and not a["site_original"] and a["thumb"])
-    for asset, fallback in ((site_thumb, site_thumb["url"]), (archive_thumb, None)):
+    for asset, fallback, failing in (
+        (site_thumb, site_thumb["url"], ["thumb"]),
+        (site_thumb, None, ["thumb", "url"]),
+        (archive_thumb, None, ["thumb"]),
+    ):
         page = smoke.page(base)
         requested = []
         page.on("request", path_recorder(requested))
-        preview = urljoin(base, asset["thumb"])
-        smoke.monitor.expect(preview)
-        page.route(preview, lambda route: route.abort())
+        for field in failing:
+            smoke.monitor.expect(urljoin(base, asset[field]))
+            page.route(urljoin(base, asset[field]), lambda route: route.abort())
         open_archive(smoke, page, base, "?query=" + quote(asset["title"].split()[0]))
         card = page.locator(f".card[data-id={json.dumps(asset['id'])}]")
         assert card.count() == 1, asset["id"]
@@ -774,9 +880,8 @@ def check_previews(smoke, base, catalog, fixture):
         else:
             card.locator(".card-placeholder").wait_for(timeout=10_000)
             assert card.locator("img").count() == 0
-            assert urlparse(urljoin(base, asset["url"])).path not in requested, (
-                "an archive-only original is never requested"
-            )
+            tries = requested.count(urlparse(urljoin(base, asset["url"])).path)
+            assert tries == len(failing) - 1, "a published original is tried once, an archive-only one never"
         smoke.finish(page)
 
 
@@ -1604,6 +1709,8 @@ def check_site_icons(smoke, base):
 
 def run_suite(smoke, base, catalog, fixture, label):
     smoke.run(f"{label}: archive filters, search, sorts, URL state", check_archive_filters, base, catalog)
+    smoke.run(f"{label}: search folds accents and apostrophes", check_search_folding, base, catalog)
+    smoke.run(f"{label}: input while the catalog downloads", check_early_input, base, catalog)
     smoke.run(f"{label}: viewer, keyboard, focus, deep links, download targets", check_viewer, base, catalog, fixture)
     smoke.run(f"{label}: grid previews and bounded fallback", check_previews, base, catalog, fixture)
     smoke.run(f"{label}: Back and Forward restore filters and the viewer", check_history, base, catalog)

@@ -95,10 +95,12 @@
     node.append(...children);
     return node;
   }
-  // The index and the query share one fold: NFKC turns full-width and compatibility forms into plain ones,
-  // toLowerCase() ignores the browser locale (toLocaleLowerCase() maps I to dotless ı under tr/az), katakana folds to
+  // The index and the query share one fold: accents are dropped (kana voicing marks are outside the range and stay),
+  // NFKC turns full-width and compatibility forms into plain ones, toLowerCase() ignores the browser locale
+  // (toLocaleLowerCase() maps I to dotless ı under tr/az), typographic apostrophes become ASCII, katakana folds to
   // hiragana, and every colon becomes ": " (one space after it, none before). The query is then split on whitespace.
-  const fold = (text) => text.normalize("NFKC").toLowerCase()
+  const fold = (text) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").normalize("NFKC").toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u30a1-\u30f6]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) - 0x60)).replace(/\s*:\s*/g, ": ");
   // Search covers the verbatim source name and its localized display name, so the index is built per language.
   function searchable(asset) {
@@ -180,16 +182,17 @@
     const hash = $("viewer").open && filtered[current] ? `#${encodeURIComponent(filtered[current].id)}` : "";
     try { history.replaceState(null, "", `${location.pathname}${filterQuery()}${hash}`); } catch { /* file:// remains usable */ }
   }
-  // Sets the filters from a query string. Values that match no option are ignored, so each select keeps showing the
-  // default it applies.
-  function applyQuery(search) {
-    $("filters").reset();
+  // Sets the filters from a query string. A field it does not name, or gives a value that matches no option, gets its
+  // default: empty, or the select's first option. At startup the fields the visitor already used win over the query
+  // string and are left alone: writing to one would move the caret or break off an input method's composition.
+  function applyQuery(search, entered = []) {
     renderSourceOptions();
     const params = new URLSearchParams(search);
     for (const field of fields) {
-      const value = params.get(field), control = $(field);
-      if (value === null) continue;
-      if (!control.options || [...control.options].some((option) => option.value === value)) control.value = value;
+      if (entered.includes(field)) continue;
+      const control = $(field);
+      control.value = params.get(field) ?? "";
+      if (control.options && control.selectedIndex < 0) control.selectedIndex = 0;
       if (field === "family") renderSourceOptions();
     }
   }
@@ -265,13 +268,17 @@
   }
   // Shows a catalog entry in the viewer, clearing the filters first (as the reset button does) when they hide it and
   // switching to the references view for a file outside the gallery; focus moves to the new title, since the control
-  // that asked for it is replaced with the rest of the viewer's text.
-  function show(asset, focusTitle = true) {
+  // that asked for it is replaced with the rest of the viewer's text. At startup the fields the visitor already
+  // used are not cleared; an entry they hide is not shown, and the other filters stay as well.
+  function show(asset, focusTitle = true, entered = []) {
     if (!filtered.includes(asset)) {
-      $("filters").reset();
-      if (!asset.gallery) $("kind").value = "reference";
-      renderSourceOptions();
+      const before = filterQuery();
+      applyQuery(asset.gallery ? "" : "?kind=reference", entered);
       filter();
+      if (!filtered.includes(asset)) {
+        applyQuery(before, entered);
+        filter();
+      }
     }
     const index = filtered.indexOf(asset);
     if (index < 0) return;
@@ -483,6 +490,7 @@
     $("slideshow").hidden = !asset.slideshow;
     localizeViewer(asset);
     if (!$("viewer").open) $("viewer").showModal();
+    document.querySelector(".viewer-info").scrollTop = 0;  // the browser keeps the last file's position
     writeUrl();
   }
   $("full-image").addEventListener("error", () => {
@@ -521,9 +529,9 @@
   function hashAsset(hash) {
     try { return byId.get(decodeURIComponent(hash.slice(1))); } catch { return undefined; }
   }
-  function openFromHash(hash) {
+  function openFromHash(hash, entered) {
     const asset = hashAsset(hash);
-    if (asset && !($("viewer").open && filtered[current] === asset)) show(asset, false);
+    if (asset && !($("viewer").open && filtered[current] === asset)) show(asset, false, entered);
   }
   // Back and Forward (and a link to #<id>) land on a URL this page wrote: its filters are applied when they differ from
   // the page's, and its fragment opens that file or, naming none, closes the viewer, so the page and the URL agree.
@@ -603,11 +611,13 @@
     }
   }
   // The first filter() rewrites the URL (without a fragment while no image is open), so the requested image is read first.
-  const requestedHash = location.hash;
-  applyQuery(location.search);
+  // What the visitor entered while the catalog downloaded wins over the URL.
+  const requestedHash = location.hash, early = new URLSearchParams(filterQuery());
+  const entered = fields.filter((field) => early.has(field));
+  applyQuery(location.search, entered);
   renderInventory();
   filter();
-  openFromHash(requestedHash);
+  openFromHash(requestedHash, entered);
   // Static [data-i18n] text is handled by the runtime; this re-renders the script-built text in place. Filters, the
   // number of cards shown and the open image stay as they are. A search query is matched again, because the index
   // holds localized source names; a title sort is redone in the new language's collation.
