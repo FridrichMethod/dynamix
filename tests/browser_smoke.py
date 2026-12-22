@@ -1168,8 +1168,8 @@ def check_layout(smoke, base, catalog, lang, size):
 # Slideshow checks
 
 
-def open_slideshow(smoke, base, query, width=1440, height=900):
-    page = smoke.page(base, width, height)
+def open_slideshow(smoke, base, query, width=1440, height=900, **options):
+    page = smoke.page(base, width, height, **options)
     smoke.goto(page, urljoin(base, "index.html" + query))
     page.wait_for_function("document.querySelector('.dynamix-view').style.opacity === '1'")
     page.wait_for_function(SLIDE_SHOWN, timeout=10_000)
@@ -1514,6 +1514,16 @@ def check_screenshot_overlay(smoke, base, catalog):
     smoke.finish(page)
 
 
+def check_forced_colors(smoke, base, catalog):
+    """With a light contrast theme (forced colors) the round controls keep the dark discs their white icons need."""
+    if not any(asset["slideshow"] for asset in catalog["assets"]):
+        raise Skip("the catalog has no slideshow images")
+    page = open_slideshow(smoke, base, "", forced_colors="active", color_scheme="light")
+    discs = page.evaluate("[...document.querySelectorAll('.bt')].map((disc) => getComputedStyle(disc).backgroundColor)")
+    assert discs and set(discs) == {"rgb(32, 36, 44)"}, discs
+    smoke.finish(page)
+
+
 def check_empty(smoke, base):
     """An empty catalog: the archive says so and still renders its inventory; the slideshow keeps its title card."""
     page = smoke.page(base)
@@ -1727,6 +1737,7 @@ def run_suite(smoke, base, catalog, fixture, label):
     smoke.run(f"{label}: catalog strings render as text", check_injection, base, catalog)
     smoke.run(f"{label}: slideshow deep links, controls and names", check_slideshow, base, catalog, fixture)
     smoke.run(f"{label}: screenshot overlay", check_screenshot_overlay, base, catalog)
+    smoke.run(f"{label}: slideshow with forced colors", check_forced_colors, base, catalog)
     smoke.run(
         f"{label}: short screens keep notes and caption clear of the controls",
         check_short_screens,
