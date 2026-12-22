@@ -1509,6 +1509,30 @@ class ReviewTests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=fields):
                 _review(**fields)
 
+    def test_a_review_decides_over_the_screenshot_default(self) -> None:
+        """An image in a song page's Trivia section or on an interface page counts as a gameplay screenshot by default
+        (strength 1), which says where the wiki shows it, not what it is: a review that saw a cover, a background or an
+        informational graphic decides. A caption (strength 2), a second role and a review without a role still win."""
+        trivia = [_evidence("gameplay_screenshot", 1, "dynamix", "Lunar Arrow", song="Lunar Arrow", context="gallery")]
+        cover = _review(role="song_art", songs=["Lunar Arrow"], evidence="visual_inspection: the beta cover")
+        decision = self.decide(trivia, cover)
+        self.assertEqual(
+            (decision.role, decision.game, decision.disposition, decision.songs, decision.mapping),
+            ("song_art", "dynamix", "download", ["Lunar Arrow"], "inferred"),
+        )
+        self.assertTrue(any("not what the file is" in note for note in decision.rule_notes), decision.rule_notes)
+        wave_test = [_evidence("gameplay_screenshot", 1, "dynamix", "Wave Test", context="gallery")]
+        self.assertEqual(self.decide(wave_test, _review(role="reference")).role, "reference")
+        self.assertEqual(self.decide(trivia, None).role, "gameplay_screenshot")
+        captioned = [_evidence("gameplay_screenshot", 2, "dynamix", "Lunar Arrow", context="gallery")]
+        self.assertEqual(self.decide(captioned, cover).role, "gameplay_screenshot")
+        self.assertEqual(self.decide(trivia + captioned, cover).role, "gameplay_screenshot")
+        # File:WaveTest12.png: the Store links it to a song and the Wave Test page shows it; its review names no role.
+        tie = [*wave_test, _evidence("song_art", 1, "dynamix", "Store", song="Between Boundaries", context="link")]
+        undecided = _review(role=None, game=None, game_evidence="", pending="which song it covers is not established")
+        self.assertEqual(self.decide(tie, undecided).disposition, "pending")
+        self.assertEqual(self.decide(tie, _review(role="background")).disposition, "pending")
+
     def test_official_animation_and_download_probe(self) -> None:
         gif = {"mime": "image/gif", "width": 480, "height": 270}
         official = classify.decide(

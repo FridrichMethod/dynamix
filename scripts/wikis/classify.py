@@ -28,8 +28,9 @@ a caption records no association, and the evidence asks a curator to review it (
 File description pages: a description that redirects to another file with the same reported SHA-1 is an alias
 (``redirect_or_alias``); pages linking to the description page (``[[:File:X]]`` citations, talk threads) are recorded
 as context without role or game. Archivist reviews (:mod:`wikis.reviews`, visual inspection of the bytes) fill a role
-or game only where page evidence is absent (or break a tie between equally supported page roles), and may replace an
-exclusion reason given by page evidence with the exclusion seen in the bytes; a mapping that rests on a review is
+or game only where page evidence is absent (or break a tie between equally supported page roles, or replace the default
+that an image in a Trivia section or on an interface page is a gameplay screenshot), and may replace an exclusion
+reason given by page evidence with the exclusion seen in the bytes; a mapping that rests on a review is
 ``inferred`` at most. Song art named only by the filename convention is mapped (``inferred``) to the one
 original-game song whose page embeds it. A caption "Artwork in <BMS event>" (PABAT, BOF) names the artwork of the
 song's release in that event: ``external_release_art`` (never for a name that starts with "Dynamix",
@@ -1100,10 +1101,10 @@ def decide(
 
     ``review`` is an applicable :class:`wikis.reviews.Review` (its evidence items carry the context
     ``archivist review``); it supplies the role only when no page evidence of strength >= 1 does (or breaks a tie
-    between equally supported page roles; a ``promotional`` review also decides against list evidence of any
-    strength, see ``kept_promotional``) and the game only when no page context gives one; a ``mixed`` review adds
-    its shared-game associations to a game that page context gives. ``review_stale`` marks a review of an earlier
-    revision. ``alias`` is ``(target title, same reported SHA-1)`` for a file whose description page redirects to
+    between equally supported page roles, or replaces the strength-1 ``gameplay_screenshot`` default; a
+    ``promotional`` review also decides against list evidence of any strength, see ``kept_promotional``) and the game
+    only when no page context gives one; a ``mixed`` review adds its shared-game associations to a game that page
+    context gives. ``review_stale`` marks a review of an earlier revision. ``alias`` is ``(target title, same reported SHA-1)`` for a file whose description page redirects to
     another file. ``song_names`` (the original-game song titles) lets the subject of a list or chart-announcement
     graphic be read, so that every song it names is mapped (:func:`list_subject`).
     """
@@ -1155,6 +1156,14 @@ def decide(
         and review.role == "gameplay_screenshot"
         and {item.role for item in role_items if item.strength >= 1} == {"game_ui"}
     )
+    # The default for an image in a song page's Trivia section or on an interface page (strength 1) describes where the
+    # wiki shows the file, not the file.
+    default_screenshot = (
+        review is not None
+        and review.role in KINDS
+        and review.role != "gameplay_screenshot"
+        and {(item.role, item.strength) for item in role_items if item.strength >= 1} == {("gameplay_screenshot", 1)}
+    )
     # A review that saw neither a list nor level marks in the bytes (role promotional: key art, a first-reveal card)
     # keeps the file promotional against list evidence of any strength, as a list review makes it a reference against
     # promotional evidence (_list_rule); other page roles, such as an update-note reference, still win.
@@ -1174,6 +1183,7 @@ def decide(
             or refines
             or branding
             or screen
+            or default_screenshot
             or kept_promotional
         )
     )
@@ -1206,6 +1216,12 @@ def decide(
             f"Kind {review.role} by the archivist review: a whole game screen that a page about a game "
             f"feature shows; the game_ui page evidence describes the page's topic, not the file: "
             f"{overridden}."
+        )
+    if default_screenshot:
+        overridden = "; ".join(_clip_text(item.text()) for item in role_items if item.strength >= 1)
+        rule_notes.append(
+            f"Kind {review.role} by the archivist review; the gameplay_screenshot default describes where the wiki "
+            f"shows the file, not what the file is: {overridden}."
         )
     subject = list_subject(file_title, page_items, song_names)
     listed = _list_rule(page_items, leaders, review, reviewed_role)

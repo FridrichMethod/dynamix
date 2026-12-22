@@ -22,7 +22,9 @@ Main Page header) describes the wiki's use, not the file, so such a review decid
 most) and the overridden page evidence is recorded. ``whole_screen: true`` (role ``gameplay_screenshot`` only, an
 original-game or shared game) is the same exception for a whole game screen that a page about a game feature shows
 (the code-entry tutorial screenshots on the wiki's Code page): page evidence whose only role is ``game_ui`` describes
-the page's topic, not the file, so the review decides. ``animated: "official"`` marks a
+the page's topic, not the file, so the review decides. The default that an image in a song page's Trivia section or
+on an interface page is a gameplay screenshot (page evidence of strength 1 only, no caption) describes where the wiki
+shows the file, so a review with another kind decides there too, without a flag. ``animated: "official"`` marks a
 GIF the review established as an official animation (not a wiki capture with a larger still), so the default
 ``animated_capture`` exclusion does not apply.
 

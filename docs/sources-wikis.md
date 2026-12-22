@@ -56,7 +56,7 @@ The kind of a file comes from where and how the wikis use it. Evidence is pooled
 3. an image linked from an original-game list, an image in a song page's Trivia or Notes section, or the documented size heuristic on interface pages;
 4. a filename convention (`…Dynamix.png`, `…BG-HQ.png`, `…-Raw.png` and similar), used only to fill a role that page usage leaves open. Suffixes such as `-HQ` or `-Raw` say nothing about whether the image is a full illustration.
 
-A file named only by its filename, or with a tie between roles named by equally many pages, stays `pending` with a concrete reason instead of being guessed. A large image is not artwork just because it is large: `(XD)_D.jpg` measures 2048×1152 px, but its page places it among gameplay notes, so it is a gameplay screenshot.
+A file named only by its filename, or with a tie between roles named by equally many pages, stays `pending` with a concrete reason instead of being guessed. A large image is not artwork just because it is large: `(XD)_D.jpg` measures 2048×1152 px, but its page places it among gameplay notes, so it is a gameplay screenshot. That default for Trivia sections and interface pages says where the wiki shows an image, not what the image is, so an archivist review that saw another kind in the file, such as an early cover, replaces it.
 
 Graphics that inform rather than illustrate are `reference`, by the classification rule of 2026-10-10:
 
