@@ -12,9 +12,7 @@ For each source with a cheap read-only adapter (the MediaWiki ``list=allimages``
 * **removed**: saved candidates absent from a live listing that was enumerated **completely** (every continuation
   followed without an error and every entry parsed). When the live listing is incomplete (HTTP error, timeout, block,
   API error, an entry without a usable title, no file listed at all, page limit) missing candidates are only reported
-  as *not seen*, never as removed;
-* **aliases not listed**: saved file redirects and aliases (``excluded`` with reason ``redirect_or_alias``), which
-  ``allimages`` never lists, so their absence is expected and never a removal.
+  as *not seen*, never as removed.
 
 ``differences`` in the summary means added, changed or removed files only; *not seen* is reported separately. Every
 other saved snapshot is listed with its saved completeness and marked as not checked live. Nothing in the checkout is
@@ -77,7 +75,6 @@ DEFAULT_MAX_PAGES = 200  # 100,000 files at 500 per page; reaching it leaves the
 MAX_TEXT = 300
 ROW_LIMIT = 100
 INCOMPLETE_STATUS = 3  # the report was written, but at least one selected live check is incomplete
-ALIAS_REASON = "redirect_or_alias"  # an excluded file redirect or alias: allimages lists only real files
 # Control characters and line/paragraph separators would end a table row; bidirectional controls reorder text.
 CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]")
 BIDI_CONTROL = re.compile(r"[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]")
@@ -247,14 +244,6 @@ def _saved_row(candidate: Mapping[str, Any]) -> dict:
     }
 
 
-def listed_by_allimages(candidate: Mapping[str, Any]) -> bool:
-    """Whether ``list=allimages`` is expected to list this saved candidate: every current file, but never a file
-    redirect or alias (excluded as ``redirect_or_alias``)."""
-    reason = candidate.get("reason")
-    prefix = reason.split(":", 1)[0].strip() if isinstance(reason, str) else ""
-    return not (candidate["disposition"] == "excluded" and prefix == ALIAS_REASON)
-
-
 def compare(snapshot: Mapping[str, Any], listing: Listing) -> dict:
     saved = {c["upstream_key"]: c for c in snapshot["candidates"] if c["upstream_key"].startswith(FILE_PREFIX)}
     live = listing.files
@@ -276,16 +265,13 @@ def compare(snapshot: Mapping[str, Any], listing: Listing) -> dict:
             )
         else:
             unchanged += 1
-    absent = [key for key in sorted(saved) if key not in live]
-    missing = [_saved_row(saved[key]) for key in absent if listed_by_allimages(saved[key])]
-    aliases = [_saved_row(saved[key]) for key in absent if not listed_by_allimages(saved[key])]
+    missing = [_saved_row(saved[key]) for key in sorted(saved) if key not in live]
     removed, not_seen = (missing, []) if listing.complete else ([], missing)
     return {
         "added": added,
         "changed": changed,
         "removed": removed,
         "not_seen": not_seen,
-        "aliases_not_listed": aliases,
         "counts": {
             "saved_candidates": len(snapshot["candidates"]),
             "saved_files": len(saved),
@@ -295,7 +281,6 @@ def compare(snapshot: Mapping[str, Any], listing: Listing) -> dict:
             "changed": len(changed),
             "removed": len(removed),
             "not_seen": len(not_seen),
-            "aliases_not_listed": len(aliases),
             "unchanged": unchanged,
             "saved_without_metadata": without_metadata,
         },
@@ -410,7 +395,7 @@ def run(
     compared = [entry for entry in results if "counts" in entry]
     totals = {
         name: sum(entry["counts"][name] for entry in compared)
-        for name in ("added", "changed", "removed", "not_seen", "aliases_not_listed", "unchanged")
+        for name in ("added", "changed", "removed", "not_seen", "unchanged")
     }
     return {
         "schema_version": schema.SCHEMA_VERSION,
@@ -512,10 +497,10 @@ def _source_section(entry: Mapping[str, Any]) -> list[str]:
     if "counts" in entry:
         counts = entry["counts"]
         lines += [
-            ("| added | changed | removed | not seen (incomplete) | aliases not listed | unchanged | not comparable |"),
-            "| --- | --- | --- | --- | --- | --- | --- |",
+            "| added | changed | removed | not seen (incomplete) | unchanged | not comparable |",
+            "| --- | --- | --- | --- | --- | --- |",
             f"| {counts['added']} | {counts['changed']} | {counts['removed']} | {counts['not_seen']} | "
-            f"{counts['aliases_not_listed']} | {counts['unchanged']} | {counts['not_comparable']} |",
+            f"{counts['unchanged']} | {counts['not_comparable']} |",
             "",
         ]
         lines += _table(
@@ -554,12 +539,6 @@ def _source_section(entry: Mapping[str, Any]) -> list[str]:
             ("File", "Saved disposition"),
             lambda row: [_file_cell(row, host), code(row["disposition"])],
         )
-        lines += _table(
-            "Redirects and aliases not listed (expected; not a removal)",
-            entry["aliases_not_listed"],
-            ("File", "Saved disposition"),
-            lambda row: [_file_cell(row, host), code(row["disposition"])],
-        )
     return lines
 
 
@@ -579,13 +558,11 @@ def render(report: Mapping[str, Any]) -> str:
         ),
         f"- Upstream differences (added, changed or removed): {code(report['differences'])}",
         f"- Totals: {totals['added']} added · {totals['changed']} changed · {totals['removed']} removed · "
-        f"{totals['not_seen']} not seen (incomplete listing) · {totals['aliases_not_listed']} redirects/aliases not "
-        f"listed · {totals['unchanged']} unchanged",
+        f"{totals['not_seen']} not seen (incomplete listing) · {totals['unchanged']} unchanged",
         "",
         "A file is reported as removed only when the live listing was enumerated completely; a timeout, block, HTTP "
         "or API error, an entry without a usable title, an empty listing, or the page limit leaves the listing "
-        "incomplete, and missing files are then only *not seen*. Saved file redirects and aliases are never in the "
-        "listing. "
+        "incomplete, and missing files are then only *not seen*. "
         "Archived bytes are never deleted because of this report; review it, then refresh snapshots and downloads "
         "with the fetchers (e.g. `fetch_wikis.py --resume`) and commit the reviewed result.",
         "",

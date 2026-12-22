@@ -161,7 +161,7 @@ ALIAS_KEY = "File:Cosmic_Pulse_alias.png"
 
 
 def fixture_with_alias(base: Path) -> Path:
-    """A copy of the fixture whose Miraheze snapshot also holds a file redirect excluded as redirect_or_alias."""
+    """A copy of the fixture whose Miraheze snapshot also holds a listed file excluded as redirect_or_alias."""
     root = base / "checkout"
     shutil.copytree(FIXTURE, root)
     path = root / "data/discovery/miraheze.json"
@@ -175,7 +175,8 @@ def fixture_with_alias(base: Path) -> Path:
         "title": "Cosmic_Pulse_alias",
         "role": None,
         "game_evidence": [],
-        "reason": "redirect_or_alias: redirect to File:Cosmic_Pulse.png",
+        "reason": "redirect_or_alias: file description page redirects to File:Cosmic_Pulse.png, which reports the "
+        "same SHA-1",
     }
     snapshot["candidates"] = sorted(snapshot["candidates"] + [alias], key=lambda c: c["id"])
     path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -207,7 +208,6 @@ class CompleteListingTests(CheckTestCase):
                 "changed": 1,
                 "removed": 2,
                 "not_seen": 0,
-                "aliases_not_listed": 0,
                 "unchanged": 5,
                 "saved_without_metadata": 2,
             },
@@ -227,27 +227,22 @@ class CompleteListingTests(CheckTestCase):
         self.assertTrue(report["differences"])
         self.assertEqual(report["not_seen"], 0)
 
-    def test_redirects_and_aliases_are_never_removals(self):
-        """allimages lists only real files: a saved redirect missing from it is expected, not removed."""
+    def test_an_alias_missing_from_the_listing_is_treated_like_any_other_file(self):
+        """A redirect_or_alias candidate is a file that allimages listed, so its absence is a removal or not seen."""
         with tempfile.TemporaryDirectory() as temporary:
             root = fixture_with_alias(Path(temporary))
             report, _ = self.check(RECORDED, root=root)
             entry = entry_for(report, "wikis:miraheze")
             self.assertEqual(entry["status"], "compared")
-            self.assertEqual(keys(entry["removed"]), ["File:Cosmic_Pulse_UV_cover.png", "File:Song_select_screen.png"])
-            self.assertEqual(keys(entry["aliases_not_listed"]), [ALIAS_KEY])
-            self.assertEqual(entry["counts"]["aliases_not_listed"], 1)
-            self.assertEqual(report["totals"]["aliases_not_listed"], 1)
-            self.assertIn(
-                "#### Redirects and aliases not listed (expected; not a removal) (1)", check_sources.render(report)
+            self.assertEqual(
+                keys(entry["removed"]),
+                ["File:Cosmic_Pulse_UV_cover.png", ALIAS_KEY, "File:Song_select_screen.png"],
             )
+            self.assertEqual(report["totals"]["removed"], 3)
             pages = {**RECORDED, "Cosmic_Pulse_copy.png": net.TimeoutFetchError("timed out", url=MIRAHEZE.api)}
             entry = entry_for(self.check(pages, root=root)[0], "wikis:miraheze")
-            self.assertEqual(keys(entry["aliases_not_listed"]), [ALIAS_KEY])
-            self.assertNotIn(ALIAS_KEY, keys(entry["not_seen"]))
-        self.assertTrue(check_sources.listed_by_allimages({"disposition": "excluded", "reason": "universe_only: x"}))
-        self.assertTrue(check_sources.listed_by_allimages({"disposition": "pending", "reason": "redirect_or_alias"}))
-        self.assertFalse(check_sources.listed_by_allimages({"disposition": "excluded", "reason": "redirect_or_alias"}))
+            self.assertEqual(entry["removed"], [])
+            self.assertIn(ALIAS_KEY, keys(entry["not_seen"]))
 
     def test_requests_are_metadata_only_and_follow_continuation(self):
         _, client = self.check(RECORDED)
