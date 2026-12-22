@@ -768,6 +768,23 @@ class ReleaseTests(ArtistsTestCase):
         self.assertEqual((credit["url"], credit["field"], credit["quote"]), (wiki, None, None))
         self.verify()
 
+    def test_a_bandcamp_description_is_track_evidence(self):
+        url = "https://veirtunes.bandcamp.com/track/beyond-ephemera"
+        page = (
+            '<meta property="og:description" content="track by VEiR">'
+            '<meta property="og:image" content="https://f4.bcbits.com/img/a2011763979_5.jpg">'
+        )
+        cover = {"bytes": image_bytes("JPEG", (40, 40)), "content_type": "image/jpeg"}
+        routes = {url: {"text": page}, "https://f4.bcbits.com/img/a2011763979_0.jpg": cover}
+        rule = {"match": ".*", "role": "song_art", "composers": ["VEiR"]}
+        items, hosts = [{"url": url, "key": "track"}], ["veirtunes.bandcamp.com", ".bcbits.com"]
+        seed = release_seed("artists:bandcamp:veirtunes", url, items, [rule], hosts)
+        self.run_family([seed], FakeNetwork(routes))
+        [asset] = self.manifest()["assets"]
+        [credit] = asset["credit_evidence"]
+        self.assertEqual((credit["url"], credit["field"], credit["quote"]), (url, "og:description", "track by VEiR"))
+        self.verify()
+
     def test_credit_without_any_source_fails_verify(self):
         page = fixture_text("soundcloud_track.html")
         network = FakeNetwork(
