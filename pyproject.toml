@@ -4,8 +4,9 @@
 
 [tool.ruff]
 line-length = 120
-# The oldest Python the scripts run on (3.10, as at release v1.0.0; CI uses 3.14). ruff must never rewrite the code
-# into syntax or APIs of a newer version, such as unparenthesized multi-type except clauses (3.14) or datetime.UTC.
+# A conservative target below the oldest Python the scripts run on (3.11, which Pillow 13 needs; CI uses 3.14). ruff
+# must never rewrite the code into syntax or APIs of a newer version, such as unparenthesized multi-type except clauses
+# (3.14) or datetime.UTC.
 target-version = "py310"
 src = ["scripts", "tests"]
 # Python files only: ruff 0.17 also formats Python code blocks in Markdown by default, and the Markdown documents

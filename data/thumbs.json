@@ -6,7 +6,7 @@
     "long_edge": 480,
     "quality": 75,
     "method": 6,
-    "pillow": "12.3.0",
+    "pillow": "13.0.0",
     "libwebp": "1.6.0"
   },
   "thumbnails": {
@@ -2114,8 +2114,8 @@
       "path": "assets/thumbs/2198ac225def3cf3.webp",
       "width": 171,
       "height": 480,
-      "bytes": 31758,
-      "sha256": "acebc086bcd12068489ed14b8638565a0b69863a51d0466c12b2b3a91e514af0"
+      "bytes": 31674,
+      "sha256": "50c40d1b48367d13d4c3fe90558e956180d648fc6c734ff6c884e8303bb529e3"
     },
     "21ac050326021f699bbd7eb1b4f5c70fe79b2615810c62a5593cb33fa6a91ede": {
       "path": "assets/thumbs/21ac050326021f69.webp",
@@ -10479,8 +10479,8 @@
       "path": "assets/thumbs/9b6a5508d323203a.webp",
       "width": 120,
       "height": 480,
-      "bytes": 5174,
-      "sha256": "070b2a6e3a9fd07345bfa29ed77a8c972bf8bdf178989c55f1874602230cd6a5"
+      "bytes": 5282,
+      "sha256": "81e5e70365d73f9ff5454861c95b713c11c121576c033af4be697c4883070e71"
     },
     "9bd5079b0e3c8d00a08232a3164e4c096df263c6183b7dce050ef53dc4dc6759": {
       "path": "assets/thumbs/9bd5079b0e3c8d00.webp",

@@ -235,7 +235,7 @@ class RuffConfigurationTests(unittest.TestCase):
 
     def test_line_length_target_and_stage_1_rules(self):
         self.assertEqual(self.ruff["line-length"], 120)
-        # The oldest Python the scripts run on; a newer target lets ruff write newer-only syntax (FR-DX-01).
+        # Below the oldest Python the scripts run on (3.11); a newer target lets ruff write newer-only syntax (FR-DX-01).
         self.assertEqual(self.ruff["target-version"], "py310")
         self.assertEqual(self.ruff["lint"]["select"], STAGE_1_SELECT)
         self.assertNotIn("extend-select", self.ruff["lint"], "stage 1 is exactly the select list")
@@ -264,7 +264,7 @@ class MypyAndCoverageConfigurationTests(unittest.TestCase):
         self.assertEqual(self.tool["mypy"]["files"], ["scripts/lib"])
 
     def test_one_python_floor_everywhere(self):
-        # ruff and mypy check against the oldest supported Python; CI may run a newer one, never an older one.
+        # ruff and mypy check against one conservative floor; CI may run a newer Python, never an older one.
         floor = self.tool["mypy"]["python_version"]
         self.assertEqual(self.tool["ruff"]["target-version"], "py" + floor.replace(".", ""))
         version = lambda text: tuple(int(part) for part in text.split("."))  # noqa: E731
