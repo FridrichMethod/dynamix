@@ -731,7 +731,8 @@ def check_injection(smoke, base, catalog):
 
 def check_previews(smoke, base, catalog, fixture):
     """Cards show previews and never request a previewed original; small files without a preview show the original;
-    a failing preview falls back once to a published original, and to a labelled tile for an archive-only file."""
+    a failing preview falls back once to a published original, and to a labelled tile when that fails too or for an
+    archive-only file."""
     if not any(asset["gallery"] for asset in catalog["assets"]):
         raise Skip("the catalog has no gallery images")
     page = smoke.page(base)
@@ -757,13 +758,17 @@ def check_previews(smoke, base, catalog, fixture):
         return
     site_thumb = find(catalog, lambda a: a["gallery"] and a["site_original"] and a["thumb"])
     archive_thumb = find(catalog, lambda a: a["gallery"] and not a["site_original"] and a["thumb"])
-    for asset, fallback in ((site_thumb, site_thumb["url"]), (archive_thumb, None)):
+    for asset, fallback, failing in (
+        (site_thumb, site_thumb["url"], ["thumb"]),
+        (site_thumb, None, ["thumb", "url"]),
+        (archive_thumb, None, ["thumb"]),
+    ):
         page = smoke.page(base)
         requested = []
         page.on("request", path_recorder(requested))
-        preview = urljoin(base, asset["thumb"])
-        smoke.monitor.expect(preview)
-        page.route(preview, lambda route: route.abort())
+        for field in failing:
+            smoke.monitor.expect(urljoin(base, asset[field]))
+            page.route(urljoin(base, asset[field]), lambda route: route.abort())
         open_archive(smoke, page, base, "?query=" + quote(asset["title"].split()[0]))
         card = page.locator(f".card[data-id={json.dumps(asset['id'])}]")
         assert card.count() == 1, asset["id"]
@@ -777,9 +782,8 @@ def check_previews(smoke, base, catalog, fixture):
         else:
             card.locator(".card-placeholder").wait_for(timeout=10_000)
             assert card.locator("img").count() == 0
-            assert urlparse(urljoin(base, asset["url"])).path not in requested, (
-                "an archive-only original is never requested"
-            )
+            tries = requested.count(urlparse(urljoin(base, asset["url"])).path)
+            assert tries == len(failing) - 1, "a published original is tried once, an archive-only one never"
         smoke.finish(page)
 
 
