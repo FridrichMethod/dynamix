@@ -71,7 +71,7 @@ python -I scripts/fetch_<family>.py [--metadata-only] [--resume] [--verify] [--r
   earlier read-failure placeholder (`page:<url>`, a `discover` Failure) is never kept that way. So an interrupted or
   empty CDX answer between two listings neither loses the query's exclusions nor closes the list, and an unreadable
   `/tracks` page keeps the tracks it excluded. New bytes supersede the previous record, also when they revert to an
-  earlier archived one. A refresh that fails keeps the previous candidate record unchanged. An archived file that no
+  earlier archived one. A refresh that fails keeps the previous candidate record unchanged (but a duplicate's role follows the kind of its record). An archived file that no
   longer verifies is replaced atomically when a fresh download hashes to the record's SHA-256; otherwise the damage is
   reported as a `verify` discovery error and `--verify` fails.
   Current assets of one source that decode to identical pixels with different bytes (e.g. App Store renditions of two
