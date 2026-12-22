@@ -90,10 +90,6 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     return args
 
 
-class _Interrupted(Exception):
-    pass
-
-
 class Runner:
     def __init__(
         self,

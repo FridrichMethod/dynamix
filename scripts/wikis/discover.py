@@ -278,15 +278,6 @@ def base_candidate(
     return candidate
 
 
-def song_credits(songs: Mapping[str, Any]) -> dict[str, list[SongCredit]]:
-    """Exact song title -> credits from the song index entries (see :mod:`wikis.songindex`)."""
-    result: dict[str, list[SongCredit]] = {}
-    for entry in songs.values():
-        for credit in entry.credits:
-            result.setdefault(credit.title, []).append(credit)
-    return result
-
-
 def build_plans(
     inventories: Mapping[str, Inventory],
     song_index: Any,

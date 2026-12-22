@@ -116,21 +116,6 @@ ORIGINAL_GAME_PAGES = {
     "Charters",
 } | {f"{year} Event" for year in range(2016, 2026)}
 ORIGINAL_GAME_PREFIXES = ("Charters/",)
-# Pages that discuss both games or none (their usage alone gives no game): artist/charter lists, wiki navigation.
-# "Store" and "Grading" are tab indexes transcluding both games' subpages.
-NEUTRAL_PAGES = {
-    "Artists",
-    "Main Page",
-    "Dynamix Wiki",
-    "Songs",
-    "Update History",
-    "How to Play",
-    "Main Menu",
-    "Start",
-    "Dynamix",
-    "Store",
-    "Grading",
-}
 
 # Media roles of reviewed list pages (role, strength 2). Section-specific roles are in SECTION_ROLES.
 PAGE_ROLES = {
@@ -457,4 +442,3 @@ NON_COLLABORATION_SONGS = {
         "Worldwide RAVE-Attack!!",
     },
 }
-REMOVED_CATEGORIES = re.compile(r"^Category:(?:Removed|Deleted|Delisted)\b", re.I)
