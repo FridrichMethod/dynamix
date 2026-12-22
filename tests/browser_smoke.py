@@ -517,6 +517,51 @@ def check_archive_filters(smoke, base, catalog):
     smoke.finish(page)
 
 
+def hold(page, url):
+    """Keeps the page's requests for url waiting; returns their routes, to continue later."""
+    held = []
+    page.route(url, lambda route: held.append(route))
+    return held
+
+
+def check_early_input(smoke, base, catalog):
+    """The form takes input while the catalog (held back here) downloads: Enter does not reload the page, and what was
+    typed or chosen wins over the URL when the catalog arrives, with the URL's other filters and language kept. A file
+    the URL names opens unless that input hides it."""
+    asset = find(catalog, lambda a: a["gallery"] and any(part.isalnum() for part in a["title"].split()))
+    other = find(catalog, lambda a: a["gallery"] and a["kind"] != asset["kind"]) if asset else None
+    if other is None:
+        raise Skip("the catalog has no two kinds of gallery images")
+    word = max((part for part in asset["title"].split() if part.isalnum()), key=len)
+    for lang, named, opens in (("en", None, False), ("zh-CN", asset, True), ("en", other, False)):
+        page = smoke.page(base)
+        requested = []
+        page.on("request", path_recorder(requested))
+        held = hold(page, urljoin(base, "data/catalog.js"))
+        fragment = "#" + quote(named["id"], safe="") if named else ""
+        query = f"?query=nothing-like-this&kind={asset['kind']}" + ("&lang=zh-CN" if lang == "zh-CN" else "")
+        page.goto(urljoin(base, "archive.html" + query + fragment), wait_until="commit")
+        page.locator("#sort").select_option("title")
+        page.locator("#query").press_sequentially(word)
+        page.keyboard.press("Enter")
+        page.keyboard.press("Home")
+        page.wait_for_timeout(200)
+        assert requested.count(urlparse(urljoin(base, "archive.html")).path) == 1, "Enter reloaded the page"
+        assert page.url == urljoin(base, "archive.html" + query + fragment), page.url
+        for route in held:
+            route.continue_()
+        page.wait_for_function("document.getElementById('count').textContent.includes('/')")
+        state = page.evaluate("['query', 'kind', 'sort'].map((id) => document.getElementById(id).value)")
+        assert state == [word, asset["kind"], "title"], (lang, named and named["id"], state)
+        assert 1 <= count(page) <= catalog_count(page, f"(a) => a.kind === '{asset['kind']}'")
+        assert page.evaluate("document.documentElement.lang") == lang and f"query={quote(word)}" in page.url, page.url
+        assert page.evaluate("document.getElementById('viewer').open") == opens, (lang, named and named["id"])
+        if not opens:  # typing goes on where it was
+            page.keyboard.type("x")
+            assert page.locator("#query").input_value() == "x" + word
+        smoke.finish(page)
+
+
 def check_pagination(smoke, base):
     page = smoke.page(base)
     open_archive(smoke, page, base)
@@ -1626,6 +1671,7 @@ def check_site_icons(smoke, base):
 
 def run_suite(smoke, base, catalog, fixture, label):
     smoke.run(f"{label}: archive filters, search, sorts, URL state", check_archive_filters, base, catalog)
+    smoke.run(f"{label}: input while the catalog downloads", check_early_input, base, catalog)
     smoke.run(f"{label}: viewer, keyboard, focus, deep links, download targets", check_viewer, base, catalog, fixture)
     smoke.run(f"{label}: grid previews and bounded fallback", check_previews, base, catalog, fixture)
     smoke.run(f"{label}: Back and Forward restore filters and the viewer", check_history, base, catalog)

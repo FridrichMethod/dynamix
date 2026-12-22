@@ -31,7 +31,9 @@
   </header>
   <main>
     <noscript><p class="noscript">Browsing the Artwork Archive requires JavaScript. Every file, with its path and source, is listed in <a href="data/catalog.json">data/catalog.json</a>, and the files themselves can be browsed in the <a href="https://github.com/FridrichMethod/dynamix/tree/main/assets">GitHub repository</a>. <span lang="zh-CN">浏览曲绘档案需要 JavaScript。所有文件及其路径和来源都列在 <a href="data/catalog.json">data/catalog.json</a> 中，文件本身可在 <a href="https://github.com/FridrichMethod/dynamix/tree/main/assets">GitHub 仓库</a>中浏览。</span></p></noscript>
-    <form id="filters" class="filters" role="search">
+    <!-- The form takes input while the catalog downloads, before src/archive.js runs: onsubmit keeps Enter from
+         reloading the page, and autocomplete="off" keeps the browser from restoring old values over the URL's. -->
+    <form id="filters" class="filters" role="search" autocomplete="off" onsubmit="return false">
       <label class="search"><span data-i18n="filters.query">Search titles, illustrators, composers, packs</span><input id="query" type="search" placeholder="Title / illustrator / composer …" data-i18n-attr="placeholder:filters.query.placeholder" autocomplete="off"></label>
       <label><span data-i18n="filters.family">Source type</span><select id="family">
         <option value="" data-i18n="filters.family.all">All source types</option>

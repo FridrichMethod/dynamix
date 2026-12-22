@@ -181,12 +181,14 @@
     try { history.replaceState(null, "", `${location.pathname}${filterQuery()}${hash}`); } catch { /* file:// remains usable */ }
   }
   // Sets the filters from a query string. Values that match no option are ignored, so each select keeps showing the
-  // default it applies.
-  function applyQuery(search) {
-    $("filters").reset();
+  // default it applies. At startup the fields the visitor already used win over the query string and are left alone:
+  // writing to one would move the caret or break off an input method's composition.
+  function applyQuery(search, entered = []) {
+    if (!entered.length) $("filters").reset();
     renderSourceOptions();
     const params = new URLSearchParams(search);
     for (const field of fields) {
+      if (entered.includes(field)) continue;
       const value = params.get(field), control = $(field);
       if (value === null) continue;
       if (!control.options || [...control.options].some((option) => option.value === value)) control.value = value;
@@ -604,11 +606,14 @@
     }
   }
   // The first filter() rewrites the URL (without a fragment while no image is open), so the requested image is read first.
-  const requestedHash = location.hash;
-  applyQuery(location.search);
+  // What the visitor entered while the catalog downloaded wins over the URL; a file it hides is not opened, since
+  // showing that file would clear the filters.
+  const requestedHash = location.hash, early = new URLSearchParams(filterQuery());
+  const entered = fields.filter((field) => early.has(field));
+  applyQuery(location.search, entered);
   renderInventory();
   filter();
-  openFromHash(requestedHash);
+  if (!entered.length || filtered.includes(hashAsset(requestedHash))) openFromHash(requestedHash);
   // Static [data-i18n] text is handled by the runtime; this re-renders the script-built text in place. Filters, the
   // number of cards shown and the open image stay as they are. A search query is matched again, because the index
   // holds localized source names; a title sort is redone in the new language's collation.
