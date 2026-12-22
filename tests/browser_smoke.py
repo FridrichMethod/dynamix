@@ -1269,6 +1269,13 @@ def check_short_screens(smoke, base, catalog, fixture):
             "the crowded slide's file name is cut on a landscape phone",
             sorted(cut),
         )
+        # In landscape the stage has its own column and gains nothing from shorter notes: even in a window too low for
+        # STAGE_MIN, notes clear of the control row keep every part.
+        plain = next(asset for asset in slides if asset not in crowded)
+        page = open_slideshow(smoke, base, f"?asset={quote(plain['id'], safe='')}", 1440, 220)
+        stage, fit = page.evaluate(f"[{STAGE}, {FIT}]")
+        assert stage < STAGE_MIN and not fit, (plain["id"], stage, fit)
+        smoke.finish(page)
 
 
 # The saved screenshot's copy of the page (html2canvas's clone, seen through markCuts()): each notes text with its full

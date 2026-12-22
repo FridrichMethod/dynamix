@@ -487,6 +487,7 @@ https://github.com/FridrichMethod/dynamix
         var ROW_GAP = 4;
         var STAGE_MIN = 80;
         var artStage = document.querySelector(".slideshow-container");
+        var portrait = window.matchMedia("(orientation: portrait)");
         var controlRow = document.querySelectorAll(".photo, .github, .archive-link, .random");
 
         function reachesRow() {
@@ -508,10 +509,15 @@ https://github.com/FridrichMethod/dynamix
             });
         }
 
+        // In landscape the stage has its own column and gains nothing from shorter notes.
+        function crampsStage() {
+            return portrait.matches && artStage.getBoundingClientRect().height < STAGE_MIN;
+        }
+
         function fitNotes() {
             var steps = [];
             slideNotes.removeAttribute("data-fit");
-            for (var i = 0; i < FIT_STEPS.length && (reachesRow() || artStage.getBoundingClientRect().height < STAGE_MIN); i++) {
+            for (var i = 0; i < FIT_STEPS.length && (reachesRow() || crampsStage()); i++) {
                 steps.push(FIT_STEPS[i]);
                 slideNotes.setAttribute("data-fit", steps.join(" "));
             }

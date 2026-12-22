@@ -269,10 +269,11 @@ body {
     color: var(--muted);
 }
 
-/* Notes that would reach the bottom control row, or leave the artwork no room, give up their least needed parts in
-   turn (fitNotes() in the page sets data-fit): the packs row, the composer's row, a file reference's extra lines, the
-   title's second line, then the eyebrow. A cut text keeps its full wording for screen readers and in a tooltip, and
-   the archive viewer shows every part. The illustrator's credit is never cut or dropped. */
+/* Notes that would reach the bottom control row, or on a portrait screen leave the artwork no room, give up their
+   least needed parts in turn (fitNotes() in the page sets data-fit): the packs row, the composer's row, a file
+   reference's extra lines, the title's second line, then the eyebrow. A cut text keeps its full wording for screen
+   readers and in a tooltip, and the archive viewer shows every part. The illustrator's credit is never cut or
+   dropped. */
 .slide-notes[data-fit~="collection"] .notes-collection,
 .slide-notes[data-fit~="composer"] .notes-composer,
 .slide-notes[data-fit~="eyebrow"] .notes-eyebrow {
