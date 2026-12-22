@@ -1677,6 +1677,8 @@ class FacebookTests(OfficialTestCase):
         found = self.candidates("official:facebook")
         self.assertEqual(found["1"]["disposition"], "blocked")
         self.assertIn("login page", found["1"]["reason"])
+        snapshot = manifest.load_discovery(self.root, "official:facebook")
+        self.assertEqual(snapshot["continuation"]["seed-permalinks"], "not-read:blocked")  # the photo was not read
         self.assertEqual(found["258082247123314"]["disposition"], "downloaded")
         asset = self.manifest()["assets"][0]
         self.assertTrue(asset["title"].startswith("[Comeback Track Event"))  # reaction counter dropped

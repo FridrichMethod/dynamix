@@ -169,6 +169,7 @@ def discover(ctx: Any, seed: Mapping[str, Any]) -> model.Discovery:
             if item.get("notes"):
                 draft.candidate_extra["notes"] = item["notes"]
             discovery.candidates.append(draft)
+            base.mark_unread(discovery, "seed-permalinks", net.BlockedError("login redirect", url=url))
             continue
         if not on_page(og.get("og:url") or final_url, page, url):
             rule = model.hold(
