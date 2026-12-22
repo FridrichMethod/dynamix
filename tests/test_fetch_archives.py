@@ -2499,7 +2499,9 @@ class RunnerStateTests(ArchivesTestCase):
             now=lambda: FIXED_NOW,
             sleep=lambda s: None,
         )
-        acquisition.run()
+        with self.assertLogs(runner.LOG, "WARNING") as logged:  # the run reports it, as any other failed download
+            acquisition.run()
+        self.assertIn("refresh of archives:press:img/a.png failed, previous archive kept", "\n".join(logged.output))
         self.assertEqual(acquisition.source_errors, {})
         found = self.candidates("archives:press")
         self.assertEqual(found["img/a.png"], before)  # role change applies with the next successful refresh

@@ -1432,6 +1432,7 @@ class Runner:
                     f"; the archived file {previous_asset['path']} does not verify ({problem}) and could not be "
                     "repaired"
                 )
+            LOG.warning("%s", message)
             state.errors.append(
                 model.discovery_error(
                     "verify" if problem else phase, stored_url(draft.file_url), model.clip(message, 600)
