@@ -207,7 +207,7 @@ def normalize_mime(mime: str | None) -> str | None:
 
 
 def tier_for(kind: str, fmt: str) -> str:
-    """Storage tier: ``archive`` for reference/gameplay screenshots and any PDF, otherwise ``site``."""
+    """Storage tier: ``archive`` for the kinds in :data:`ARCHIVE_KINDS` and any PDF, otherwise ``site``."""
     if kind not in KINDS:
         raise ValueError(f"unknown kind: {kind!r}")
     if fmt not in FORMATS:

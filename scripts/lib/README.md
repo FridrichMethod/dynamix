@@ -28,7 +28,7 @@ order), `SITE_KINDS`, `ARCHIVE_KINDS`, `SLIDESHOW_KINDS`, `SLIDESHOW_MIN_LONG_ED
 | `candidate_id(source_id, upstream_key)` | `<source_id>:<key>` (wiki key: `File:` title, spaces as `_`) |
 | `failure_id(candidate_id, phase)` | `<candidate_id>:<phase>` |
 | `source_family(source_id)` | family prefix; `ValueError` otherwise |
-| `tier_for(kind, fmt)` | `"archive"` for reference/gameplay screenshots and any PDF, else `"site"` |
+| `tier_for(kind, fmt)` | `"archive"` for `ARCHIVE_KINDS` (`reference`, `gameplay_screenshot`, `store_screenshot`) and any PDF, else `"site"` |
 | `is_gallery(asset)` / `is_slideshow(asset)` | raster and not `reference` / gallery, slideshow kind, long edge ≥ 1000 |
 | `make_source_reported(**values)` | `source_reported` object; omitted keys are `null` |
 | `make_download_observed(info, content_type)` | `download_observed` from a `media.inspect()` dict |
