@@ -330,3 +330,26 @@ This section records the content of release `v1.2.0`: the content commit **`c8ce
 - One Pillow advisory has no fixed release: `ImageMath` integer division and modulo can raise a hardware exception. The scripts use `ImageMath` only to compare and multiply.
 - WebKit was not tested, since it cannot start on the machine that ran the checks.
 - The `v1.1.3` item on Google Play is resolved for the current page markup. Its items on the documentation checks, on a tag moved after the build job's check, and on the missing `params.mid` of `artists:bilibili:ariiol` remain.
+
+## Release v1.3.0 (2026-12-22)
+
+This section records the content of release `v1.3.0`: the content commit **`9d0516f9854c175219a16f31932fcd386b568c6f`**. The commit that adds this section changes only this file.
+
+**After `v1.2.0`.** This release refreshes the wiki sources. Both English wikis (4,649 files on Miraheze, 4,958 on Fandom) were read to the end on 2026-12-22 (UTC), and so was every page of both Japanese song lists, which are read for metadata only. The other three families were not refetched.
+
+- **Archive.** 114 new asset records (7,138 to 7,252) hold 87 new unique files (3,773 to 3,860). Every unique file of `v1.2.0` is still archived with the same bytes. 12 records are marked superseded by a re-upload, and 53 follow a file that was renamed upstream. The slideshow has 717 slides (715 before) and the gallery 2,704 files (2,684 before).
+- **Song index.** The index follows the retitled song "Reason of Fallen" and lists 655 songs (633 before). The 22 new ones are outside the original game, so the denominator stays at 537 songs, all with confirmed song art.
+- **Reviews.** `Christmas_Event_2017.jpg`, `Summer_Event_2018_Banner.png` and `Lunar_New_Year_Event_2018.jpg` stay `promotional`: they are event graphics without a list of songs or chart levels. Of the six images that were misfiled as `gameplay_screenshot`, two early covers are now `song_art`, a background animation picture is `background`, and three Wave Test announcements are `reference`. 55 new files that the page evidence could not place were reviewed by eye.
+- **Classifier.** A review now decides over the default that files an image from a Trivia section or an interface page as a screenshot; captions and conflicting evidence still come first. A caption that names a cover of the rhythm game Hachi Hachi now marks an external release, which keeps that game's Persephone cover out of the archive.
+
+A separate agent reviewed the whole change set read-only. It found no lost or changed bytes, no dropped record and no archived artwork of Dynamix Universe or another game. Four of the new reviews, some documentation wording and one leftover preview were corrected before this commit.
+
+**Exact-head checks at the content commit**, with Python 3.14 and Pillow 13.0.0: all 40 test modules (under coverage in the Tests workflow: 92.9 % branch coverage of `scripts/`, `fail_under` 92), the four `fetch_*.py --verify`, `build_catalog.py --verify --check`, `build_thumbnails.py --check`, `build_coverage.py --check`, `update_docs_stats.py --check`, both `git diff --check` forms, every pre-commit hook, and `browser_smoke.py --fixture` (55 of 55 checks) and `--base` on the served checkout (25 of 25). The checkout stayed clean. The Tests workflow passed on the same commit, with its lint, offline-check, browser and site-artifact jobs; its site-artifact job also ran the smoke test on the staged site under `/dynamix/`. The staged Pages payload has `manifest_sha256` `82fc6274ed3ff31b9144bc4408c4acf40fbdeab9b370ec4c51b708a012fde1f4`, 4,939 files and 937,295,625 bytes.
+
+**Open minor items:**
+
+- The staged site is 12,704,375 bytes below its budget of 950,000,000 bytes. A later refresh that exceeds the budget leaves `data/catalog.json` off the site, as the frozen contract provides; the pages do not load that file.
+- `File:I-E3.png`, a small emblem on a user page, stays `pending` because its meaning is not established. The Fandom file `Limstella.png` still returns 404.
+- `OS2019B.png`, a submission badge, is excluded as `universe_only` because a Dynamix Universe song page embeds it. `site_ui` would describe it better; it is excluded either way.
+- WebKit was not tested, since it cannot start on the machine that ran the checks.
+- The `v1.2.0` items on the wiki refresh and on the six misfiled images are resolved. Its items on swapped bytes, on the Pillow advisory, which still has no fixed release, and those carried over from `v1.1.3` remain.
