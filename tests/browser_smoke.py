@@ -721,6 +721,16 @@ def check_viewer(smoke, base, catalog, fixture):
                 page.keyboard.press("ArrowRight")
             assert info.evaluate("(el) => el.scrollTop") == 0, "reopened" if reopen else "next file"
     smoke.finish(page)
+    # At 400% zoom (a 1080p screen is then about 480 x 237) the viewer opens with its controls in view under the image.
+    page = smoke.page(base, 480, 237)
+    open_archive(smoke, page, base)
+    page.locator(".card-image").first.click()
+    dialog, control = (page.locator(selector).bounding_box() for selector in ("#viewer", "#next"))
+    assert dialog["y"] <= control["y"] and control["y"] + control["height"] <= dialog["y"] + dialog["height"], (
+        dialog,
+        control,
+    )
+    smoke.finish(page)
 
 
 def check_provenance_text(smoke, base, catalog):
