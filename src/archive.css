@@ -32,6 +32,8 @@ select:hover { border-color: var(--ink); }
 #source { max-width: min(320px, 100%); }
 .filters button { height: 42px; padding-block: 0; font-size: 14px; }
 .search { flex: 1; min-width: 250px; }
+/* Firefox gives a text field a minimum width of 20 characters, which in a CJK font is wider than its label. */
+#query { min-width: 0; }
 .result-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; margin: 14px 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
 .card { min-width: 0; }
