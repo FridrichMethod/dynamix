@@ -625,6 +625,21 @@ def check_viewer(smoke, base, catalog, fixture):
             assert page.evaluate("DYNAMIX_I18N.t('credit.unknown')") in credits
     assert provenance_links, "no provenance link opens a new tab, so their rel was never checked"
     smoke.finish(page)
+    # Each file opens at its title, however far the last file's text was scrolled.
+    page = smoke.page(base, *VIEWPORTS["phone"])
+    open_archive(smoke, page, base)
+    if count(page) > 1:
+        info = page.locator(".viewer-info")
+        page.locator(".card-image").first.click()
+        for reopen in (False, True):
+            assert info.evaluate("(el) => { el.scrollTop = el.scrollHeight; return el.scrollTop; }") > 0
+            if reopen:
+                page.keyboard.press("Escape")
+                page.locator(".card-image").first.click()
+            else:
+                page.keyboard.press("ArrowRight")
+            assert info.evaluate("(el) => el.scrollTop") == 0, "reopened" if reopen else "next file"
+    smoke.finish(page)
 
 
 def check_provenance_text(smoke, base, catalog):

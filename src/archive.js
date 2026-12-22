@@ -483,6 +483,7 @@
     $("slideshow").hidden = !asset.slideshow;
     localizeViewer(asset);
     if (!$("viewer").open) $("viewer").showModal();
+    document.querySelector(".viewer-info").scrollTop = 0;  // the browser keeps the last file's position
     writeUrl();
   }
   $("full-image").addEventListener("error", () => {
