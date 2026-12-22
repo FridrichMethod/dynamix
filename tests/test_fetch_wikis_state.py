@@ -5,12 +5,14 @@ journal checks, and the internal-error exit code. ``python -I tests/test_fetch_w
 
 from __future__ import annotations
 
+import errno
 import json
 import os
 import stat
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 # The same import paths as test_fetch_wikis (scripts/ and the fake wikis), so that no import depends on another.
@@ -487,6 +489,25 @@ class WorkDirTests(WikiRun):
         self.assertEqual(self.run_cli("--source", "miraheze", "--metadata-only"), 3)
         with self.assertRaises(acquire.UnsafeWorkDir):
             journal.read()
+
+    def test_a_short_journal_write_never_loses_an_event_silently(self) -> None:
+        """A write that fills the file system stores part of the event and returns the number of bytes stored: append()
+        writes the rest or raises, so that no later event follows a lost one."""
+        journal = acquire.Journal(self.work / "journal.jsonl", self.root)
+        events = [{"event": "clear_failures", "id": f"wikis:miraheze:File:{name}.png"} for name in "ABC"]
+        store = os.pwrite
+
+        def short(descriptor: int, data: bytes, offset: int) -> int:
+            return store(descriptor, data[:20], offset)
+
+        with mock.patch.object(os, "pwrite", short):
+            journal.append(events[0])  # with the header
+            journal.append(events[1])
+        self.assertEqual(journal.read(), events[:2])
+        full = OSError(errno.ENOSPC, os.strerror(errno.ENOSPC))
+        with mock.patch.object(os, "pwrite", side_effect=[20, full]), self.assertRaises(OSError):
+            journal.append(events[2])
+        self.assertEqual(journal.read(), events[:2])
 
 
 class VariantLinkTests(WikiRun):

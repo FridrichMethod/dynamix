@@ -273,7 +273,10 @@ class Journal:
                     + "\n"
                     + payload
                 )
-            os.pwrite(descriptor, payload.encode("utf-8"), size)
+            data = payload.encode("utf-8")
+            while data:  # a write that fills the file system stores part of the bytes and returns their number
+                written = os.pwrite(descriptor, data, size)
+                data, size = data[written:], size + written
             os.fsync(descriptor)
         finally:
             os.close(descriptor)
