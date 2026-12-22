@@ -1147,7 +1147,8 @@ def check_slideshow(smoke, base, catalog, fixture):
 
 # Phones held sideways (533 x 320: the compact control row of windows under 600px wide), short narrow landscape windows
 # (560 x 440 to 700 x 560, where the text column is narrowest for its height), short portrait phones (browser bars
-# included) and short desktop windows, where the notes, the caption and the bottom control row compete for room.
+# included), portrait windows wider than a phone (500 x 600, 561 x 670) and short desktop windows, where the artwork,
+# the notes, the caption and the bottom control row compete for room.
 SHORT_SCREENS = [
     (533, 320),
     (568, 320),
@@ -1163,6 +1164,8 @@ SHORT_SCREENS = [
     (375, 553),
     (360, 568),
     (360, 640),
+    (500, 600),
+    (561, 670),
 ]
 # The visible text blocks of the liner column that overlap a control of the bottom row; what the caption's lines cross
 # besides (the stage, the arrows, the language toggle, the notes or the title card); the blocks not wholly on screen;
@@ -1195,20 +1198,24 @@ CUT = "[...document.querySelectorAll('.slide-notes [data-full][title]')].map((no
 # The parts notes too long for their screen give up, in this order (fitNotes() in templates/slideshow.html).
 FIT_STEPS = ["collection", "composer", "reference", "title", "eyebrow"]
 FIT = "document.querySelector('.slide-notes').dataset.fit || ''"
+# The height left for the artwork. Few slides' long titles take more of it, so the median over the show is held to a
+# minimum (px), which leaves the artwork the largest element on the smallest screens.
+STAGE = "document.querySelector('.slideshow-container').getBoundingClientRect().height"
+STAGE_MEDIAN = 120
 # Steps through `count` slides inside the page (one round trip for the whole show, not several per slide) and returns,
-# for each in turn, its ID and its CLEARANCE, FIT and CUT as laid out on that slide.
+# for each in turn, its ID and its CLEARANCE, FIT, CUT and STAGE as laid out on that slide.
 STEP_THROUGH = f"""([names, count]) => {{ const clearance = {CLEARANCE};
-    return Array.from({{length: count}}, () => {{ plusSlides(1); return [{SHOWN_ID}, clearance(names), {FIT}, {CUT}]; }}); }}"""
+    return Array.from({{length: count}}, () => {{ plusSlides(1); return [{SHOWN_ID}, clearance(names), {FIT}, {CUT}, {STAGE}]; }}); }}"""
 
 
 def check_short_screens(smoke, base, catalog, fixture):
-    """On phones held sideways, short narrow landscape windows, short portrait phones and short desktop windows,
-    stepping through the whole show, the title card, every slide's notes and the caption stay on screen and clear of the
-    bottom control row, the caption clear of the stage, the arrows, the language toggle and the notes, in both
-    languages, and the illustrator's whole credit is on screen. Notes too long for their screen give up parts in the
-    fixed order, never the illustrator's credit; a text cut short shows its full wording in a tooltip (the fixture's
-    crowded slides give up parts on the narrow short windows, and the Latin one's file name is cut on a landscape
-    phone)."""
+    """On phones held sideways, short narrow landscape windows, short portrait phones and windows and short desktop
+    windows, stepping through the whole show, the title card, every slide's notes and the caption stay on screen and
+    clear of the bottom control row, the caption clear of the stage, the arrows, the language toggle and the notes, in
+    both languages, and the illustrator's whole credit is on screen. The artwork keeps its room (STAGE_MEDIAN). Notes
+    too long for their screen give up parts in the fixed order, never the illustrator's credit; a text cut short shows
+    its full wording in a tooltip (the fixture's crowded slides give up parts on the narrow short windows, and the Latin
+    one's file name is cut on a landscape phone)."""
     slides = [asset for asset in catalog["assets"] if asset["slideshow"]]
     if not slides:
         raise Skip("the catalog has no slideshow images")
@@ -1223,7 +1230,8 @@ def check_short_screens(smoke, base, catalog, fixture):
             assert state == CLEAR, (lang, width, height, "title card", page.evaluate(SHOWN_ID), state)
             if files_loaded:  # every screen has the same files, so after the first one the slides share the shown file
                 page.evaluate("for (const img of imgTargets) img.dataset.src = imgTargets[slideIndex - 1].dataset.src")
-            for shown, state, fit, cuts in page.evaluate(STEP_THROUGH, [BOTTOM_ROW, len(slides)]):
+            stages = []
+            for shown, state, fit, cuts, stage in page.evaluate(STEP_THROUGH, [BOTTOM_ROW, len(slides)]):
                 assert state == CLEAR, (lang, width, height, shown, state)
                 steps = fit.split()
                 assert steps == FIT_STEPS[: len(steps)], (lang, width, height, shown, steps)
@@ -1232,6 +1240,9 @@ def check_short_screens(smoke, base, catalog, fixture):
                 for full, tooltip in cuts:
                     assert tooltip == full, (lang, width, height, shown, full, tooltip)
                     cut.add((width, height, full))
+                stages.append(stage)
+            median = sorted(stages)[len(stages) // 2]
+            assert median >= STAGE_MEDIAN, (lang, width, height, "median height left for the artwork", median)
             if not files_loaded:  # let every slide's file load (or fail, which the monitor reports) before leaving
                 page.wait_for_function("[...imgTargets].every((img) => img.complete)", timeout=120_000)
                 files_loaded = True

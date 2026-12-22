@@ -1137,11 +1137,13 @@ canvas {
     }
 }
 
-/* Short portrait phones (360 x 640, 375 x 667): the reserve sized for tall phones left the artwork smaller than
-   the notes under it. Tighter type and a lower reserve, which still holds the tallest notes (about 121px: a title
-   over three lines of credits), give the artwork 218-240px; the caption keeps its three lines in smaller print.
-   --chrome: 116px + 96px padding, the stage's 12px margin and the caption's 69.5px. */
-@media screen and (orientation: portrait) and (max-width: 480px) and (max-height: 700px) {
+/* Short portrait screens, phones (360 x 640, 375 x 667) and small windows (561 x 670) alike: the reserve sized for
+   tall phones left the artwork smaller than the notes under it. Tighter type and a lower reserve, which still holds
+   the tallest notes (about 121px: a title over three lines of credits), give the artwork 218-240px on phones; the
+   caption keeps its three lines in smaller print.
+   --chrome: 116px + 96px padding, the stage's 12px margin and the caption's 69.5px. Above 480px of width the bottom
+   padding stays 120px, so here and in the tiers below the text column can be 24px wider than a square artwork. */
+@media screen and (orientation: portrait) and (max-height: 700px) {
     .dynamix-view {
         --notes-reserve: clamp(124px, 20vh, 240px);
         --chrome: 293.5px;
@@ -1183,12 +1185,13 @@ canvas {
 }
 
 /* Short portrait phones with the browser's bars showing (375 x 553, 360 x 568, 393 x 600; the page never scrolls,
-   so the bars never collapse): the reserves above left the artwork smaller than the text under it. A compact
-   label keeps the artwork the largest element: the language toggle takes the bottom row's 56px size, so the stage
-   starts higher; smaller type; of the credits only the illustrator's, as one run of text (as on landscape phones). The
-   title card, set smaller, gives the notes cell its height, so the stage stays put between slides.
+   so the bars never collapse) and windows as short (500 x 600): the reserves above left the artwork smaller than the
+   text under it. A compact label keeps the artwork the largest element: the language toggle takes the 56px size of the
+   phones' bottom row, so the stage starts higher; smaller type; of the credits only the illustrator's, as one run of
+   text (as on landscape phones). The title card, set smaller, gives the notes cell its height, so the stage stays put
+   between slides.
    --chrome: 92px + 96px padding, the stage's 10px margin and the caption's 66.5px. */
-@media screen and (orientation: portrait) and (max-width: 480px) and (max-height: 600px) {
+@media screen and (orientation: portrait) and (max-height: 600px) {
     .dynamix-view {
         --notes-reserve: 0px;
         --chrome: 264.5px;
@@ -1246,7 +1249,7 @@ canvas {
 
 /* The smallest (320 x 454, the first iPhone SE): the eyebrow and the caption's title and size line give way too,
    and the caption keeps two lines. --chrome: 92px + 96px padding, 10px and the caption's 50px. */
-@media screen and (orientation: portrait) and (max-width: 480px) and (max-height: 500px) {
+@media screen and (orientation: portrait) and (max-height: 500px) {
     .dynamix-view {
         --chrome: 248px;
     }
