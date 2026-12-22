@@ -212,6 +212,40 @@ class ArchiveStateTests(WikiRun):
         self.assertNotEqual(self.asset("miraheze", "File:CosmicPulseDynamix.png")["id"], owner["id"])
         self.assertEqual(self.verify(), 0, "\n".join(self.logs))
 
+    def test_a_title_reuploaded_with_another_titles_bytes_stays_refreshable(self) -> None:
+        """TwinDynamix.png is re-uploaded with CosmicPulseDynamix.png's bytes (duplicate_bytes, its own record
+        superseded without a successor), later with bytes of its own; and a re-uploaded title that is gone for one
+        run comes back. Every run in between works."""
+        title = "TwinDynamix.png"
+
+        def upload(data: bytes, day: int) -> None:
+            self.scenario.data[title] = data
+            self.scenario.overrides[("miraheze", title)] = {"timestamp": f"2026-09-{day:02d}T00:00:00Z"}
+
+        def refresh(*args: str) -> dict:
+            self.assertEqual(self.run_cli("--source", "miraheze", *args), 0, "\n".join(self.logs))
+            self.assertEqual(self.verify(), 0, "\n".join(self.logs))
+            return {asset["id"]: asset for asset in self.manifest()["assets"]}
+
+        refresh()
+        first = self.asset("miraheze", f"File:{title}")["id"]
+        upload(self.scenario.data["CosmicPulseDynamix.png"], 1)
+        for args in ((), (), ("--metadata-only",)):
+            assets = refresh(*args)
+            candidate = self.candidate("miraheze", f"File:{title}")
+            self.assertEqual(candidate["disposition"], "duplicate_bytes")
+            self.assertEqual(
+                (assets[first]["upstream_status"], assets[first].get("superseded_by")), ("superseded", None)
+            )
+        upload(image_bytes("PNG", (64, 36), 78), 2)
+        assets = refresh()
+        second = self.candidate("miraheze", f"File:{title}")["asset_id"]
+        self.assertEqual((assets[first]["superseded_by"], assets[second]["upstream_status"]), (second, "current"))
+        self.scenario.miraheze_names.remove(title)
+        self.assertEqual(refresh()[second]["upstream_status"], "removed")
+        self.scenario.miraheze_names.append(title)
+        self.assertEqual(refresh()[second]["upstream_status"], "current")
+
     def test_metadata_only_defers_a_reviewed_withdrawal(self) -> None:
         self.assertEqual(self.run_cli("--source", "miraheze"), 0)
         event = self.asset("miraheze", "File:Unused Event.png")

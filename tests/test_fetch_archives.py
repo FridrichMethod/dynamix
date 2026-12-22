@@ -1864,6 +1864,22 @@ class RunnerStateTests(ArchivesTestCase):
     def assets(self):
         return {asset["candidate_id"].rsplit(":", 1)[-1]: asset for asset in self.manifest()["assets"]}
 
+    def refresh(self, routes, rules=None, **options):
+        """One run that no source aborted and that leaves a valid archive."""
+        acquisition = runner.Runner(
+            self.root,
+            "archives",
+            [self.seed(rules=rules)],
+            client_factory=FakeNetwork(routes).factory,
+            now=lambda: FIXED_NOW,
+            sleep=lambda s: None,
+            **options,
+        )
+        acquisition.run()
+        self.assertEqual(acquisition.source_errors, {})
+        self.verify()
+        return self.candidates("archives:press")
+
     def test_a_file_gone_from_a_complete_listing_is_marked_removed(self):
         routes = {
             self.PAGE: self.page("a.png", "b.png"),
@@ -2363,6 +2379,52 @@ class RunnerStateTests(ArchivesTestCase):
         self.assertEqual((assets[second]["upstream_status"], assets[second]["superseded_by"]), ("superseded", first))
         self.assertEqual(self.candidates("archives:press")["img/a.png"]["asset_id"], first)
         self.verify()
+
+    def test_a_candidate_that_served_another_ones_bytes_is_refreshed_again(self):
+        """b.png starts to serve a.png's bytes: it becomes duplicate_bytes and its own record is superseded by a.png's.
+        Every later run still works: nothing changed, a new file upstream, and b.png with other bytes of its own."""
+        a, b, c = (f"https://press.example.org/img/{name}" for name in ("a.png", "b.png", "c.png"))
+        routes = {self.PAGE: self.page("a.png", "b.png"), a: self.file((1, 1, 1)), b: self.file((2, 2, 2))}
+        first = self.refresh(routes)
+        routes[b] = self.file((1, 1, 1))
+        for options in ({}, {}, {"resume": True}, {"metadata_only": True}):
+            with self.subTest(options=options):
+                self.refresh(routes, **options)
+        routes.update({self.PAGE: self.page("a.png", "b.png", "c.png"), c: self.file((3, 3, 3))})
+        found = self.refresh(routes, resume=True)
+        self.assertEqual(
+            (found["img/b.png"]["disposition"], found["img/c.png"]["disposition"]), ("duplicate_bytes", "downloaded")
+        )
+        self.assertEqual(found["img/b.png"]["asset_id"], first["img/a.png"]["asset_id"])
+        routes[b] = self.file((4, 4, 4))
+        found = self.refresh(routes)
+        self.assertEqual(found["img/b.png"]["disposition"], "downloaded")
+        assets = {asset["id"]: asset for asset in self.manifest()["assets"]}
+        earlier = assets[first["img/b.png"]["asset_id"]]
+        self.assertEqual(
+            (earlier["upstream_status"], earlier["superseded_by"]), ("superseded", first["img/a.png"]["asset_id"])
+        )
+        self.assertEqual(assets[found["img/b.png"]["asset_id"]]["upstream_status"], "current")
+
+    def test_a_replaced_file_that_was_gone_is_archived_again(self):
+        """a.png was replaced once, left the complete listing (its newest record is removed) and is listed again, with
+        the same or with other bytes."""
+        a, b = "https://press.example.org/img/a.png", "https://press.example.org/img/b.png"
+        for returned in ((2, 2, 2), (3, 3, 3)):
+            with self.subTest(returned=returned), tempfile.TemporaryDirectory() as root:
+                self.root = Path(root)
+                routes = {self.PAGE: self.page("a.png", "b.png"), a: self.file((1, 1, 1)), b: self.file((9, 9, 9))}
+                self.refresh(routes)
+                routes[a] = self.file((2, 2, 2))
+                self.refresh(routes)
+                routes[self.PAGE] = self.page("b.png")
+                self.assertEqual(list(self.refresh(routes)), ["img/b.png"])
+                routes.update({self.PAGE: self.page("a.png", "b.png"), a: self.file(returned)})
+                for _ in range(2):
+                    found = self.refresh(routes)
+                    self.assertEqual(found["img/a.png"]["disposition"], "downloaded")
+                    status = {asset["id"]: asset["upstream_status"] for asset in self.manifest()["assets"]}
+                    self.assertEqual(status[found["img/a.png"]["asset_id"]], "current")
 
     def test_a_failed_refresh_keeps_the_previous_candidate_record(self):
         url = "https://press.example.org/img/a.png"

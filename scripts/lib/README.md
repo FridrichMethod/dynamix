@@ -58,9 +58,11 @@ Validators raise `ValueError("<kind> '<id>': <field>: <problem>")`; unknown fiel
 Revisions and removals (07 §Integrity 8: archived bytes are kept). A MediaWiki re-upload keeps the `File:` title and
 therefore the candidate ID; the candidate's `asset_id` moves to the new bytes. The older asset keeps its record and
 `candidate_id` with `upstream_status: "superseded"` and `superseded_by` naming its successor; following
-`superseded_by` must end at the asset the candidate now names. When the newest revision could not be archived
-(candidate `failed`/`blocked`/...), the newest archived revision is `superseded` without `superseded_by` (only
-`superseded_by` without `superseded` is invalid). A `removed` asset may stay under any candidate state or none. An
+`superseded_by` must end at the asset the candidate now names. It may also end at a record of another candidate, whose
+bytes this one served in between (`duplicate_bytes`), or at a `removed` record, when the file was gone in between.
+When the newest revision has no record of this candidate (candidate `failed`/`blocked`/..., or `duplicate_bytes`), the
+newest archived revision is `superseded` without `superseded_by` (only `superseded_by` without `superseded` is
+invalid). A `removed` asset may stay under any candidate state or none. An
 asset that its candidate still names as `downloaded` must not be `removed`/`superseded`.
 
 Provenance entries carry `song_ids` and `collections` too (in addition to the fields listed in 09), so the catalog's

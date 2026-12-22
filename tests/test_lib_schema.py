@@ -825,6 +825,48 @@ class RecordValidationTests(unittest.TestCase):
             schema.reconcile(wikis, snaps)
         self.assertIn("this candidate's own record", str(caught.exception))
 
+    def test_where_a_supersession_chain_may_end(self):
+        """The chain of an earlier revision ends at the asset its candidate names now, or at the record it left behind
+        when the candidate changed again: another candidate's record (whose bytes it served), its own removed record
+        (the file was gone in between), or its own newest archived revision whose successor is not its own record."""
+
+        def record(name, status, successor=None, owner="a"):
+            return {"id": name, "candidate_id": owner, "upstream_status": status, "superseded_by": successor}
+
+        old, new = record("A", "superseded", "B"), record("B", "current")
+        shared, gone = record("B", "current", owner="b"), record("B", "removed")
+        ended = record("B", "superseded")
+        own, awaiting = ("downloaded", "C"), ("pending", None)
+        accepted = [
+            ("the asset its candidate names", [old, new], ("downloaded", "B")),
+            ("a record of another candidate, whose bytes it serves", [old, shared], ("duplicate_bytes", "B")),
+            ("a record of another candidate, before the download", [old, shared], awaiting),
+            ("a record of another candidate, other bytes archived", [old, shared], own),
+            ("a superseded record of another candidate", [old, {**shared, "upstream_status": "superseded"}], own),
+            ("a removed record, listed again", [old, gone], awaiting),
+            ("a removed record, other bytes archived", [old, gone], own),
+            ("a superseded record, successor not archived", [old, ended], ("failed", None)),
+            ("a superseded record, successor archived elsewhere", [old, ended], ("duplicate_bytes", "C")),
+        ]
+        rejected = [
+            ("a current record its candidate does not name", [old, new], awaiting),
+            ("a current record although its candidate serves other bytes", [old, new], ("duplicate_bytes", "C")),
+            ("a current record although other bytes are archived", [old, new], own),
+            ("a superseded record although its successor is archived", [old, ended], own),
+            ("the record its candidate names, itself superseded", [ended], ("duplicate_bytes", "B")),
+        ]
+        for passes, rows in ((True, accepted), (False, rejected)):
+            for name, records, (disposition, target) in rows:
+                candidate = {"id": "a", "disposition": disposition, "asset_id": target}
+                arguments = (records[0], candidate, True, {entry["id"]: entry for entry in records})
+                with self.subTest(end=name):
+                    if passes:
+                        schema._reconcile_asset(*arguments)
+                        continue
+                    with self.assertRaises(ValueError) as caught:
+                        schema._reconcile_asset(*arguments)
+                    self.assertIn("superseded_by: chain ends at 'B'", str(caught.exception))
+
     def test_removed_asset_may_leave_complete_discovery(self):
         wikis = copy.deepcopy(self.manifests["wikis"])
         snaps = {sid: copy.deepcopy(snap) for sid, snap in self.discoveries.items() if sid.startswith("wikis:")}
