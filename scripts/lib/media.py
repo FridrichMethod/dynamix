@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import struct
 from collections.abc import Callable, Mapping
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -118,7 +119,15 @@ def _decode_raster(path: Path, fmt: str) -> dict[str, Any]:
                 image.load()
     except MediaError:
         raise
-    except (OSError, SyntaxError, ValueError, EOFError, Image.DecompressionBombError) as error:
+    except (
+        OSError,
+        SyntaxError,
+        ValueError,
+        EOFError,
+        IndexError,
+        struct.error,
+        Image.DecompressionBombError,
+    ) as error:
         raise MediaError(f"cannot decode {fmt} {path.name}: {type(error).__name__}: {error}") from None
     if width < 1 or height < 1:
         raise MediaError(f"image has no pixels: {path.name}")

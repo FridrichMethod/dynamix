@@ -5,12 +5,14 @@ journal checks, and the internal-error exit code. ``python -I tests/test_fetch_w
 
 from __future__ import annotations
 
+import errno
 import json
 import os
 import stat
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 # The same import paths as test_fetch_wikis (scripts/ and the fake wikis), so that no import depends on another.
@@ -245,6 +247,39 @@ class ArchiveStateTests(WikiRun):
         self.assertEqual(refresh()[second]["upstream_status"], "removed")
         self.scenario.miraheze_names.append(title)
         self.assertEqual(refresh()[second]["upstream_status"], "current")
+
+    def test_a_run_that_dies_after_journaling_a_record_is_resumed(self) -> None:
+        """The disk is full right after the record of a re-uploaded title is journaled: the journal keeps that record
+        without the status events of the records it replaces, and the next run still links them."""
+        title, twin, append = "(XD)BG-HQ.png", "TwinDynamix.png", acquire.Journal.append
+
+        def full(journal: acquire.Journal, event: dict) -> None:
+            if event["event"] != "asset":
+                raise OSError(errno.ENOSPC, os.strerror(errno.ENOSPC))
+            append(journal, event)
+
+        def reupload(name: str, data: bytes, day: int) -> dict[str, dict]:
+            self.scenario.data[name] = data
+            self.scenario.overrides[("miraheze", name)] = {"timestamp": f"2026-09-{day:02d}T00:00:00Z"}
+            with mock.patch.object(acquire.Journal, "append", full):
+                self.assertEqual(self.run_cli("--source", "miraheze"), 5)
+            events = acquire.Journal(self.work / "journal.jsonl", self.root).read()
+            self.assertEqual([event["event"] for event in events], ["asset"])
+            self.assertEqual(self.run_cli("--source", "miraheze"), 0, "\n".join(self.logs))
+            self.assertEqual(self.verify(), 0, "\n".join(self.logs))
+            return {asset["id"]: asset for asset in self.manifest()["assets"]}
+
+        self.assertEqual(self.run_cli("--source", "miraheze"), 0, "\n".join(self.logs))
+        original = self.scenario.data[title]
+        first, other = (self.asset("miraheze", f"File:{name}")["id"] for name in (title, twin))
+        assets = reupload(title, image_bytes("PNG", (49, 42), 99), 1)
+        second = self.asset("miraheze", f"File:{title}")["id"]
+        self.assertEqual(assets[first]["superseded_by"], second)
+        assets = reupload(title, original, 2)  # a revert: the first record is current again
+        self.assertEqual((assets[second]["superseded_by"], assets[first]["upstream_status"]), (first, "current"))
+        self.scenario.miraheze_names.remove(title)
+        assets = reupload(twin, original, 3)  # the first record moves to another title
+        self.assertEqual((assets[other]["superseded_by"], assets[second].get("superseded_by")), (first, None))
 
     def test_metadata_only_defers_a_reviewed_withdrawal(self) -> None:
         self.assertEqual(self.run_cli("--source", "miraheze"), 0)
@@ -487,6 +522,25 @@ class WorkDirTests(WikiRun):
         self.assertEqual(self.run_cli("--source", "miraheze", "--metadata-only"), 3)
         with self.assertRaises(acquire.UnsafeWorkDir):
             journal.read()
+
+    def test_a_short_journal_write_never_loses_an_event_silently(self) -> None:
+        """A write that fills the file system stores part of the event and returns the number of bytes stored: append()
+        writes the rest or raises, so that no later event follows a lost one."""
+        journal = acquire.Journal(self.work / "journal.jsonl", self.root)
+        events = [{"event": "clear_failures", "id": f"wikis:miraheze:File:{name}.png"} for name in "ABC"]
+        store = os.pwrite
+
+        def short(descriptor: int, data: bytes, offset: int) -> int:
+            return store(descriptor, data[:20], offset)
+
+        with mock.patch.object(os, "pwrite", short):
+            journal.append(events[0])  # with the header
+            journal.append(events[1])
+        self.assertEqual(journal.read(), events[:2])
+        full = OSError(errno.ENOSPC, os.strerror(errno.ENOSPC))
+        with mock.patch.object(os, "pwrite", side_effect=[20, full]), self.assertRaises(OSError):
+            journal.append(events[2])
+        self.assertEqual(journal.read(), events[:2])
 
 
 class VariantLinkTests(WikiRun):

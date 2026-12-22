@@ -226,7 +226,8 @@ def discover(ctx: Any, seed: Mapping[str, Any]) -> model.Discovery:
                     texts[f"ld[{index}].{name}"] = block[name]
             if image is None:
                 image = block.get("image") if isinstance(block.get("image"), str) else None
-        for name in ("og:title", "og:description"):
+        # og:description shows the uploader's biography when a SoundCloud track has no description of its own.
+        for name in ("og:title", "og:description") if sound is None else ("og:title",):
             if base.meta_content(document, name):
                 texts[name] = base.meta_content(document, name)
         og_image = base.meta_content(document, "og:image")

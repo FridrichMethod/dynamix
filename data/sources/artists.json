@@ -889,7 +889,7 @@
       "url": "https://soundcloud.com/missionary_music",
       "platform": "soundcloud",
       "status": "available",
-      "checked_at": "2026-10-11T04:43:00Z",
+      "checked_at": "2026-12-22T04:48:47Z",
       "notes": "Explicit SoundCloud track pages by MIssionary (composer upload); the account's other tracks are not enumerated.",
       "crawl_scope": {
         "notes": "Explicit track pages only."
@@ -6132,9 +6132,9 @@
         {
           "role": "illustrator",
           "name": "NanoKun",
-          "url": "https://soundcloud.com/missionary_music/yvvldpc55amz",
-          "field": "og:description",
-          "quote": "…oque / Classical music. Profile pic by NanoKun"
+          "url": "https://dynamix.miraheze.org/wiki/%E5%90%8D%E7%84%A1%E3%81%97%E3%81%AE%E5%AE%A3%E6%95%99%E5%B8%AB",
+          "field": "Template:Song|Cover Artist",
+          "quote": "NanoKun"
         },
         {
           "role": "composer",
@@ -6147,7 +6147,7 @@
       "variant_group": "jacket:file-dddd0fc3",
       "variant_role": "copy smaller than the wiki copy",
       "upstream_status": "current",
-      "notes": "Credits the fetched text does not state with their role, cited from the Dynamix wiki (Miraheze) song page, Template:Song Artist/Cover Artist fields (revision 50407) https://dynamix.miraheze.org/wiki/%E5%90%8D%E7%84%A1%E3%81%97%E3%81%AE%E5%AE%A3%E6%95%99%E5%B8%AB: MIssionary (composer)."
+      "notes": "Credits the fetched text does not state with their role, cited from the Dynamix wiki (Miraheze) song page, Template:Song Artist/Cover Artist fields (revision 50407) https://dynamix.miraheze.org/wiki/%E5%90%8D%E7%84%A1%E3%81%97%E3%81%AE%E5%AE%A3%E6%95%99%E5%B8%AB: NanoKun (illustrator), MIssionary (composer)."
     },
     {
       "id": "artists:soundcloud:myukke:1ea8a04fdde47dc2",

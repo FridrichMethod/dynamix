@@ -155,11 +155,13 @@ def discover(ctx: Any, seed: Mapping[str, Any]) -> model.Discovery:
                 raise net.FetchError(
                     f"Bilibili API code {code}: {model.clip(str(data.get('message')), 80)}", url=page_url
                 )
+            author, pictures, texts = extract(data.get("data") or {})
+            if not author and not pictures:  # e.g. only ``data.fallback``, the answer for an old column article
+                raise net.FetchError("Bilibili API answer holds no post (no author, no picture)", url=page_url)
         except net.FetchError as error:
             discovery.candidates.append(model.error_draft(opus_id, page_url, title, error, phase="discover"))
             base.mark_unread(discovery, "seed-posts", error)
             continue
-        author, pictures, texts = extract(data.get("data") or {})
         observed = (
             f"author: {model.clip(author['name'], 80)} (mid {author['mid']})"
             if author

@@ -746,6 +746,45 @@ class ReleaseTests(ArtistsTestCase):
         self.assertEqual((credits["Kplecraft"]["field"], credits["Kplecraft"]["quote"]), (None, None))
         self.verify()
 
+    def test_the_uploader_biography_is_no_track_evidence(self):
+        # SoundCloud fills og:description with the uploader's biography when the track has no description.
+        url, wiki = "https://soundcloud.com/kuske-kuonrecords/track", "https://dynamix.miraheze.org/wiki/16383"
+        biography = '<meta property="og:description" content="Dynamix fan. Profile pic by Zero">'
+        page = fixture_text("soundcloud_track.html").replace("</head>", f"{biography}</head>")
+        page = page.replace('New Track for Rhythm Game \\"Dynamix\\". (2A03 + VRC6)', "")
+        routes = {
+            url: {"text": page},
+            "https://i1.sndcdn.com/artworks-000264879671-n9mjel-original.jpg": {
+                "bytes": image_bytes("JPEG", (40, 40)),
+                "content_type": "image/jpeg",
+            },
+        }
+        rule = {"match": ".*", "role": "song_art", "illustrators": ["Zero"], "credit_source": {"url": wiki}}
+        items, hosts = [{"url": url, "key": "track"}], ["soundcloud.com", ".sndcdn.com"]
+        seed = release_seed("artists:soundcloud:kuske-kuonrecords", url, items, [rule], hosts)
+        self.run_family([seed], FakeNetwork(routes))
+        [asset] = self.manifest()["assets"]
+        [credit] = asset["credit_evidence"]
+        self.assertEqual((credit["url"], credit["field"], credit["quote"]), (wiki, None, None))
+        self.verify()
+
+    def test_a_bandcamp_description_is_track_evidence(self):
+        url = "https://veirtunes.bandcamp.com/track/beyond-ephemera"
+        page = (
+            '<meta property="og:description" content="track by VEiR">'
+            '<meta property="og:image" content="https://f4.bcbits.com/img/a2011763979_5.jpg">'
+        )
+        cover = {"bytes": image_bytes("JPEG", (40, 40)), "content_type": "image/jpeg"}
+        routes = {url: {"text": page}, "https://f4.bcbits.com/img/a2011763979_0.jpg": cover}
+        rule = {"match": ".*", "role": "song_art", "composers": ["VEiR"]}
+        items, hosts = [{"url": url, "key": "track"}], ["veirtunes.bandcamp.com", ".bcbits.com"]
+        seed = release_seed("artists:bandcamp:veirtunes", url, items, [rule], hosts)
+        self.run_family([seed], FakeNetwork(routes))
+        [asset] = self.manifest()["assets"]
+        [credit] = asset["credit_evidence"]
+        self.assertEqual((credit["url"], credit["field"], credit["quote"]), (url, "og:description", "track by VEiR"))
+        self.verify()
+
     def test_credit_without_any_source_fails_verify(self):
         page = fixture_text("soundcloud_track.html")
         network = FakeNetwork(
@@ -1553,6 +1592,33 @@ class BilibiliTests(ArtistsTestCase):
             [f"https://www.bilibili.com/opus/{key}" for key in (BILI_OPUS, second)],
         )
         self.assertEqual(self.snapshot(self.SOURCE)["continuation"]["seed-posts"], "not-read:other")
+
+    def test_an_answer_without_the_post_is_a_failed_read(self):
+        # Code 0 with only a ``fallback`` is the API's answer for an old column article: it says nothing about pictures.
+        fallback = {"item": None, "fallback": {"type": 2, "id": "34646640"}}
+        for data in (fallback, {}, None):
+            with self.subTest(data=data):
+                answer = bilibili_answer(json.dumps({"code": 0, "message": "0", "data": data}))
+                self.run_family([bilibili_seed({"mid": "12345"})], FakeNetwork({bilibili_api(): answer}))
+                candidate = self.candidates(self.SOURCE)[BILI_OPUS]
+                self.assertEqual(candidate["disposition"], "failed")
+                self.assertIn("holds no post", candidate["reason"])
+                self.assertEqual(self.snapshot(self.SOURCE)["continuation"]["seed-posts"], "not-read:other")
+        # A picture without a readable author is a post that was read: it is held for its author.
+        payload = bilibili_payload(12345, "ariiol", pics=BILI_PICS[:1])
+        del payload["data"]["item"]["modules"][0]
+        self.run_family([bilibili_seed({"mid": "12345"})], FakeNetwork(bilibili_routes(payload)))
+        candidate = self.candidates(self.SOURCE)[f"{BILI_OPUS}:1"]
+        self.assertEqual(candidate["disposition"], "pending")
+        self.assertIn("author: not stated in the API answer", candidate["game_evidence"])
+        # A post that was read and has no picture is excluded, and the list is complete.
+        network = FakeNetwork(bilibili_routes(bilibili_payload(12345, "ariiol", pics=[])))
+        self.run_family([bilibili_seed({"mid": "12345"})], network)
+        candidate = self.candidates(self.SOURCE)[BILI_OPUS]
+        self.assertEqual(
+            (candidate["disposition"], candidate["reason"]), ("excluded", "out_of_scope_other: no pictures")
+        )
+        self.assertTrue(self.snapshot(self.SOURCE)["discovery_complete"])
 
 
 # --- Interrupted runs and idempotent resume ---------------------------------------------------------------------------
