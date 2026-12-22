@@ -66,7 +66,7 @@ python -I scripts/fetch_<family>.py [--metadata-only] [--resume] [--verify] [--r
   SoundCloud `tracks:<handle>` list or an X embed timeline whose read failed or listed nothing (the earlier candidates
   of the account's track pages or posts that no explicit item names; an explicit item is read on its own). Every other
   candidate that a run does not list leaves the snapshot, also while its list is open: a `/tracks` page that renders
-  only part of the list, a timeline sample that was read, and a TapTap page read with an unparsed screenshot entry hold
+  only part of the list, a timeline sample that was read, and a TapTap page read with an unparsed image entry hold
   nothing. A read that holds nothing and no longer lists it, or seeds that no longer name its page or list, drop it; an
   earlier read-failure placeholder (`page:<url>`, a `discover` Failure) is never kept that way. So an interrupted or
   empty CDX answer between two listings neither loses the query's exclusions nor closes the list, and an unreadable

@@ -725,9 +725,9 @@ class TapTapTests(OfficialTestCase):
         self.assertIn(f"archived as {exact['id']}", copy["quality"]["notes"])
         self.verify()
 
-    def screenshot_rerun(self, change=None, answer=None):
-        """Archive both fixture screenshots, then rerun with ``change(payload)`` applied to the page's devalue array
-        (or with the page route ``answer``)."""
+    def screenshot_rerun(self, change=None, answer=None, match="^screenshot:"):
+        """Archive the fixture images whose key ``match`` admits (both screenshots), then rerun with ``change(payload)``
+        applied to the page's devalue array (or with the page route ``answer``)."""
         page = text("taptap_app.html")
         head, rest = page.split('data-ssr="true">', 1)
         body, tail = rest.split("</script>", 1)
@@ -745,6 +745,10 @@ class TapTapTests(OfficialTestCase):
                 "bytes": image_bytes("JPEG", (13, 7)),
                 "content_type": "image/jpeg",
             },
+            f"{base}4395ff13f01cca52f28efb2a1694bce9.jpg": {
+                "bytes": image_bytes("JPEG", (102, 50)),
+                "content_type": "image/jpeg",
+            },
         }
         seed = {
             "id": "official:taptap",
@@ -756,7 +760,7 @@ class TapTapTests(OfficialTestCase):
             "params": {"identifier": "com.c4cat.dynamix"},
             "quality": QUALITY,
             "items": [{"url": "https://www.taptap.cn/app/7082"}],
-            "rules": [{"match": "^screenshot:", "role": "store_screenshot"}],
+            "rules": [{"match": match, "role": "store_screenshot"}],
         }
         self.run_family([seed], FakeNetwork({seed["url"]: {"text": page}, **files}))
         self.assertEqual({a["upstream_status"] for a in self.manifest()["assets"]}, {"current"})
@@ -877,6 +881,19 @@ class TapTapTests(OfficialTestCase):
                 self.root = Path(temp)
                 snapshot = self.assert_unread_page_keeps_screenshots_current("structure-not-recognized", change=change)
                 self.assertTrue(any("lists no screenshots" in error["message"] for error in snapshot["errors"]))
+
+    def test_an_unparseable_banner_keeps_the_list_open(self):
+        def undefined_url(payload):
+            app = next(v for v in payload if isinstance(v, dict) and "screenshots" in v)
+            payload[app["banner"]]["original_url"] = -1
+
+        snapshot, statuses = self.screenshot_rerun(undefined_url, match="^(screenshot|banner):")
+        self.assertEqual(snapshot["continuation"]["app-screenshots"], "structure-not-recognized")
+        self.assertFalse(snapshot["discovery_complete"])
+        self.assertTrue(any("banner" in error["message"] for error in snapshot["errors"]))
+        self.assertEqual(statuses.pop("4395ff13f01cca52f28efb2a1694bce9.jpg"), "current")
+        self.assertEqual(set(statuses.values()), {"current"})
+        self.verify()
 
     def test_a_screenshot_no_longer_listed_is_removed(self):
         def drop_second(payload):

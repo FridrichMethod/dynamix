@@ -9,8 +9,8 @@ thumbnail, is a ``video_placeholder`` and the icon a ``game_ui`` exclusion; ever
 ``app_videos`` (``thumbnail``, and ``raw_cover``: the video's first frame, ``video-picture/<id>/first.jpg``) is a
 ``video_placeholder`` exclusion too, so each image of the payload is accounted for. A screenshot entry without a
 readable ``original_url`` is a ``pending`` candidate and a discovery error, and it keeps ``app-screenshots`` open, so a
-payload change never marks archived screenshots as removed upstream. An app object that lists no screenshot is a
-discovery error that keeps it open too.
+payload change never marks archived screenshots as removed upstream. An app object that lists no screenshot and a
+banner without a readable ``original_url`` are discovery errors that keep it open too.
 """
 
 from __future__ import annotations
@@ -328,6 +328,11 @@ def discover(ctx: Any, seed: Mapping[str, Any]) -> model.Discovery:
         thumbnails = {(video.get("thumbnail") or {}).get("original_url") for video in videos}
         posters = thumbnails | {(video.get("raw_cover") or {}).get("original_url") for video in videos}
         banner, icon = _image(app.get("banner")), _image(app.get("icon"))
+        if app.get("banner") and banner is None:  # listed but unread, like a screenshot entry above
+            discovery.errors.append(
+                model.discovery_error("discover", page_url, "the banner entry has no original_url string")
+            )
+            discovery.continuation["app-screenshots"] = "structure-not-recognized"
         if banner:
             discovery.candidates.extend(
                 banner_drafts(ctx, seed, banner, thumbnails, page_url, texts, evidence, missing)
