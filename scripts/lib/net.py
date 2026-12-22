@@ -407,6 +407,15 @@ class HostSchedule:
 # --- Client -----------------------------------------------------------------------------------------------------------
 
 
+class _NoRedirectSession(requests.Session):
+    """Leaves a redirect to :class:`PoliteClient`: requests would otherwise prepare the next request of every redirect
+    it can follow, also with ``allow_redirects=False``, which parses ``Location`` and reads the whole body outside the
+    size cap and the overall deadline."""
+
+    def get_redirect_target(self, resp: requests.Response) -> str | None:
+        return None
+
+
 class PoliteClient:
     """Allowlisted, rate-limited GET client. Thread-safe: requests to different hosts may run concurrently."""
 
@@ -440,7 +449,7 @@ class PoliteClient:
         self._max_duration = float(max_duration)
         self._sleep, self._clock, self._resolver = sleep, clock, resolver or _system_resolver
         self._schedule = schedule if schedule is not None else HostSchedule()
-        session = requests.Session()
+        session = _NoRedirectSession()
         session.trust_env = False  # no environment proxies or .netrc credentials
         session.cookies.set_policy(http.cookiejar.DefaultCookiePolicy(allowed_domains=[]))  # store no cookies
         session.headers["User-Agent"] = user_agent
