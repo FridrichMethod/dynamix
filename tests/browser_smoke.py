@@ -700,12 +700,10 @@ def check_viewer(smoke, base, catalog, fixture):
         links = page.evaluate(NEW_TAB_LINKS)
         assert all(link["safe"] for link in links), (asset["id"], [link["href"] for link in links if not link["safe"]])
         provenance_links += sum(link["provenance"] for link in links)
-        credits = page.locator("#viewer-credits").inner_text()
-        for role in ("illustrators", "composers"):
-            names = asset[role]
-            assert all(name in credits for name in names), (role, names, credits)
-        if not asset["illustrators"]:
-            assert page.evaluate("DYNAMIX_I18N.t('credit.unknown')") in credits
+        # Each role has its own row: a composer is never shown as the illustrator.
+        credits = page.locator("#viewer-credits > *").all_text_contents()[:4]
+        illustrators, composers = (" / ".join(asset[role]) or "Unknown" for role in ("illustrators", "composers"))
+        assert credits == ["Illustrator", illustrators, "Composer", composers], (asset["id"], credits)
     assert provenance_links, "no provenance link opens a new tab, so their rel was never checked"
     smoke.finish(page)
     # Each file opens at its title, however far the last file's text was scrolled.
