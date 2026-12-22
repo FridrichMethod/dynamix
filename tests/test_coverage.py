@@ -415,6 +415,22 @@ class SongCoverageTests(Base):
         # The index does not list the new record yet: a reported mismatch, not a silent change.
         self.assertEqual([item["song_id"] for item in report["mismatches"]["song_index_artwork"]], [MISSING])
 
+    def test_only_current_song_art_is_compared_with_the_index_artwork(self):
+        """artwork_asset_ids lists current song art: a chart list, a background or a superseded cover naming the song
+        is not missing from it; current song art of any family is."""
+        for size, fields in (
+            ((61, 40), {"kind": "reference"}),
+            ((62, 40), {"kind": "background"}),
+            ((63, 40), {"upstream_status": "superseded"}),
+        ):
+            self.add_song_art("wikis:fixture-mirror", size, MISSING_TITLE, MISSING, **fields)
+        self.assertEqual(coverage.build(self.root)["mismatches"]["song_index_artwork"], [])
+        artist = self.add_song_art("artists:x:fixture_painter", (64, 40), MISSING_TITLE, MISSING)
+        self.assertEqual(
+            coverage.build(self.root)["mismatches"]["song_index_artwork"],
+            [{"song_id": MISSING, "index_only": [], "records_only": [artist["id"]]}],
+        )
+
     def test_size_and_originality_buckets_are_reported_separately(self):
         self.add_song_art("wikis:fixture-mirror", (2000, 1000), "Fixture Song Without Artwork", MISSING)
         report = coverage.build(self.root)

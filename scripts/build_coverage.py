@@ -463,9 +463,15 @@ def mismatches(index: Mapping[str, Any], records: list[dict], catalog: Mapping[s
             values = {record["id"]: record.get(field) for record in sorted(group, key=lambda item: item["id"])}
             if len(set(values.values())) > 1:
                 disagreements.append({"sha256": sha256, "field": field, "values": values})
+    # What artwork_asset_ids lists (scripts/wikis/songindex.py artwork_ids): current song art, not every linked file.
+    song_art = [
+        record
+        for record in records
+        if record["kind"] in SONG_ART_KINDS and record.get("upstream_status") not in ("removed", "superseded")
+    ]
     artwork = []
     for song in index["songs"]:
-        linked = sorted(record["id"] for record in records if song["id"] in record["song_ids"])
+        linked = sorted(record["id"] for record in song_art if song["id"] in record["song_ids"])
         listed = sorted(song["artwork_asset_ids"])
         if linked != listed:
             artwork.append(
