@@ -1195,6 +1195,10 @@ CUT = "[...document.querySelectorAll('.slide-notes [data-full][title]')].map((no
 # The parts notes too long for their screen give up, in this order (fitNotes() in templates/slideshow.html).
 FIT_STEPS = ["collection", "composer", "reference", "title", "eyebrow"]
 FIT = "document.querySelector('.slide-notes').dataset.fit || ''"
+# Steps through `count` slides inside the page (one round trip for the whole show, not several per slide) and returns,
+# for each in turn, its ID and its CLEARANCE, FIT and CUT as laid out on that slide.
+STEP_THROUGH = f"""([names, count]) => {{ const clearance = {CLEARANCE};
+    return Array.from({{length: count}}, () => {{ plusSlides(1); return [{SHOWN_ID}, clearance(names), {FIT}, {CUT}]; }}); }}"""
 
 
 def check_short_screens(smoke, base, catalog, fixture):
@@ -1208,7 +1212,7 @@ def check_short_screens(smoke, base, catalog, fixture):
     slides = [asset for asset in catalog["assets"] if asset["slideshow"]]
     if not slides:
         raise Skip("the catalog has no slideshow images")
-    cut, fitted = set(), set()
+    cut, fitted, files_loaded = set(), set(), False
     for lang in ("en", "zh-CN"):
         for width, height in SHORT_SCREENS:
             page = smoke.page(base, width, height, reduced_motion="reduce")
@@ -1217,17 +1221,20 @@ def check_short_screens(smoke, base, catalog, fixture):
             page.evaluate("randomClick(); setIntro(true)")  # pause, with the title card up
             state = page.evaluate(CLEARANCE, BOTTOM_ROW)
             assert state == CLEAR, (lang, width, height, "title card", page.evaluate(SHOWN_ID), state)
-            for _ in slides:
-                page.evaluate("plusSlides(1)")
-                state = page.evaluate(CLEARANCE, BOTTOM_ROW)
-                assert state == CLEAR, (lang, width, height, page.evaluate(SHOWN_ID), state)
-                steps = page.evaluate(FIT).split()
-                assert steps == FIT_STEPS[: len(steps)], (lang, width, height, page.evaluate(SHOWN_ID), steps)
+            if files_loaded:  # every screen has the same files, so after the first one the slides share the shown file
+                page.evaluate("for (const img of imgTargets) img.dataset.src = imgTargets[slideIndex - 1].dataset.src")
+            for shown, state, fit, cuts in page.evaluate(STEP_THROUGH, [BOTTOM_ROW, len(slides)]):
+                assert state == CLEAR, (lang, width, height, shown, state)
+                steps = fit.split()
+                assert steps == FIT_STEPS[: len(steps)], (lang, width, height, shown, steps)
                 if steps:
-                    fitted.add(page.evaluate(SHOWN_ID))
-                for full, tooltip in page.evaluate(CUT):
-                    assert tooltip == full, (lang, width, height, page.evaluate(SHOWN_ID), full, tooltip)
+                    fitted.add(shown)
+                for full, tooltip in cuts:
+                    assert tooltip == full, (lang, width, height, shown, full, tooltip)
                     cut.add((width, height, full))
+            if not files_loaded:  # let every slide's file load (or fail, which the monitor reports) before leaving
+                page.wait_for_function("[...imgTargets].every((img) => img.complete)", timeout=120_000)
+                files_loaded = True
             smoke.finish(page)
     if fixture:
         crowded = [asset for asset in slides if len(asset["collections"]) >= 5]
