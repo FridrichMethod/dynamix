@@ -57,7 +57,6 @@ MANIFEST = build_catalog.THUMBS_MANIFEST
 LONG_EDGE = build_catalog.PREVIEW_LONG_EDGE
 QUALITY = 75
 METHOD = 6  # libwebp's slowest, smallest setting; deterministic like the others
-NAME_DIGITS = 16
 VERSION_KEYS = ("pillow", "libwebp")
 # Modes whose plain conversion to 8-bit RGB(A) keeps their meaning. 16-bit greyscale is scaled down first and CMYK is
 # converted as browsers show it (see colour_managed); anything else (32-bit integer or float, YCbCr, Lab, ...) is

@@ -178,6 +178,23 @@ class FixtureCoverageTests(Base):
             ],
         )
 
+    def test_identical_files_in_different_variant_groups_are_reported(self):
+        self.assertEqual(coverage.build(self.root)["mismatches"]["record_disagreements"], [])
+        cosmic = fx.find_record(self.root, source_id="artists:x:ariiol_", kind="song_art")
+        copy = fx.add_record(
+            self.root, fx.copy_record(self.root, cosmic, "wikis:fixture-mirror", variant_group="fixture-other-group")
+        )
+        self.assertEqual(
+            coverage.build(self.root)["mismatches"]["record_disagreements"],
+            [
+                {
+                    "sha256": cosmic["sha256"],
+                    "field": "variant_group",
+                    "values": {cosmic["id"]: cosmic.get("variant_group"), copy["id"]: "fixture-other-group"},
+                }
+            ],
+        )
+
     def test_a_successor_merged_under_another_primary_is_reported(self):
         self.assertEqual(coverage.build(self.root)["mismatches"]["successor_not_primary"], [])
         current = fx.find_record(self.root, title="Dynamix background 03", upstream_status="current")
@@ -414,6 +431,23 @@ class SongCoverageTests(Base):
         self.assertEqual(report["gaps"]["missing_art_songs"], [])
         # The index does not list the new record yet: a reported mismatch, not a silent change.
         self.assertEqual([item["song_id"] for item in report["mismatches"]["song_index_artwork"]], [MISSING])
+
+    def test_only_current_song_art_is_compared_with_the_index_artwork(self):
+        """artwork_asset_ids lists current song art: a chart list, a background or a removed or superseded cover naming
+        the song is not missing from it; current song art of any family is."""
+        for size, fields in (
+            ((61, 40), {"kind": "reference"}),
+            ((62, 40), {"kind": "background"}),
+            ((63, 40), {"upstream_status": "superseded"}),
+            ((65, 40), {"upstream_status": "removed"}),
+        ):
+            self.add_song_art("wikis:fixture-mirror", size, MISSING_TITLE, MISSING, **fields)
+        self.assertEqual(coverage.build(self.root)["mismatches"]["song_index_artwork"], [])
+        artist = self.add_song_art("artists:x:fixture_painter", (64, 40), MISSING_TITLE, MISSING)
+        self.assertEqual(
+            coverage.build(self.root)["mismatches"]["song_index_artwork"],
+            [{"song_id": MISSING, "index_only": [], "records_only": [artist["id"]]}],
+        )
 
     def test_size_and_originality_buckets_are_reported_separately(self):
         self.add_song_art("wikis:fixture-mirror", (2000, 1000), "Fixture Song Without Artwork", MISSING)

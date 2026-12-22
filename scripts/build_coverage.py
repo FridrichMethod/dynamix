@@ -438,7 +438,8 @@ def asset_gaps(catalog: Mapping[str, Any], snapshots: Mapping[str, dict]) -> dic
 
 def mismatches(index: Mapping[str, Any], records: list[dict], catalog: Mapping[str, Any]) -> dict:
     """Cross-checks that may list entries. A duplicate_bytes candidate naming another source's asset is not one of
-    them: reconcile() refuses it (09: duplicate_bytes names identical bytes of the same source)."""
+    them: reconcile() refuses it (09: duplicate_bytes names identical bytes of the same source). Nor are records of
+    one file that disagree on the kind: build_catalog.combine() refuses them."""
     entry_of = {entry["asset_id"]: asset["id"] for asset in catalog["assets"] for entry in asset["provenance"]}
     successors = [
         {
@@ -459,13 +460,18 @@ def mismatches(index: Mapping[str, Any], records: list[dict], catalog: Mapping[s
     for record in records:
         groups.setdefault(record["sha256"], []).append(record)
     for sha256, group in sorted(groups.items()):
-        for field in ("kind", "variant_group"):
-            values = {record["id"]: record.get(field) for record in sorted(group, key=lambda item: item["id"])}
-            if len(set(values.values())) > 1:
-                disagreements.append({"sha256": sha256, "field": field, "values": values})
+        values = {record["id"]: record.get("variant_group") for record in sorted(group, key=lambda item: item["id"])}
+        if len(set(values.values())) > 1:
+            disagreements.append({"sha256": sha256, "field": "variant_group", "values": values})
+    # What artwork_asset_ids lists (scripts/wikis/songindex.py artwork_ids): current song art, not every linked file.
+    song_art = [
+        record
+        for record in records
+        if record["kind"] in SONG_ART_KINDS and record.get("upstream_status") not in ("removed", "superseded")
+    ]
     artwork = []
     for song in index["songs"]:
-        linked = sorted(record["id"] for record in records if song["id"] in record["song_ids"])
+        linked = sorted(record["id"] for record in song_art if song["id"] in record["song_ids"])
         listed = sorted(song["artwork_asset_ids"])
         if linked != listed:
             artwork.append(
