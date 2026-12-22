@@ -517,6 +517,31 @@ def check_archive_filters(smoke, base, catalog):
     smoke.finish(page)
 
 
+def check_search_folding(smoke, base, catalog):
+    """Plain typing finds a title recorded with accents and a typographic apostrophe, and the other way round, while a
+    kana voicing mark, which changes the syllable, still counts."""
+    asset = find(catalog, lambda a: a["gallery"])
+    if asset is None:
+        raise Skip("the catalog has no gallery images")
+    title = "Me\u0301chanism\u00f3s of Elph\u2019s Heaven's \u30ac\u30e9\u30b9"
+    page = smoke.page(base)
+    body = catalog_js({**catalog, "assets": [{**asset, "title": title}]})
+    page.route(urljoin(base, "data/catalog.js"), lambda route: route.fulfill(body=body, content_type="text/javascript"))
+    open_archive(smoke, page, base)
+    for query, matches in (
+        ("mechanismos", 1),
+        ("M\u00c9CHANISMOS", 1),
+        ("elph's", 1),
+        ("elph\u2019s", 1),
+        ("heaven\u2019s", 1),
+        ("\u304c\u3089\u3059", 1),
+        ("\u30ab\u30e9\u30b9", 0),
+    ):
+        page.locator("#query").fill(query)
+        assert count(page) == matches, (query, count(page))
+    smoke.finish(page)
+
+
 def hold(page, url):
     """Keeps the page's requests for url waiting; returns their routes, to continue later."""
     held = []
@@ -1671,6 +1696,7 @@ def check_site_icons(smoke, base):
 
 def run_suite(smoke, base, catalog, fixture, label):
     smoke.run(f"{label}: archive filters, search, sorts, URL state", check_archive_filters, base, catalog)
+    smoke.run(f"{label}: search folds accents and apostrophes", check_search_folding, base, catalog)
     smoke.run(f"{label}: input while the catalog downloads", check_early_input, base, catalog)
     smoke.run(f"{label}: viewer, keyboard, focus, deep links, download targets", check_viewer, base, catalog, fixture)
     smoke.run(f"{label}: grid previews and bounded fallback", check_previews, base, catalog, fixture)

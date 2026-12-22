@@ -95,10 +95,12 @@
     node.append(...children);
     return node;
   }
-  // The index and the query share one fold: NFKC turns full-width and compatibility forms into plain ones,
-  // toLowerCase() ignores the browser locale (toLocaleLowerCase() maps I to dotless ı under tr/az), katakana folds to
+  // The index and the query share one fold: accents are dropped (kana voicing marks are outside the range and stay),
+  // NFKC turns full-width and compatibility forms into plain ones, toLowerCase() ignores the browser locale
+  // (toLocaleLowerCase() maps I to dotless ı under tr/az), typographic apostrophes become ASCII, katakana folds to
   // hiragana, and every colon becomes ": " (one space after it, none before). The query is then split on whitespace.
-  const fold = (text) => text.normalize("NFKC").toLowerCase()
+  const fold = (text) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").normalize("NFKC").toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u30a1-\u30f6]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) - 0x60)).replace(/\s*:\s*/g, ": ");
   // Search covers the verbatim source name and its localized display name, so the index is built per language.
   function searchable(asset) {
