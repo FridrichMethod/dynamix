@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image
 
@@ -86,6 +87,18 @@ class SniffAndInspectTests(MediaTestCase):
         self.assertEqual(info["sha256"], hashlib.sha256(data).hexdigest())
         with self.assertRaises(media.MediaError):
             media.inspect(self.write("camera-truncated.jpg", data[:-200]))
+
+    def test_every_picture_of_a_multi_picture_jpeg_is_size_checked(self):
+        """The primary picture's size says nothing about the others. Pillow before 13 set up a later picture without
+        any check: an oversized one was decoded, and a color one after a grayscale primary of the same size was written
+        past the primary's buffer."""
+        buffer = io.BytesIO()
+        Image.new("L", (8, 8)).save(buffer, "MPO", save_all=True, append_images=[Image.new("L", (64, 64))])
+        file = self.write("bomb.jpg", buffer.getvalue())
+        self.assertEqual(media.inspect(file)["frames"], 2)
+        with mock.patch.object(Image, "MAX_IMAGE_PIXELS", 1000), self.assertRaises(media.MediaError) as caught:
+            media.inspect(file)
+        self.assertIn("DecompressionBombError", str(caught.exception))
 
     def test_webp_behind_png_name(self):
         info = media.inspect(self.write("Moonlight_of_Sand_Castle.png", encode("WEBP", lossless=True)))
