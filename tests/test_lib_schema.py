@@ -290,8 +290,9 @@ class HelperTests(unittest.TestCase):
         self.assertNotIn("key=12", record["message"])
 
     def test_the_stored_url_rule_finds_every_pair_the_text_rule_finds(self):
-        """A credential pair counts wherever it stands in a URL (after ``;``, in a fragment route, in the path), so that
-        a URL http_url() accepts is one the text rule accepts too, and redact_url() makes either acceptable."""
+        """A pair of a CREDENTIAL_QUERY_KEYS name counts wherever it stands in a URL (after ``;``, in a fragment route,
+        in the path) for http_url() as for the text rule, and redact_url() makes the URL acceptable to both. (The text
+        rule's header names cookie and authorization stay allowed in a stored URL.)"""
         for url, redacted in (
             ("https://e.example/a?x=1;access_token=abc", "https://e.example/a?x=1;access_token=REDACTED"),
             ("https://e.example/a#/p?access_token=abc", "https://e.example/a#/p?access_token=REDACTED"),
