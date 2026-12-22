@@ -1235,6 +1235,9 @@ def check_short_screens(smoke, base, catalog, fixture):
             page.evaluate("randomClick(); setIntro(true)")  # pause, with the title card up
             state = page.evaluate(CLEARANCE, BOTTOM_ROW)
             assert state == CLEAR, (lang, width, height, "title card", page.evaluate(SHOWN_ID), state)
+            # Slides that are not up are invisible and move nothing that is measured, yet portrait turns lay out all of
+            # them again, which would be most of the check's time.
+            page.add_style_tag(content=".mySlides:not(.is-current) { display: none; }")
             if files_loaded:  # every screen has the same files, so after the first one the slides share the shown file
                 page.evaluate("for (const img of imgTargets) img.dataset.src = imgTargets[slideIndex - 1].dataset.src")
             stages = []
