@@ -1104,9 +1104,10 @@ def decide(
     between equally supported page roles, or replaces the strength-1 ``gameplay_screenshot`` default; a
     ``promotional`` review also decides against list evidence of any strength, see ``kept_promotional``) and the game
     only when no page context gives one; a ``mixed`` review adds its shared-game associations to a game that page
-    context gives. ``review_stale`` marks a review of an earlier revision. ``alias`` is ``(target title, same reported SHA-1)`` for a file whose description page redirects to
-    another file. ``song_names`` (the original-game song titles) lets the subject of a list or chart-announcement
-    graphic be read, so that every song it names is mapped (:func:`list_subject`).
+    context gives. ``review_stale`` marks a review of an earlier revision. ``alias`` is ``(target title, same reported
+    SHA-1)`` for a file whose description page redirects to another file. ``song_names`` (the original-game song
+    titles) lets the subject of a list or chart-announcement graphic be read, so that every song it names is mapped
+    (:func:`list_subject`).
     """
     mime = (info.get("mime") or "").lower()
     if mime.startswith("video/"):
@@ -1374,7 +1375,7 @@ def decide(
             "person_photo": "composer/artist/charter profile image",
             "site_ui": "wiki interface image",
             "game_ui": "game interface element (icon, button, grade, badge)",
-            "external_release_art": "cover art of an external music release",
+            "external_release_art": "cover art of a separate release, not the game's own cover",
             "out_of_scope_other": "not game artwork",
         }
         return Decision(None, **base, disposition="excluded", reason=f"{role}: {labels.get(role, role)}")
