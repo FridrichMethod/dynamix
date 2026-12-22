@@ -512,6 +512,20 @@
       "evidence": "visual_inspection: glowing letter-grade icon 'A'"
     },
     {
+      "title": "File:AKI-ZAKURA Comeback Chart List 1.webp",
+      "sha1": [
+        "3b4fc7721dff39aef98e415925ba1ee317f0c509"
+      ],
+      "role": "reference",
+      "evidence": "visual_inspection: chart announcement 'AKI-ZAKURA / Jun Kuroda + はがね' with an \"I'm Back\" badge and level marks 14/9/5; chart difficulty levels are shown; the same picture as File:AKI-ZAKURA Comeback Chart List 1.jpg, in another file format (reviewed 2026-12-22)",
+      "game": "dynamix",
+      "game_evidence": "visual_inspection: the chart-list design (level diamonds with the Dynamix icon) of the original game's announcements; the page of the original-game song AKI-ZAKURA shows the same picture",
+      "list_graphic": true,
+      "songs": [
+        "AKI-ZAKURA"
+      ]
+    },
+    {
       "title": "File:ALMOST...png",
       "sha1": [
         "3141018f445506c55b8174b6c2bf7d6267d7f26d"
@@ -603,6 +617,14 @@
       ],
       "role": "out_of_scope_other",
       "evidence": "visual_inspection: Discord chat screenshot about the AntiCreation chart, cited as a reference in the AntiCreation page's Trivia"
+    },
+    {
+      "title": "File:Appleappstorebutton.svg",
+      "sha1": [
+        "114d43a0ff97134bcb6121a4420c9f063242ddaf"
+      ],
+      "role": "site_ui",
+      "evidence": "visual_inspection: vector 'App Store' download badge from an icon collection, a link button of the wiki (reviewed 2026-12-22)"
     },
     {
       "title": "File:Arcas.png",
@@ -967,6 +989,16 @@
       ]
     },
     {
+      "title": "File:CatcoreNoteSkin.png",
+      "sha1": [
+        "525a2ade726cd61c7f6f51a6f23a1e8e5b9b7f06"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: item icon of a note skin: a 'DYNAMIX NOTE' cartridge with cat ears (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: one of the note skin item icons uploaded together with File:ClassicNoteSkin.jpg, which carries the DYNAMIX UNIVERSE logo"
+    },
+    {
       "title": "File:Christmas Event 2017.jpg",
       "sha1": [
         "22207008f6642dfab6926ac4371d9f9b6fabba8a",
@@ -1036,6 +1068,26 @@
       "evidence": "visual_inspection: 'Class11 XRAY-II', 'COMING SOON', 'Class 1-11 Wave Test' announcement card; an informational graphic, not a capture of the game screen (reviewed 2026-12-21)",
       "game": "dynamix",
       "game_evidence": "visual_inspection: the class badge and the Dynamix icon of the original game's Wave Test; Fandom upload 2017-08-18 precedes the wiki's first Universe-named upload (2023-08-18)"
+    },
+    {
+      "title": "File:ClassicNoteSkin.jpg",
+      "sha1": [
+        "24b57dcac6b86b02f08064a2a108b036498e439a"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: note skin card showing the Regular, Dense, Touch, Bomb, Hold and Mixer notes, with the DYNAMIX UNIVERSE logo (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: DYNAMIX UNIVERSE logo"
+    },
+    {
+      "title": "File:ClassicNoteSkinIcon.png",
+      "sha1": [
+        "3341c602b848f67b57aad6141679d85ea8f5be18"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: item icon of a note skin: a 'DYNAMIX NOTE' cartridge with a plain glowing bar (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: one of the note skin item icons uploaded together with File:ClassicNoteSkin.jpg, which carries the DYNAMIX UNIVERSE logo"
     },
     {
       "title": "File:Cle4r he4rt 1.png",
@@ -1368,6 +1420,16 @@
       ]
     },
     {
+      "title": "File:DefaultNoteSkin.png",
+      "sha1": [
+        "5eaf84a6123370af6ac6f806db8ca53e1a627433"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: item icon of a note skin: a 'DYNAMIX NOTE' cartridge with the default note (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: one of the note skin item icons uploaded together with File:ClassicNoteSkin.jpg, which carries the DYNAMIX UNIVERSE logo"
+    },
+    {
       "title": "File:DiSTractiOn PoInT Comeback Chart List 2.jpg",
       "sha1": [
         "69467d17e4eb4d9cba13072f5e26e0cec42d3c8c",
@@ -1396,6 +1458,16 @@
         "diSTractiOn PoInT"
       ],
       "list_graphic": true
+    },
+    {
+      "title": "File:DigitalreverieScrollchange.gif",
+      "sha1": [
+        "c48151e481e1d2cf23e36bf2d84fabc1fb22d945"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: animated capture of a play screen (scroll speed changes in We Ride on Groove Digital Reverie) (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the play screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
     },
     {
       "title": "File:Discord Logo.webp",
@@ -2745,7 +2817,7 @@
       "game": "dynamix",
       "game_evidence": "visual_inspection: original-game DynAMIX wordmark on a monthly event lineup of original-game songs",
       "songs": [
-        "Reason Of Fallen",
+        "Reason of Fallen",
         "Neptune"
       ]
     },
@@ -3164,12 +3236,30 @@
       ]
     },
     {
+      "title": "File:F Chat GlawiPawi Dynamix Discord.jpg",
+      "sha1": [
+        "2c24a0c67b6212e9d86508c7804b8c06fb74b38d"
+      ],
+      "role": "out_of_scope_other",
+      "evidence": "visual_inspection: screenshot of a Discord message with a cropped character picture and the text \"F's in the chat for her\", posted in a wiki comment (reviewed 2026-12-22)"
+    },
+    {
       "title": "File:F.png",
       "sha1": [
         "84df197f3470f1ae6236ff136b4a77efb120ada0"
       ],
       "role": "game_ui",
       "evidence": "visual_inspection: glowing letter-grade icon 'F'"
+    },
+    {
+      "title": "File:Fantasia Sonata Ghost Concerto Normal notes.jpg",
+      "sha1": [
+        "02c4e51c2cf26d58cc19d6106c888911b78db8bd"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the result screen of 'Fantasia Sonata Ghost Concerto' (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the result screen of Dynamix Universe (planet emblems, two companion characters, Casual/Normal/Hard/MEGA difficulties)"
     },
     {
       "title": "File:For the Dynamix Wiki 2-small.png",
@@ -3202,6 +3292,16 @@
       ],
       "role": "site_ui",
       "evidence": "visual_inspection: 260x100 crop of event artwork with no text, one of the *Button.png wiki navigation buttons uploaded together on Miraheze"
+    },
+    {
+      "title": "File:FullthrottleScrollchange.gif",
+      "sha1": [
+        "cfa1d9ae3996f3ad275934f1b9cdc7906ad3ea65"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: animated capture of a play screen (FULLTHROTTLE) (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the play screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
     },
     {
       "title": "File:Get Actinum by 200 times share the post.jpg",
@@ -3301,6 +3401,54 @@
       ]
     },
     {
+      "title": "File:Googleplaybutton.svg",
+      "sha1": [
+        "a4804b9f6f55deecf2f1c445c854f2b11a71e597"
+      ],
+      "role": "site_ui",
+      "evidence": "visual_inspection: vector 'Google Play' download badge from an icon collection, a link button of the wiki (reviewed 2026-12-22)"
+    },
+    {
+      "title": "File:Guardian New Artist Information 1.webp",
+      "sha1": [
+        "05372ddab4c8db9607ea7fc322c9b4fc6f41f1cb"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the Music Library screen with the song 'Guardian' selected (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the Music Library screen of Dynamix Universe"
+    },
+    {
+      "title": "File:Guardian New Artist Information 2.webp",
+      "sha1": [
+        "084b1563f3f5aca373d2b8f6b64f4b54a9834e01"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the Music Library screen with the song 'Guardian' selected (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the Music Library screen of Dynamix Universe"
+    },
+    {
+      "title": "File:Guardian Old Artist Information 1.webp",
+      "sha1": [
+        "125fa369a225f7370e2d15bd38a179ce1e46339a"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the Music Library screen with the song 'Guardian' selected (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the Music Library screen of Dynamix Universe"
+    },
+    {
+      "title": "File:Guardian Old Artist Information 2.webp",
+      "sha1": [
+        "c98a7950720e503a2bf3dd73e6ef6fd46774b871"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the Music Library screen with the song 'Guardian' selected (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the Music Library screen of Dynamix Universe"
+    },
+    {
       "title": "File:Happen.png",
       "sha1": [
         "8e472a5dac77e83241877ed3949775be6fbd1da8"
@@ -3353,6 +3501,15 @@
       ],
       "role": "site_ui",
       "evidence": "visual_inspection: screenshot of the wiki's Misc page with an edit control circled (how-to-edit illustration)"
+    },
+    {
+      "title": "File:I-E3.png",
+      "sha1": [
+        "b10ffa8b23f077171db9c4ccfcc658da6153380f"
+      ],
+      "role": null,
+      "evidence": "visual_inspection: small emblem: a violet slanted frame around a dark planet, on the user page of User:Freedomdive1; meaning not identifiable from the image (reviewed 2026-12-22)",
+      "pending": "what the emblem shows and whether the game uses it are not established"
     },
     {
       "title": "File:IMG 20170111 220238 568.jpg",
@@ -4000,6 +4157,16 @@
       "evidence": "visual_inspection: wiki-made news banner with the 'Dynamix Wiki' logo: \"Monthly Comeback Tracks\""
     },
     {
+      "title": "File:MvurbdMixer.gif",
+      "sha1": [
+        "c3c457671820c43dd51eb9a9e3a384832c4725f0"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: animated capture of hands playing on a tablet (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the play screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
       "title": "File:MylifeismineBG.jpg",
       "sha1": [
         "67e5ceb9f3a29186e31b164cd397fc116a72e090",
@@ -4054,6 +4221,16 @@
       "evidence": "visual_inspection: new note skin announcement (Regular, Dense, Touch, Bomb, Hold, Mixer notes) with the DYNAMIX UNIVERSE logo; shown by the Main Page banner template",
       "game": "dynamix_universe",
       "game_evidence": "visual_inspection: new note skin announcement (Regular, Dense, Touch, Bomb, Hold, Mixer notes) with the DYNAMIX UNIVERSE logo"
+    },
+    {
+      "title": "File:NotesDefaultAll.png",
+      "sha1": [
+        "6aefa9b6399da66c345c8ada4d0b0558a8d3e966"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: legend of six note types: Regular, Dense, Hold, Touch, Mixer, Bomb (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the wiki's Game Mechanics page says that Dynamix Universe has these six note types and Dynamix has three"
     },
     {
       "title": "File:Nova Highway X soar to Ø Chart List.png",
@@ -4182,6 +4359,14 @@
       "game_evidence": "visual_inspection: original-game DynAMIX wordmark on an original-game announcement; Fandom upload 2017-08-25 precedes the wiki's first Universe-named upload (2023-08-18)"
     },
     {
+      "title": "File:OphrenButton.png",
+      "sha1": [
+        "25c6ac98c7f87c027a73527a4a3dd2845af1d72b"
+      ],
+      "role": "site_ui",
+      "evidence": "visual_inspection: 260x100 crop of a character illustration with no text, one of the *Button.png wiki navigation buttons (reviewed 2026-12-22)"
+    },
+    {
       "title": "File:OrientalLandscapeThumb.png",
       "sha1": [
         "77ef03a874d6df70f81fa2045b9c30c945500a75"
@@ -4190,7 +4375,7 @@
       "evidence": "visual_inspection: 200px greyscale 'ORIENTAL LANDSCAPE' title card; the Oriental Landscape page captions it 'Song Store Thumbnail'"
     },
     {
-      "title": "File:PUPA Chart List.png",
+      "title": "File:PUPA Chart List 1.png",
       "sha1": [
         "d52d82a683d1af2f2582f683c06a348da17774ea",
         "fd630c5881819cd722c06e08a7047b75395f11b1"
@@ -4510,6 +4695,26 @@
       "songs": [
         ".reversive (Dynamix Ver.)"
       ]
+    },
+    {
+      "title": "File:RiotsavorScrollchange.gif",
+      "sha1": [
+        "cb1aebe7fba2194add4c8b508a462b2042d7ef70"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: animated capture of hands playing on a tablet (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the play screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
+      "title": "File:Rock This Town Normal notes.jpg",
+      "sha1": [
+        "2054916e7abcdc33c51bb5515702ac9d07825acd"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the result screen of 'Rock This Town' (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the result screen of Dynamix Universe (planet emblems, two companion characters, Casual/Normal/Hard/MEGA difficulties)"
     },
     {
       "title": "File:RoroFirstScene.jpg",
@@ -4906,6 +5111,14 @@
       ]
     },
     {
+      "title": "File:Site-light-Background.png",
+      "sha1": [
+        "0630a20f2072612c8bb2aeaad086c61e8486609b"
+      ],
+      "role": "site_ui",
+      "evidence": "visual_inspection: character illustration without text; its name 'Site-light-Background' is that of a page background for a wiki theme, and no page embeds it (reviewed 2026-12-22)"
+    },
+    {
       "title": "File:Sleepless-Raw.png",
       "sha1": [
         "4eac158509cb6358ec0eca01cd3f094a1a8d4c77"
@@ -4936,13 +5149,36 @@
       "evidence": "visual_inspection: mock-up of a song template table ('Song N/A', Mode/Level/Notes rows)"
     },
     {
+      "title": "File:SongNameHere Chart List.jpg",
+      "sha1": [
+        "86985bc96a12a66663258b3be40d5d6058ccf6c4"
+      ],
+      "role": "fanart",
+      "evidence": "visual_inspection: chart announcement layout for 'Secert Track / ???' with invented level marks; the file page calls it a temporary, fan-made placeholder image (reviewed 2026-12-22)"
+    },
+    {
+      "title": "File:SongPackagesButton.png",
+      "sha1": [
+        "c9cc9ac2dd6b2d530dd424deebdf938c3bef9b27"
+      ],
+      "role": "site_ui",
+      "evidence": "visual_inspection: 530x100 crop of a character illustration with no text, one of the *Button.png wiki navigation buttons (reviewed 2026-12-22)"
+    },
+    {
       "title": "File:Songs 31 background 0.png",
       "sha1": [
         "e8dd035222d9dacf59bbce81c46068c0cf75201a"
       ],
-      "role": null,
-      "evidence": "visual_inspection: greyscale illustration of a face with antlers and hands holding a figure; filename resembles an internal asset name (songs_31_background_0)",
-      "pending": "song not identified; in-game use not established"
+      "role": "external_release_art",
+      "evidence": "visual_inspection: greyscale illustration of a face with antlers and hands holding a figure, unlike File:PersephoneDynamix.png, the cover that Dynamix uses; the Persephone page captions it 'Persephone Hachi Hachi cover art' and says that the rhythm game Hachi Hachi has a different cover art (reviewed 2026-12-22)"
+    },
+    {
+      "title": "File:Sort both dark.svg",
+      "sha1": [
+        "a46f7e94624c4b3b786a549852d4f869c68ff764"
+      ],
+      "role": "site_ui",
+      "evidence": "visual_inspection: 21x9 vector sort arrows of the wiki's table headers (reviewed 2026-12-22)"
     },
     {
       "title": "File:Soul-Still.jpg",
@@ -4976,6 +5212,26 @@
       ],
       "role": "site_ui",
       "evidence": "visual_inspection: 260x100 crop of event artwork with no text, one of the *Button.png wiki navigation buttons uploaded together on Miraheze"
+    },
+    {
+      "title": "File:SoundscapeRuinsFreeUpdate1-30-10-2026.jpg",
+      "sha1": [
+        "bd2b0baa22b5c059703b68dccab88d181dd416e2"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: 'FREE UPDATE / Soundscape Ruins' announcement (Night of Verdigris, Obliviscetur Historia, FULLTHROTTLE) with the DYNAMIX UNIVERSE logo (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: DYNAMIX UNIVERSE logo"
+    },
+    {
+      "title": "File:SoundscapeRuinsFreeUpdate2-30-10-2026.jpg",
+      "sha1": [
+        "ffc29f51f194f61279977470ec2b98929d0d0e27"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: 'FREE UPDATE / Soundscape Ruins' announcement (Everlasting Eternity, c.s.q.n.) with the DYNAMIX UNIVERSE logo (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: DYNAMIX UNIVERSE logo"
     },
     {
       "title": "File:SoundscapeRuinsSecretArea.jpg",
@@ -5018,6 +5274,36 @@
         "Starbirds of Zenith Blue",
         "涅槃を灯すシャーデンフロイデ"
       ]
+    },
+    {
+      "title": "File:Stella teller exe Casual notes.jpg",
+      "sha1": [
+        "0bcf06d4d5ae9f54edabf6e42f9f9b43a7d4147c"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the result screen of 'Stella_teller.exe' (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the result screen of Dynamix Universe (planet emblems, two companion characters, Casual/Normal/Hard/MEGA difficulties)"
+    },
+    {
+      "title": "File:Stella teller exe Hard notes.jpg",
+      "sha1": [
+        "14f2774f67e2e8bead22c9b0f19297da881de8d7"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the result screen of 'Stella_teller.exe' (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the result screen of Dynamix Universe (planet emblems, two companion characters, Casual/Normal/Hard/MEGA difficulties)"
+    },
+    {
+      "title": "File:Stella teller exe Normal notes.jpg",
+      "sha1": [
+        "2ae644e5c2c5e7861fd68437e9249dc8bf2b8a10"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the result screen of 'Stella_teller.exe' (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the result screen of Dynamix Universe (planet emblems, two companion characters, Casual/Normal/Hard/MEGA difficulties)"
     },
     {
       "title": "File:Suckage.jpg",
@@ -5206,12 +5492,82 @@
       "game_evidence": "visual_inspection: no Dynamix content; rainbow-typing stick-figure meme GIF"
     },
     {
+      "title": "File:ULTRA GIGA Hard notes.jpg",
+      "sha1": [
+        "d0b992bb5bda6b30396a65fa4adae79865e19277"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the result screen of 'ULTRA GIGA' (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the result screen of Dynamix Universe (planet emblems, two companion characters, Casual/Normal/Hard/MEGA difficulties)"
+    },
+    {
+      "title": "File:ULTRA GIGA Normal notes.jpg",
+      "sha1": [
+        "88b2112fe488e1079b584c35deefe5c210dbca60"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the result screen of 'ULTRA GIGA' (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the result screen of Dynamix Universe (planet emblems, two companion characters, Casual/Normal/Hard/MEGA difficulties)"
+    },
+    {
+      "title": "File:UVAccountManagement.jpg",
+      "sha1": [
+        "5930d5ddd32d88aaecec8831b17a757e747043f9"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the account management screen (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: a screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
       "title": "File:UVBerryButton.png",
       "sha1": [
         "74e7a67788036a13a46e9c80850ead58c092c596"
       ],
       "role": "site_ui",
       "evidence": "visual_inspection: 260x100 crop of event artwork with no text, one of the *Button.png wiki navigation buttons uploaded together on Miraheze"
+    },
+    {
+      "title": "File:UVMUSIC.jpg",
+      "sha1": [
+        "320f9baad5d8f148e49dccf6b1e2369aa39d19a5"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the Music Library screen (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: a screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
+      "title": "File:UVMainMenuSettings.jpg",
+      "sha1": [
+        "9af0505215c80bb36fa52c0a7c967302ca7fc881"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the main menu settings screen (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: a screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
+      "title": "File:UVMenuNavigation.jpg",
+      "sha1": [
+        "7e3ce59da42498e60d2043e6971697b664d2e5da"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the menu navigation screen (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: a screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
+      "title": "File:UVMissions.jpg",
+      "sha1": [
+        "01d789a50ed69c1c056abcc0215cfed979d4b590"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the missions screen (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: a screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
     },
     {
       "title": "File:UVParadigmButton.png",
@@ -5222,6 +5578,26 @@
       "evidence": "visual_inspection: 260x100 crop of event artwork with no text, one of the *Button.png wiki navigation buttons uploaded together on Miraheze"
     },
     {
+      "title": "File:UVPauseScreen.jpg",
+      "sha1": [
+        "d986f7c84f08d559d71a688d236ec21670170c56"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the pause screen (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: a screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
+      "title": "File:UVProfile.jpg",
+      "sha1": [
+        "4c139a165c02c042fa47b848a063ffa1f6ec4a52"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the profile screen (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: a screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
       "title": "File:UVRavonButton.png",
       "sha1": [
         "779785e7a6e993a75df4739c7c7f6c0d0d6502f7"
@@ -5230,12 +5606,62 @@
       "evidence": "visual_inspection: 260x100 crop of event artwork with no text, one of the *Button.png wiki navigation buttons uploaded together on Miraheze"
     },
     {
+      "title": "File:UVRoom.jpg",
+      "sha1": [
+        "628ab83546492184985c7672fc1cfebc69e62137"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the room screen (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: a screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
+      "title": "File:UVRoomCustomization.jpg",
+      "sha1": [
+        "31092e8ea9ed46adcde811df32f9e371549febb9"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the room customization screen (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: a screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
+      "title": "File:UVRoomCustomizationMenu.jpg",
+      "sha1": [
+        "25e822e3026278cd4eefc9eb8e6fdb25a0747775"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the room customization menu screen (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: a screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
       "title": "File:UVRotaenoButton.png",
       "sha1": [
         "e467ae1f953bd10fbc133dcf0c854d2ddb8c2a09"
       ],
       "role": "site_ui",
       "evidence": "visual_inspection: 260x100 crop of event artwork with no text, one of the *Button.png wiki navigation buttons uploaded together on Miraheze"
+    },
+    {
+      "title": "File:UVSongSelected.jpg",
+      "sha1": [
+        "596015ce6bdf56df0d16f7ef32cfc9d371d7f4b9"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the song selection screen (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: a screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
+    },
+    {
+      "title": "File:UVresultscreen.jpg",
+      "sha1": [
+        "7e018bc344a4faca14b1e809dcd00e4ff05f074b"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the result screen of 'IGNITED HEART' (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the result screen of Dynamix Universe (planet emblems, two companion characters, Casual/Normal/Hard/MEGA difficulties)"
     },
     {
       "title": "File:Untitled.png",
@@ -5378,6 +5804,78 @@
       "game_evidence": "visual_inspection: original-game DynAMIX wordmark on an original-game announcement; Fandom upload 2017-08-16 precedes the wiki's first Universe-named upload (2023-08-18)"
     },
     {
+      "title": "File:WaveTest01-Infra.png",
+      "sha1": [
+        "645c7364ed566083f60162b2682f6c93b5c5eac5",
+        "f0dac6237f172744fcab2601a61a153683467e1c"
+      ],
+      "role": "game_ui",
+      "evidence": "visual_inspection: Wave Test class badge \"Class03 INFRA\" (small capture on the user page of User:Kuroyukihime21) (reviewed 2026-12-22)"
+    },
+    {
+      "title": "File:WaveTest01-Radio.png",
+      "sha1": [
+        "2b6f1c7e12436a83768a68a1f9d2f91b1713de31",
+        "42c80cc62044c57f3c32bb5d8694f8443eecf683"
+      ],
+      "role": "game_ui",
+      "evidence": "visual_inspection: Wave Test class badge \"Class01 RADIO\" (small capture on the user page of User:Kuroyukihime21) (reviewed 2026-12-22)"
+    },
+    {
+      "title": "File:WaveTest01-Ultra-II.png",
+      "sha1": [
+        "0427c136f679495439b0e47180a925e0acde894b",
+        "a1f066f6f83915715b267d82cff3ee668057de63"
+      ],
+      "role": "game_ui",
+      "evidence": "visual_inspection: Wave Test class badge \"Class08 ULTRA-II\" (small capture on the user page of User:Kuroyukihime21) (reviewed 2026-12-22)"
+    },
+    {
+      "title": "File:WaveTest01-Ultraviolet-I.png",
+      "sha1": [
+        "3f20bbc5491c17e664fb2098ab88406d53903c14",
+        "b5f9f5d4c65e32e70eaa9ed05098fca49b608619"
+      ],
+      "role": "game_ui",
+      "evidence": "visual_inspection: Wave Test class badge \"Class07 ULTRA-I\" (small capture on the user page of User:Kuroyukihime21) (reviewed 2026-12-22)"
+    },
+    {
+      "title": "File:WaveTest01-Ultraviolet-III.png",
+      "sha1": [
+        "a7137d43e1f10e707d68c96e963b5694fcb5cf2d",
+        "f014ede426b5ade85a467c57663b39fd2eb18978"
+      ],
+      "role": "game_ui",
+      "evidence": "visual_inspection: Wave Test class badge \"Class09 ULTRA-III\" (small capture on the user page of User:Kuroyukihime21) (reviewed 2026-12-22)"
+    },
+    {
+      "title": "File:WaveTest01-Visible-I.png",
+      "sha1": [
+        "179ed1f71ba66399224d14b1fe7c23e3020a21ec",
+        "9a9248ad19297bf2ad7c97ff7f47dddcda7ee54f"
+      ],
+      "role": "game_ui",
+      "evidence": "visual_inspection: Wave Test class badge \"Class04 VISIBLE-I\" (small capture on the user page of User:Kuroyukihime21) (reviewed 2026-12-22)"
+    },
+    {
+      "title": "File:WaveTest01-Visible-II.png",
+      "sha1": [
+        "3439a0bc0f0a7692e3ef9ef4c1c5fa57623cb6ee",
+        "95800d1fd36f1b6fbb3a9a4d4e67149cc16e2e84"
+      ],
+      "role": "game_ui",
+      "evidence": "visual_inspection: Wave Test class badge \"Class05 VISIBLE-II\" (small capture on the user page of User:Kuroyukihime21) (reviewed 2026-12-22)"
+    },
+    {
+      "title": "File:WaveTest01-Visible-III.png",
+      "sha1": [
+        "4b5f334798bb69061c1ac189f88ec451fea44d7d",
+        "a31c15aa52793c6d41b4e7bc033aea457ddd0f08"
+      ],
+      "role": "game_ui",
+      "evidence": "visual_inspection: Wave Test class badge \"Class06 VISIBLE-III\" (small capture on the user page of User:Kuroyukihime21) (reviewed 2026-12-22)"
+    },
+    {
       "title": "File:WaveTest10-0.png",
       "sha1": [
         "8839b5f6bfd2d46ebf3c0a7cfcbbe9395ca7c7ef"
@@ -5437,6 +5935,16 @@
       "songs": [
         "罪曲"
       ]
+    },
+    {
+      "title": "File:WorldcallMixer.gif",
+      "sha1": [
+        "e50240bad5028762cba919d54b7e7a15e1538854"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: animated capture of hands playing on a tablet (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the play screen of Dynamix Universe; the wiki's Game Mechanics page shows it in its description of Dynamix Universe"
     },
     {
       "title": "File:X-CHI.png",
@@ -5576,6 +6084,26 @@
       "role": null,
       "evidence": "visual_inspection: title logo 'Sense of Purpose' with a winged note (ぺのれり.png)",
       "pending": "no song 'Sense of Purpose' in the song index; may be an artist logo"
+    },
+    {
+      "title": "File:リゼリア Casual notes.jpg",
+      "sha1": [
+        "ebad65659e3df76c34ef656432195f3cf38f83f5"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the result screen of 'リゼリア' (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the result screen of Dynamix Universe (planet emblems, two companion characters, Casual/Normal/Hard/MEGA difficulties)"
+    },
+    {
+      "title": "File:リゼリア MEGA notes.jpg",
+      "sha1": [
+        "6eaefd286b8dcb22d22c8106ea103a9bb33a162e"
+      ],
+      "role": "universe_only",
+      "evidence": "visual_inspection: capture of the result screen of 'リゼリア' (reviewed 2026-12-22)",
+      "game": "dynamix_universe",
+      "game_evidence": "visual_inspection: the result screen of Dynamix Universe (planet emblems, two companion characters, Casual/Normal/Hard/MEGA difficulties)"
     },
     {
       "title": "File:六億光年先の鳥 & 声憶 Free Update.jpg",

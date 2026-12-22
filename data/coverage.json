@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "game": "Dynamix",
-  "as_of": "2026-10-10",
+  "as_of": "2026-12-22",
   "inputs": {
     "song_index": "data/sources/song-index.json",
     "manifests": {
-      "wikis": "2026-10-11T04:27:27Z",
+      "wikis": "2026-12-22T08:02:48Z",
       "artists": "2026-10-10T21:00:40Z",
       "official": "2026-10-11T00:14:38Z",
       "archives": "2026-10-11T04:50:56Z"
@@ -413,19 +413,19 @@
       },
       "wikis:atwiki-ja": {
         "path": "data/discovery/atwiki-ja.json",
-        "finished_at": "2026-10-11T00:04:17Z"
+        "finished_at": "2026-12-22T08:07:20Z"
       },
       "wikis:fandom": {
         "path": "data/discovery/fandom.json",
-        "finished_at": "2026-10-10T19:05:45Z"
+        "finished_at": "2026-12-22T07:52:47Z"
       },
       "wikis:miraheze": {
         "path": "data/discovery/miraheze.json",
-        "finished_at": "2026-10-10T19:02:13Z"
+        "finished_at": "2026-12-22T07:49:10Z"
       },
       "wikis:rhythmgame-ja": {
         "path": "data/discovery/rhythmgame-ja.json",
-        "finished_at": "2026-10-11T00:04:17Z"
+        "finished_at": "2026-12-22T08:07:21Z"
       }
     },
     "thumbs": "data/thumbs.json"
@@ -3253,19 +3253,20 @@
         "discovery_complete": true,
         "open_continuations": [],
         "discovery_errors": 0,
-        "candidates": 4924,
+        "candidates": 4958,
         "by_disposition": {
-          "downloaded": 3339,
+          "downloaded": 3361,
           "duplicate_bytes": 13,
-          "excluded": 1546,
+          "excluded": 1558,
           "failed": 1,
           "blocked": 0,
           "pending": 25
         },
         "exclusion_reasons": {
           "animated_capture": 144,
-          "external_release_art": 11,
-          "game_ui": 139,
+          "external_release_art": 12,
+          "fanart": 1,
+          "game_ui": 149,
           "not_dynamix": 11,
           "out_of_scope_other": 19,
           "person_photo": 437,
@@ -3275,8 +3276,8 @@
           "upscaled": 1,
           "video_placeholder": 569
         },
-        "asset_records": 3339,
-        "primary_unique_files": 2,
+        "asset_records": 3367,
+        "primary_unique_files": 4,
         "failures": 1,
         "failures_by_class": {
           "http_4xx": 1
@@ -3292,29 +3293,30 @@
         "discovery_complete": true,
         "open_continuations": [],
         "discovery_errors": 0,
-        "candidates": 4469,
+        "candidates": 4649,
         "by_disposition": {
-          "downloaded": 3362,
+          "downloaded": 3442,
           "duplicate_bytes": 13,
-          "excluded": 1067,
+          "excluded": 1167,
           "failed": 0,
           "blocked": 0,
           "pending": 27
         },
         "exclusion_reasons": {
           "animated_capture": 144,
-          "external_release_art": 11,
-          "game_ui": 139,
+          "external_release_art": 12,
+          "fanart": 1,
+          "game_ui": 149,
           "not_dynamix": 11,
-          "out_of_scope_other": 20,
-          "person_photo": 438,
+          "out_of_scope_other": 21,
+          "person_photo": 444,
           "redirect_or_alias": 1,
-          "site_ui": 89,
-          "universe_only": 213,
+          "site_ui": 97,
+          "universe_only": 286,
           "upscaled": 1
         },
-        "asset_records": 3362,
-        "primary_unique_files": 3352,
+        "asset_records": 3448,
+        "primary_unique_files": 3437,
         "failures": 0,
         "failures_by_class": {}
       },
@@ -3346,90 +3348,90 @@
     ]
   },
   "candidates": {
-    "total": 10183,
+    "total": 10397,
     "by_disposition": {
-      "downloaded": 7138,
+      "downloaded": 7240,
       "duplicate_bytes": 33,
-      "excluded": 2880,
+      "excluded": 2992,
       "failed": 7,
       "blocked": 35,
       "pending": 90
     },
     "by_exclusion_reason": {
-      "universe_only": 387,
+      "universe_only": 460,
       "not_dynamix": 45,
       "animated_capture": 288,
-      "person_photo": 885,
-      "site_ui": 177,
-      "game_ui": 291,
+      "person_photo": 891,
+      "site_ui": 185,
+      "game_ui": 311,
       "video_placeholder": 572,
-      "external_release_art": 40,
-      "fanart": 3,
+      "external_release_art": 42,
+      "fanart": 5,
       "upscaled": 3,
       "rejected_submission": 2,
       "redirect_or_alias": 2,
-      "out_of_scope_other": 185
+      "out_of_scope_other": 186
     },
     "by_game": {
-      "dynamix": 7837,
-      "dynamix_universe": 387,
+      "dynamix": 7946,
+      "dynamix_universe": 460,
       "mixed": 136,
-      "unknown": 1777,
+      "unknown": 1809,
       "not_dynamix": 46
     }
   },
   "assets": {
-    "source_asset_records": 7138,
-    "unique_files": 3773,
-    "exact_duplicate_records": 3365,
-    "gallery_images": 2684,
-    "slideshow_images": 715,
+    "source_asset_records": 7252,
+    "unique_files": 3860,
+    "exact_duplicate_records": 3392,
+    "gallery_images": 2704,
+    "slideshow_images": 717,
     "by_kind": {
-      "song_art": 632,
+      "song_art": 634,
       "pack_cover": 14,
-      "character": 712,
-      "background": 566,
-      "part": 318,
+      "character": 720,
+      "background": 573,
+      "part": 323,
       "promotional": 160,
       "store_screenshot": 58,
-      "gameplay_screenshot": 223,
+      "gameplay_screenshot": 221,
       "process": 1,
-      "reference": 1089
+      "reference": 1156
     },
     "by_format": {
-      "PNG": 2404,
-      "JPEG": 1367,
-      "WEBP": 0,
+      "PNG": 2424,
+      "JPEG": 1433,
+      "WEBP": 1,
       "GIF": 1,
       "PDF": 1
     },
     "by_tier": {
-      "site": 2403,
-      "archive": 1370
+      "site": 2425,
+      "archive": 1435
     },
-    "variant_groups": 71,
-    "entries_in_variant_groups": 92,
-    "entries_with_variants": 38,
+    "variant_groups": 74,
+    "entries_in_variant_groups": 98,
+    "entries_with_variants": 44,
     "records_by_upstream_status": {
-      "current": 7138,
+      "current": 7240,
       "removed": 0,
-      "superseded": 0,
+      "superseded": 12,
       "unknown": 0,
       "unset": 0
     },
-    "transformed_records": 101,
+    "transformed_records": 103,
     "gallery_long_edge": {
-      "lt_1000": 1725,
+      "lt_1000": 1744,
       "lt_1920": 724,
-      "ge_1920": 235
+      "ge_1920": 236
     },
-    "entries_with_preview": 2398
+    "entries_with_preview": 2466
   },
   "songs": {
-    "index_as_of": "2026-10-10",
-    "index_songs": 633,
+    "index_as_of": "2026-12-22",
+    "index_songs": 655,
     "denominator": 537,
-    "outside_denominator": 96,
+    "outside_denominator": 118,
     "denominator_removed": 0,
     "denominator_universe_also": 20,
     "with_any_artwork": 537,
@@ -4202,6 +4204,8 @@
     "linked_outside_denominator": [],
     "unknown_illustrator_assets": [
       "wikis:miraheze:5cd28ea89023a8c6",
+      "wikis:miraheze:de25c4a94f313ff9",
+      "wikis:miraheze:be3392b107efbf6d",
       "wikis:miraheze:7db33cc39e291688",
       "wikis:miraheze:c6433fbe5248dfa5",
       "artists:soundcloud:circle2:4b41a6c5bed8835b",
@@ -4643,6 +4647,7 @@
       "wikis:miraheze:4c5ea59a56ca3106",
       "wikis:miraheze:65dcfa0bc5789440",
       "wikis:miraheze:626cf2a6a91abf13",
+      "wikis:miraheze:1e30f5b4835f3d36",
       "wikis:miraheze:010e4e650bf4c078",
       "wikis:miraheze:4e411cc6898d904c",
       "wikis:miraheze:26257c11c8a6ccf9",
@@ -4654,6 +4659,7 @@
       "wikis:miraheze:911725d8072ff3ae",
       "wikis:miraheze:8e24feeaa3114da9",
       "wikis:miraheze:776453158abb0cd2",
+      "wikis:miraheze:a1a5be4392b3b984",
       "wikis:miraheze:c7cef3e9e7a405fa",
       "wikis:miraheze:fdbdb1302e0c4c4c",
       "wikis:miraheze:920577f41b02f0e2",
@@ -4687,6 +4693,7 @@
       "wikis:miraheze:fd8342f3b62f94ec",
       "wikis:miraheze:99361313a2945b2f",
       "wikis:miraheze:b984556c9ed6a022",
+      "wikis:miraheze:5d889dc647dabdeb",
       "wikis:miraheze:42689858446eaae5",
       "wikis:miraheze:b2d5e03400c8beeb",
       "wikis:miraheze:e0614abdecfeb644",
@@ -4733,6 +4740,7 @@
       "wikis:miraheze:fe396c1758d4d0d3",
       "wikis:miraheze:9ffe182924d5d469",
       "wikis:miraheze:ac6f6d65d51fb40c",
+      "wikis:miraheze:638e750d8068b97c",
       "wikis:miraheze:93d047952ea55e6d",
       "wikis:miraheze:ed2d05dec9b397ec",
       "wikis:miraheze:737bff6be8c8c1f4",
@@ -4765,6 +4773,7 @@
       "wikis:miraheze:085156c318f5decc",
       "wikis:miraheze:b80773a36722018a",
       "wikis:miraheze:000e237f8ed5f7c9",
+      "wikis:miraheze:1f79137b725746c4",
       "wikis:miraheze:933617b8f9f5c8fe",
       "wikis:miraheze:551073f8ffad2c4c",
       "wikis:miraheze:6f9f47272ae89779",
@@ -4777,6 +4786,7 @@
       "wikis:miraheze:d5241c011b91ed77",
       "wikis:miraheze:2d0e5090f5815e37",
       "wikis:miraheze:4ee7dfe2775b04d5",
+      "wikis:miraheze:f3befa309d7f25af",
       "wikis:miraheze:f7e9fa60a1044718",
       "wikis:miraheze:aa258985ff5a3b30",
       "wikis:miraheze:6000ce24cd234531",
@@ -4826,6 +4836,7 @@
       "wikis:miraheze:dd4ea038a14f3bff",
       "wikis:miraheze:d2fe0360b3648c26",
       "wikis:miraheze:eaa28174e72294c0",
+      "wikis:miraheze:4b0e8da4dccb6e52",
       "wikis:miraheze:2f5ded8cdbd724e6",
       "wikis:miraheze:f43e726197c1ffc1",
       "wikis:miraheze:e872e8c7196cddc5",
@@ -4843,6 +4854,7 @@
       "wikis:miraheze:39d893c589077b0f",
       "wikis:miraheze:22a415a0a42bb8aa",
       "wikis:miraheze:1a1a031526c09454",
+      "wikis:miraheze:66e93b934044578e",
       "wikis:miraheze:2c8616dadcd343a7",
       "wikis:miraheze:f7eb56b5fc8186c5",
       "wikis:miraheze:724bb7e5bb226e21",
@@ -5266,6 +5278,7 @@
       "wikis:miraheze:c35ca871ee40c40f",
       "wikis:miraheze:f29929458c00b05c",
       "wikis:miraheze:02ddd644680bc429",
+      "wikis:miraheze:a1e9efe4cec3648f",
       "wikis:miraheze:9a568d710874a8be",
       "wikis:miraheze:121ced83297e6be1",
       "wikis:miraheze:75e3cbd6bde0b27d",
@@ -5274,6 +5287,7 @@
       "wikis:miraheze:a85189abc11b8896",
       "wikis:miraheze:f2441d858c21927d",
       "wikis:miraheze:39439f98e0709b7c",
+      "wikis:miraheze:115836eca0999de0",
       "wikis:miraheze:de5bb02dc88b7f60",
       "wikis:miraheze:14832c0ad18bd113",
       "wikis:miraheze:f998a4cc1017ab23",
@@ -5290,6 +5304,7 @@
       "wikis:miraheze:297ea077e35d7129",
       "wikis:miraheze:cef401e78447e398",
       "wikis:miraheze:0b4571c7d532554e",
+      "wikis:miraheze:ad38e603d723f575",
       "wikis:miraheze:bb479dba6549adcb",
       "wikis:miraheze:fcc37fd4443b3f64",
       "wikis:miraheze:c9ca98674a92b8a9",
@@ -5311,6 +5326,7 @@
       "wikis:miraheze:2251e622dc07eb72",
       "wikis:miraheze:06da04b272ee6bc5",
       "wikis:miraheze:5fe0ef331a3c32cf",
+      "wikis:miraheze:62758cbe31920351",
       "wikis:miraheze:b1c119999fd197c1",
       "wikis:miraheze:9d43dac44e518d8f",
       "wikis:miraheze:186f96605ec5cf97",
@@ -5407,6 +5423,7 @@
       "wikis:miraheze:36b4b034bb9faccb",
       "wikis:miraheze:9beb8fe86e849706",
       "wikis:miraheze:a066300263a46f7b",
+      "wikis:miraheze:955ccbe220c4df23",
       "wikis:miraheze:ab8dcb9d5da6b74c",
       "wikis:miraheze:5e8412f7bb40d808",
       "wikis:miraheze:c24fbf09f1b9fd59",
@@ -5417,6 +5434,7 @@
       "wikis:miraheze:7744b15eee13fac1",
       "wikis:miraheze:c2b531c030cd1aa3",
       "wikis:miraheze:8bd8005346281f7b",
+      "wikis:miraheze:92843a5fe0d4a796",
       "wikis:miraheze:5dc2475e8c5ebe66",
       "wikis:miraheze:9ffa92c53e3d81fb",
       "wikis:miraheze:13206246bb441341",
@@ -5429,6 +5447,7 @@
       "wikis:miraheze:02326e90d7ef5035",
       "wikis:miraheze:c4b97eb8e8c4e455",
       "wikis:miraheze:d1aa7b5573dcb284",
+      "wikis:miraheze:903793f68b0d609d",
       "wikis:miraheze:41efeefc946fb5d8",
       "wikis:miraheze:564061dc682d6291",
       "wikis:miraheze:a7f76342b813cce2",
@@ -5487,7 +5506,6 @@
       "wikis:miraheze:13a921a5ba5c8ad7",
       "wikis:miraheze:a9e19eb84b5c8965",
       "wikis:miraheze:94f1e68c4a6a160c",
-      "wikis:miraheze:f6b5317358e324a1",
       "wikis:miraheze:d40e7c9f5776da32",
       "wikis:miraheze:6df1fafbef763d75",
       "wikis:miraheze:c1466cb6a1011ee5",
@@ -5628,6 +5646,7 @@
       "wikis:miraheze:24e9e624987be77c",
       "wikis:miraheze:b20de0afd76ed5ec",
       "wikis:miraheze:58361a682dce99b1",
+      "wikis:miraheze:f6b5317358e324a1",
       "wikis:miraheze:7ce1aed1eef06c62",
       "wikis:miraheze:a1d414e5bdc53a6e",
       "wikis:miraheze:4183ccf518d21bcc",
@@ -5809,6 +5828,7 @@
       "wikis:miraheze:182c79c9b5b5e547",
       "wikis:miraheze:c46cac5c2cfd2a7e",
       "wikis:miraheze:2839473dfc6fffde",
+      "wikis:miraheze:d357b50076d401c9",
       "wikis:miraheze:db62ff2724bbb634",
       "wikis:miraheze:61b6e21d5603aac5",
       "wikis:miraheze:0b51c4503441696f",
@@ -5830,7 +5850,6 @@
       "wikis:miraheze:6bb57127d6264073",
       "wikis:miraheze:4d0717c87faac351",
       "wikis:miraheze:ff9ae850642880df",
-      "wikis:miraheze:d03e42bfc29e01ec",
       "wikis:miraheze:f30d67cfb48a2aaa",
       "wikis:miraheze:e63412a1e39c4c82",
       "wikis:miraheze:7e17b59350cea858",
@@ -5877,12 +5896,14 @@
       "wikis:miraheze:af6c5961a2f44488",
       "wikis:miraheze:13f1aeaf6af2f329",
       "wikis:miraheze:8f371e484647ac89",
+      "wikis:miraheze:8195cccb9cd0878a",
       "wikis:miraheze:7274a81dbedf1969",
       "wikis:miraheze:c53c6da63b63a5df",
       "wikis:miraheze:9644642355803356",
       "wikis:miraheze:fa2c3cc5bb1fabaa",
       "wikis:miraheze:4a8734a6b39f2908",
       "wikis:miraheze:11c7be0e5ee18fb1",
+      "wikis:miraheze:12ea47e2b96872ca",
       "wikis:miraheze:f53d679796e20009",
       "wikis:miraheze:77d35a20af4531c9",
       "wikis:miraheze:f07328d83b5a9d2a",
@@ -5904,8 +5925,10 @@
       "wikis:miraheze:f6899986fe05b973",
       "wikis:miraheze:a7bf4963519a2f6c",
       "wikis:miraheze:cf2cda5536d5613d",
+      "wikis:miraheze:4f3ad9810fd654d2",
       "wikis:miraheze:4ae577b5705e4dae",
       "wikis:miraheze:fa57feffa600bdd1",
+      "wikis:miraheze:09fc28559fcfaa57",
       "wikis:miraheze:5fa0fd726135f377",
       "wikis:miraheze:2a9d0c05e251f1a9",
       "wikis:miraheze:e20cf89cc1e015f2",
@@ -6005,6 +6028,7 @@
       "wikis:miraheze:065c63c16184d23d",
       "wikis:miraheze:2559b9a33d4b5051",
       "wikis:miraheze:5eca90916a942544",
+      "wikis:miraheze:d03e42bfc29e01ec",
       "wikis:miraheze:071a5d055041dc17",
       "wikis:miraheze:64827a0abf54bfab",
       "wikis:miraheze:4741e96de71ad7b9",
@@ -6100,11 +6124,10 @@
       "archives:wayback:a05e966293b8f4f7",
       "official:youtube:baa7b33be25e7ffe",
       "wikis:miraheze:0ce1e942577095fc",
-      "wikis:miraheze:17e240fdefc82c0f",
-      "wikis:miraheze:c57218513869791d",
       "wikis:miraheze:87a51b87b01a61a4",
       "archives:wayback:5a334091a7a67952",
       "wikis:miraheze:30610174233136ad",
+      "wikis:miraheze:5255f2193affc7f0",
       "wikis:miraheze:b041ae1ab537df2d",
       "wikis:miraheze:7501ef53aa2ff1c9",
       "official:x:b8d50090f000b918",
@@ -6132,7 +6155,6 @@
       "wikis:miraheze:79d8830c1bc0b396",
       "wikis:miraheze:5040f83c3f1e6507",
       "wikis:miraheze:f367b1d3d58bf60d",
-      "wikis:miraheze:4d2a4c8e6ce2e964",
       "wikis:miraheze:9ec179bed829e5ac",
       "wikis:miraheze:938806de64a5ad72",
       "archives:wayback:9040ed5440e36fce",
@@ -6154,7 +6176,6 @@
       "official:facebook:3cba00da00c9f459",
       "official:facebook:a3a73b6a2c3268df",
       "wikis:miraheze:83e7102677d21899",
-      "wikis:miraheze:5255f2193affc7f0",
       "wikis:miraheze:48c40dbbb7c29903",
       "official:youtube:5c77a8c33a6363ad",
       "official:youtube:d4e4184e869570af",
@@ -6189,6 +6210,7 @@
       "wikis:miraheze:03c7d0da8fe09d59",
       "wikis:miraheze:4ecf3ec27cb001d1",
       "wikis:miraheze:4e88ea6885244dc6",
+      "wikis:miraheze:4d2a4c8e6ce2e964",
       "wikis:miraheze:47f85e18e95e2ad4",
       "wikis:miraheze:323b3fedd58cbd36",
       "wikis:miraheze:5d1b7319fc3e8bdc",
@@ -6201,6 +6223,8 @@
       "archives:wayback:ffbb74bc2c7d3404",
       "wikis:miraheze:95d2a1af9035b981",
       "wikis:miraheze:303e787732d19b31",
+      "wikis:miraheze:17e240fdefc82c0f",
+      "wikis:miraheze:c57218513869791d",
       "wikis:miraheze:80cb8f28cc44a4af",
       "wikis:miraheze:c2f4cce29e852e33",
       "wikis:miraheze:c21b3894260c5543",
@@ -6284,6 +6308,7 @@
       "wikis:miraheze:39d893c589077b0f",
       "wikis:miraheze:22a415a0a42bb8aa",
       "wikis:miraheze:1a1a031526c09454",
+      "wikis:miraheze:66e93b934044578e",
       "wikis:miraheze:2c8616dadcd343a7",
       "wikis:miraheze:f7eb56b5fc8186c5",
       "wikis:miraheze:32d9e976211e5cd4",
@@ -6432,6 +6457,7 @@
       "wikis:miraheze:182c79c9b5b5e547",
       "wikis:miraheze:c46cac5c2cfd2a7e",
       "wikis:miraheze:2839473dfc6fffde",
+      "wikis:miraheze:d357b50076d401c9",
       "wikis:miraheze:db62ff2724bbb634",
       "wikis:miraheze:61b6e21d5603aac5",
       "wikis:miraheze:0b51c4503441696f",
@@ -6508,11 +6534,10 @@
       "archives:wayback:a05e966293b8f4f7",
       "official:youtube:baa7b33be25e7ffe",
       "wikis:miraheze:0ce1e942577095fc",
-      "wikis:miraheze:17e240fdefc82c0f",
-      "wikis:miraheze:c57218513869791d",
       "wikis:miraheze:87a51b87b01a61a4",
       "archives:wayback:5a334091a7a67952",
       "wikis:miraheze:30610174233136ad",
+      "wikis:miraheze:5255f2193affc7f0",
       "wikis:miraheze:b041ae1ab537df2d",
       "wikis:miraheze:7501ef53aa2ff1c9",
       "official:x:b8d50090f000b918",
@@ -6537,7 +6562,6 @@
       "wikis:miraheze:79d8830c1bc0b396",
       "wikis:miraheze:5040f83c3f1e6507",
       "wikis:miraheze:f367b1d3d58bf60d",
-      "wikis:miraheze:4d2a4c8e6ce2e964",
       "wikis:miraheze:9ec179bed829e5ac",
       "archives:wayback:9040ed5440e36fce",
       "wikis:miraheze:59c550783b2f2cd9",
@@ -6558,7 +6582,6 @@
       "official:facebook:3cba00da00c9f459",
       "official:facebook:a3a73b6a2c3268df",
       "wikis:miraheze:83e7102677d21899",
-      "wikis:miraheze:5255f2193affc7f0",
       "official:youtube:5c77a8c33a6363ad",
       "official:youtube:d4e4184e869570af",
       "official:youtube:08994019b15f3bfa",
@@ -6591,6 +6614,7 @@
       "wikis:miraheze:03c7d0da8fe09d59",
       "wikis:miraheze:4ecf3ec27cb001d1",
       "wikis:miraheze:4e88ea6885244dc6",
+      "wikis:miraheze:4d2a4c8e6ce2e964",
       "wikis:miraheze:323b3fedd58cbd36",
       "wikis:miraheze:5d1b7319fc3e8bdc",
       "wikis:miraheze:83350261c1db95d3",
@@ -6599,6 +6623,8 @@
       "wikis:miraheze:50e9d450026e20fd",
       "wikis:miraheze:2f4332bdd900939c",
       "archives:wayback:ffbb74bc2c7d3404",
+      "wikis:miraheze:17e240fdefc82c0f",
+      "wikis:miraheze:c57218513869791d",
       "wikis:miraheze:c2f4cce29e852e33",
       "wikis:miraheze:a1ad399e75b90860",
       "wikis:miraheze:18d10471713f57c1",
@@ -6642,6 +6668,8 @@
       "artists:soundcloud:cosmogrph:b0ba67592124f9d4"
     ],
     "inferred_only_assets": [
+      "wikis:miraheze:de25c4a94f313ff9",
+      "wikis:miraheze:be3392b107efbf6d",
       "artists:soundcloud:keshiks:a5737a1122ca80b4",
       "artists:soundcloud:myukke:f23a284e634cfd87",
       "artists:soundcloud:dice-dd:c87c4810f6ac4df1",
@@ -6728,8 +6756,8 @@
       "wikis:miraheze:f774ff54653d30be",
       "wikis:miraheze:1f5d61cd1381d327",
       "wikis:miraheze:02ddd644680bc429",
+      "wikis:miraheze:a1e9efe4cec3648f",
       "wikis:miraheze:b7442460d8091c2a",
-      "wikis:miraheze:f6b5317358e324a1",
       "wikis:miraheze:6ce42d135b7451f2",
       "wikis:miraheze:31fdb132f145b4a3",
       "wikis:miraheze:d3c734d01f0e639e",
@@ -6764,7 +6792,6 @@
       "wikis:miraheze:781be235674d27b6",
       "wikis:miraheze:bc855dbf1779cacf",
       "wikis:miraheze:2ec1629d31c15579",
-      "wikis:miraheze:d03e42bfc29e01ec",
       "wikis:miraheze:f75f003942ebda2d",
       "wikis:miraheze:e1e45a7777acbbfd",
       "wikis:miraheze:24842215044caca5",
@@ -6792,11 +6819,8 @@
       "official:youtube:c27c014ea0c56771",
       "archives:press:a20c19ee5d0fcf4f",
       "wikis:miraheze:a6058fbeebc12c4e",
-      "wikis:miraheze:de25c4a94f313ff9",
       "wikis:miraheze:e7baf32f28e2e7c4",
-      "wikis:miraheze:be3392b107efbf6d",
       "wikis:miraheze:11352911eb8d068b",
-      "wikis:miraheze:a1e9efe4cec3648f",
       "wikis:miraheze:b0599cc8b1fd5059",
       "wikis:miraheze:ff1c6b38c6dd0042",
       "wikis:miraheze:118ec690070d032f",
@@ -6807,6 +6831,10 @@
       "wikis:miraheze:369599d860b0ff19",
       "wikis:miraheze:1d5ea56e3a7940e5",
       "wikis:miraheze:3f007d7261136be6",
+      "wikis:miraheze:f455ddf96a76285a",
+      "wikis:miraheze:367c1cd85ad62926",
+      "wikis:miraheze:df1797b68a2d563b",
+      "wikis:miraheze:7c23a37a30167d49",
       "wikis:miraheze:d546258b17b3d05d",
       "wikis:miraheze:9b439a5ca53deea4",
       "wikis:miraheze:1c0b20805bef27a6",
@@ -6864,9 +6892,9 @@
       "official:x:c18773b8b5555b0a",
       "official:x:379a6800dcbd1cce",
       "official:x:1d2b4f1a806ad032",
-      "official:x:ced9f5b49ad20718",
       "official:youtube:8c3eb810b85dc7e8",
       "wikis:miraheze:a30f3020ff2a0b07",
+      "wikis:miraheze:358a98ef76de9222",
       "wikis:miraheze:fa3d3f4765683693",
       "wikis:miraheze:9b475be0b7c47959",
       "wikis:miraheze:6f4584623203d7a0",
@@ -6884,7 +6912,6 @@
       "wikis:miraheze:24ab49ffe5aa1c1e",
       "wikis:miraheze:58bbc71f05af6f12",
       "wikis:miraheze:7e2898a37cad01d7",
-      "wikis:miraheze:b828077bd1c72c85",
       "wikis:miraheze:bc75337db9cfc9e9",
       "wikis:miraheze:de01ee91de2ee324",
       "wikis:miraheze:4c5aa1c5492a284c",
@@ -6968,19 +6995,16 @@
       "wikis:miraheze:0c0ae1cb9681a370",
       "wikis:miraheze:220791d30e54b0a8",
       "wikis:miraheze:55286d78c7a53b97",
-      "wikis:miraheze:3723d1b1ac7a3766",
       "wikis:miraheze:ad4f238a75d53d7e",
       "wikis:miraheze:8e40f048e5d6addf",
       "wikis:miraheze:4dda1a341181ae17",
       "wikis:miraheze:81cd9448cfd9f8af",
       "wikis:miraheze:5acc5ad4a80857d5",
       "wikis:miraheze:b7e0338495e5e13c",
-      "wikis:miraheze:c239a36c70285919",
       "wikis:miraheze:5e1b048a566a3752",
       "wikis:miraheze:bc728bee8149ff20",
       "wikis:miraheze:33328aadab2986f0",
       "wikis:miraheze:e5e23737e4a5bb83",
-      "wikis:miraheze:90304d367f2c4ab3",
       "wikis:miraheze:8dc441e01f41ff4d",
       "wikis:miraheze:2fe96efe2efccee5",
       "wikis:miraheze:49f7e21f31346dbd",
@@ -6992,7 +7016,6 @@
       "wikis:miraheze:72cc27042e0475cc",
       "wikis:miraheze:3e0bc5038278d527",
       "wikis:miraheze:ac056b7cab4450d9",
-      "wikis:miraheze:8475bccfc097e9db",
       "wikis:miraheze:5d09065e6352c542",
       "wikis:miraheze:16a71509f4f06865",
       "official:x:15d01e5a7debd02a",
@@ -7002,9 +7025,6 @@
       "wikis:miraheze:d5c1de68a7d90f56",
       "official:x:6db2d6d1e105fd07",
       "archives:press:60fb696b18d2ccea",
-      "wikis:miraheze:cd2b30b11694f899",
-      "wikis:miraheze:4d6527b56818d1d7",
-      "wikis:miraheze:b1c613b31fab7c13",
       "wikis:miraheze:019f9bec17bfb2b0"
     ],
     "pending_candidates": [
@@ -7055,6 +7075,7 @@
       "wikis:fandom:File:Cle4r_he4rt_2.png",
       "wikis:fandom:File:Dream.png",
       "wikis:fandom:File:EmpyreanDynamix.png",
+      "wikis:fandom:File:I-E3.png",
       "wikis:fandom:File:IMG_4683.jpg",
       "wikis:fandom:File:IMG_4684.jpg",
       "wikis:fandom:File:IMG_4685.jpg",
@@ -7066,7 +7087,6 @@
       "wikis:fandom:File:LAC-8.png",
       "wikis:fandom:File:LAST_Re;SØRT_cover.png",
       "wikis:fandom:File:NP.png",
-      "wikis:fandom:File:Songs_31_background_0.png",
       "wikis:fandom:File:Thumb_cb6f1900-6e72-4434-a99d-7dcc44140756.png",
       "wikis:fandom:File:Untitled.png",
       "wikis:fandom:File:WaveTest12.png",
@@ -7080,6 +7100,7 @@
       "wikis:miraheze:File:Cle4r_he4rt_2.png",
       "wikis:miraheze:File:Dream.png",
       "wikis:miraheze:File:EmpyreanDynamix.png",
+      "wikis:miraheze:File:I-E3.png",
       "wikis:miraheze:File:IMG_4683.jpg",
       "wikis:miraheze:File:IMG_4684.jpg",
       "wikis:miraheze:File:IMG_4685.jpg",
@@ -7093,7 +7114,6 @@
       "wikis:miraheze:File:NP.png",
       "wikis:miraheze:File:RoroFirstScene.jpg",
       "wikis:miraheze:File:SnowballFullTeaserImage.jpg",
-      "wikis:miraheze:File:Songs_31_background_0.png",
       "wikis:miraheze:File:Thumb_cb6f1900-6e72-4434-a99d-7dcc44140756.png",
       "wikis:miraheze:File:Untitled.png",
       "wikis:miraheze:File:WaveTest12.png",
@@ -8466,6 +8486,14 @@
         ]
       },
       {
+        "asset_id": "wikis:fandom:1edc9e84508c8c3a",
+        "source_id": "wikis:fandom",
+        "fields": [
+          "sha1_match",
+          "bytes_match"
+        ]
+      },
+      {
         "asset_id": "wikis:fandom:1ee5e19a131e259a",
         "source_id": "wikis:fandom",
         "fields": [
@@ -9363,14 +9391,6 @@
       },
       {
         "asset_id": "wikis:fandom:346a6ae73bc4960f",
-        "source_id": "wikis:fandom",
-        "fields": [
-          "sha1_match",
-          "bytes_match"
-        ]
-      },
-      {
-        "asset_id": "wikis:fandom:3507bb0126413276",
         "source_id": "wikis:fandom",
         "fields": [
           "sha1_match",
@@ -11362,6 +11382,14 @@
         ]
       },
       {
+        "asset_id": "wikis:fandom:60d03397f2d7ddfc",
+        "source_id": "wikis:fandom",
+        "fields": [
+          "sha1_match",
+          "bytes_match"
+        ]
+      },
+      {
         "asset_id": "wikis:fandom:60eaef8daa3270c9",
         "source_id": "wikis:fandom",
         "fields": [
@@ -11771,6 +11799,14 @@
       },
       {
         "asset_id": "wikis:fandom:69468c29502d137a",
+        "source_id": "wikis:fandom",
+        "fields": [
+          "sha1_match",
+          "bytes_match"
+        ]
+      },
+      {
+        "asset_id": "wikis:fandom:695b5439fc040f46",
         "source_id": "wikis:fandom",
         "fields": [
           "sha1_match",
@@ -12634,6 +12670,14 @@
         ]
       },
       {
+        "asset_id": "wikis:fandom:7b017fd215ea4ceb",
+        "source_id": "wikis:fandom",
+        "fields": [
+          "sha1_match",
+          "bytes_match"
+        ]
+      },
+      {
         "asset_id": "wikis:fandom:7b4ef21498905c93",
         "source_id": "wikis:fandom",
         "fields": [
@@ -13234,6 +13278,14 @@
         ]
       },
       {
+        "asset_id": "wikis:fandom:86262a8365f2e322",
+        "source_id": "wikis:fandom",
+        "fields": [
+          "sha1_match",
+          "bytes_match"
+        ]
+      },
+      {
         "asset_id": "wikis:fandom:8656083cf8e26d9d",
         "source_id": "wikis:fandom",
         "fields": [
@@ -13738,6 +13790,14 @@
         ]
       },
       {
+        "asset_id": "wikis:fandom:915d5c346c706877",
+        "source_id": "wikis:fandom",
+        "fields": [
+          "sha1_match",
+          "bytes_match"
+        ]
+      },
+      {
         "asset_id": "wikis:fandom:917f18dc41017af7",
         "source_id": "wikis:fandom",
         "fields": [
@@ -14051,6 +14111,14 @@
       },
       {
         "asset_id": "wikis:fandom:99372e403c15707b",
+        "source_id": "wikis:fandom",
+        "fields": [
+          "sha1_match",
+          "bytes_match"
+        ]
+      },
+      {
+        "asset_id": "wikis:fandom:99717c481e087a27",
         "source_id": "wikis:fandom",
         "fields": [
           "sha1_match",
@@ -16810,14 +16878,6 @@
         ]
       },
       {
-        "asset_id": "wikis:fandom:daa8ab22828c43b4",
-        "source_id": "wikis:fandom",
-        "fields": [
-          "sha1_match",
-          "bytes_match"
-        ]
-      },
-      {
         "asset_id": "wikis:fandom:dab8b3c563cee2ed",
         "source_id": "wikis:fandom",
         "fields": [
@@ -17490,6 +17550,14 @@
         ]
       },
       {
+        "asset_id": "wikis:fandom:ea3d83cd49c054d6",
+        "source_id": "wikis:fandom",
+        "fields": [
+          "sha1_match",
+          "bytes_match"
+        ]
+      },
+      {
         "asset_id": "wikis:fandom:ea4397b822047107",
         "source_id": "wikis:fandom",
         "fields": [
@@ -18011,6 +18079,14 @@
       },
       {
         "asset_id": "wikis:fandom:f63d114b35ab8561",
+        "source_id": "wikis:fandom",
+        "fields": [
+          "sha1_match",
+          "bytes_match"
+        ]
+      },
+      {
+        "asset_id": "wikis:fandom:f675ff3ef6761053",
         "source_id": "wikis:fandom",
         "fields": [
           "sha1_match",
@@ -18583,7 +18659,9 @@
       "official:youtube:cc62aa9b7153a480",
       "official:youtube:d4e4184e869570af",
       "official:youtube:e3b8678d522b53a6",
-      "wikis:fandom:029e84e8ae71ba7f"
+      "wikis:fandom:029e84e8ae71ba7f",
+      "wikis:fandom:1edc9e84508c8c3a",
+      "wikis:fandom:915d5c346c706877"
     ],
     "record_disagreements": [
       {
@@ -18738,10 +18816,6 @@
       },
       {
         "song_id": "song:rave-and-get-on-it",
-        "field": "title"
-      },
-      {
-        "song_id": "song:reason-of-fallen",
         "field": "title"
       },
       {
@@ -19243,32 +19317,58 @@
         ]
       }
     ],
-    "successor_not_primary": []
+    "successor_not_primary": [
+      {
+        "asset_id": "wikis:fandom:198fe36b5e416124",
+        "superseded_by": "wikis:fandom:99717c481e087a27",
+        "catalog_entry": "wikis:miraheze:99717c481e087a27"
+      },
+      {
+        "asset_id": "wikis:fandom:1a1a031526c09454",
+        "superseded_by": "wikis:fandom:66e93b934044578e",
+        "catalog_entry": "wikis:miraheze:66e93b934044578e"
+      },
+      {
+        "asset_id": "wikis:fandom:acb08376e94f17e0",
+        "superseded_by": "wikis:fandom:f675ff3ef6761053",
+        "catalog_entry": "wikis:miraheze:f675ff3ef6761053"
+      },
+      {
+        "asset_id": "wikis:fandom:ee964b5d8c0e1376",
+        "superseded_by": "wikis:fandom:7b017fd215ea4ceb",
+        "catalog_entry": "wikis:miraheze:7b017fd215ea4ceb"
+      },
+      {
+        "asset_id": "wikis:fandom:f7e9fa60a1044718",
+        "superseded_by": "wikis:fandom:f3befa309d7f25af",
+        "catalog_entry": "wikis:miraheze:f3befa309d7f25af"
+      }
+    ]
   },
   "bytes": {
     "records_by_family": {
-      "wikis": 2226855913,
+      "wikis": 2252972860,
       "artists": 53895082,
       "official": 160675095,
       "archives": 60053432
     },
     "unique_by_primary_family": {
-      "wikis": 1103602296,
+      "wikis": 1126391791,
       "artists": 53895082,
       "official": 160675095,
       "archives": 25872362
     },
-    "unique_total": 1344044835,
+    "unique_total": 1366834330,
     "by_tier": {
-      "site": 801936070,
-      "archive": 542108765
+      "site": 806243915,
+      "archive": 560590415
     },
-    "previews": 57060430,
-    "catalog_json": 40165499,
-    "catalog_script": 29326886,
-    "index_html": 534809,
-    "coverage_json": 532972,
-    "staged_site_estimate": 929556666,
+    "previews": 58735036,
+    "catalog_json": 40879708,
+    "catalog_script": 29853660,
+    "index_html": 536098,
+    "coverage_json": 535954,
+    "staged_site_estimate": 936784371,
     "pages_budget": 950000000,
     "within_pages_budget": true
   }

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source_id": "wikis:rhythmgame-ja",
-  "started_at": "2026-10-11T00:04:17Z",
-  "finished_at": "2026-10-11T00:04:17Z",
+  "started_at": "2026-12-22T08:07:20Z",
+  "finished_at": "2026-12-22T08:07:21Z",
   "scope": {
     "api": null,
     "lists": [
@@ -14,7 +14,7 @@
         "label": "楽曲一覧",
         "url": "https://wikiwiki.jp/rhythmgame/Dynamix",
         "final_url": "https://wikiwiki.jp/rhythmgame/Dynamix",
-        "last_modified": "Last-modified: 2026-08-11 (火) 14:46:07",
+        "last_modified": "Last-modified: 2026-12-22 (火) 12:17:17",
         "rows": 517
       }
     ],

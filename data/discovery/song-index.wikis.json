@@ -6,7 +6,7 @@
     "data/discovery/atwiki-ja.json",
     "data/discovery/rhythmgame-ja.json"
   ],
-  "as_of": "2026-10-10",
+  "as_of": "2026-12-22",
   "songs": [
     {
       "id": "song:16383",
@@ -35,7 +35,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/16383",
-          "revision": 44030
+          "revision": 51878
         },
         {
           "source_id": "wikis:fandom",
@@ -85,7 +85,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/2000VOLT",
-          "revision": 51223
+          "revision": 53307
         },
         {
           "source_id": "wikis:fandom",
@@ -170,7 +170,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/4th_Hyper_Pressure",
-          "revision": 49851
+          "revision": 53283
         },
         {
           "source_id": "wikis:fandom",
@@ -450,12 +450,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Ace_Sniper_(DNX_edit)",
-          "revision": 49675
+          "revision": 52004
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Ace_Sniper_(DNX_edit)",
-          "revision": 35989
+          "revision": 49489
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -592,7 +592,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Adrenaline_Rush",
-          "revision": 51814
+          "revision": 53402
         }
       ],
       "artwork_asset_ids": []
@@ -769,7 +769,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Against_The_Pseudo",
-          "revision": 51272
+          "revision": 53238
         },
         {
           "source_id": "wikis:fandom",
@@ -819,12 +819,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/AKI-ZAKURA",
-          "revision": 50157
+          "revision": 52803
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/AKI-ZAKURA",
-          "revision": 45961
+          "revision": 49463
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -857,7 +857,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Aletheia",
-          "revision": 43868
+          "revision": 53281
         },
         {
           "source_id": "wikis:fandom",
@@ -892,7 +892,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Alone",
-          "revision": 41335
+          "revision": 52781
         },
         {
           "source_id": "wikis:fandom",
@@ -942,12 +942,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Alter_Ego",
-          "revision": 49739
+          "revision": 53098
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Alter_Ego",
-          "revision": 47598
+          "revision": 49625
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -980,7 +980,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Altered_Reality",
-          "revision": 51734
+          "revision": 53215
         },
         {
           "source_id": "wikis:fandom",
@@ -1017,7 +1017,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Amphisbaena",
-          "revision": 41354
+          "revision": 52881
         },
         {
           "source_id": "wikis:fandom",
@@ -1067,7 +1067,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/An%C3%B6kumene",
-          "revision": 50160
+          "revision": 52112
         },
         {
           "source_id": "wikis:fandom",
@@ -1117,12 +1117,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Anamn%C3%A9sis",
-          "revision": 45204
+          "revision": 52008
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Anamn%C3%A9sis",
-          "revision": 35991
+          "revision": 49490
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -1300,7 +1300,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/AntiCreation",
-          "revision": 51216
+          "revision": 53278
         },
         {
           "source_id": "wikis:fandom",
@@ -1483,7 +1483,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Ashes",
-          "revision": 51741
+          "revision": 53222
         },
         {
           "source_id": "wikis:fandom",
@@ -1531,7 +1531,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Assassin",
-          "revision": 50162
+          "revision": 52366
         },
         {
           "source_id": "wikis:fandom",
@@ -1581,12 +1581,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/ASTRAEA",
-          "revision": 50017
+          "revision": 52371
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/ASTRAEA",
-          "revision": 47176
+          "revision": 49482
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -1633,7 +1633,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Astral",
-          "revision": 51828
+          "revision": 53294
         },
         {
           "source_id": "wikis:fandom",
@@ -1678,7 +1678,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Astral_Injection",
-          "revision": 51128
+          "revision": 53315
         },
         {
           "source_id": "wikis:fandom",
@@ -1703,7 +1703,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Asymmetry_Hologram",
-          "revision": 51237
+          "revision": 53445
         },
         {
           "source_id": "wikis:fandom",
@@ -1785,7 +1785,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Atomic_Dropper",
-          "revision": 49913
+          "revision": 52108
         },
         {
           "source_id": "wikis:fandom",
@@ -1870,7 +1870,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Awakening_of_Civilization",
-          "revision": 51125
+          "revision": 53312
         },
         {
           "source_id": "wikis:fandom",
@@ -1895,7 +1895,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/AXEL_VOX",
-          "revision": 51249
+          "revision": 53267
         },
         {
           "source_id": "wikis:fandom",
@@ -2076,7 +2076,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Bassline_Blitz",
-          "revision": 51793
+          "revision": 53244
         }
       ],
       "artwork_asset_ids": []
@@ -2096,7 +2096,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Be_with_you",
-          "revision": 51246
+          "revision": 53264
         },
         {
           "source_id": "wikis:fandom",
@@ -2262,7 +2262,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Beyond_the_Eternity",
-          "revision": 51266
+          "revision": 53296
         },
         {
           "source_id": "wikis:fandom",
@@ -2390,7 +2390,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/BIT_TECH_COMPUTER",
-          "revision": 50167
+          "revision": 52810
         },
         {
           "source_id": "wikis:fandom",
@@ -2490,7 +2490,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Black%EF%BC%9AMagnam",
-          "revision": 51263
+          "revision": 53292
         },
         {
           "source_id": "wikis:fandom",
@@ -2539,7 +2539,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Black_sour_Ruby",
-          "revision": 44524
+          "revision": 51948
         },
         {
           "source_id": "wikis:fandom",
@@ -2577,7 +2577,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Blazing_Through_Infinity",
-          "revision": 51799
+          "revision": 53247
         }
       ],
       "artwork_asset_ids": []
@@ -2608,12 +2608,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Blood_Chivalry",
-          "revision": 50170
+          "revision": 52012
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Blood_Chivalry",
-          "revision": 43576
+          "revision": 49484
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -2660,12 +2660,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Bloom_Blade",
-          "revision": 42197
+          "revision": 52336
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Bloom_Blade",
-          "revision": 44883
+          "revision": 49526
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -2751,7 +2751,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Blue_ray",
-          "revision": 51254
+          "revision": 53272
         },
         {
           "source_id": "wikis:fandom",
@@ -2776,7 +2776,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Blue_Sphere",
-          "revision": 50980
+          "revision": 53316
         },
         {
           "source_id": "wikis:fandom",
@@ -2865,7 +2865,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Blueberry_cheesecake",
-          "revision": 50171
+          "revision": 52163
         },
         {
           "source_id": "wikis:fandom",
@@ -3006,7 +3006,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/BOUNCE_THE_TECH",
-          "revision": 49779
+          "revision": 51875
         },
         {
           "source_id": "wikis:fandom",
@@ -3028,6 +3028,68 @@
         "wikis:fandom:4fc5ba3e27065d6e",
         "wikis:miraheze:4fc5ba3e27065d6e"
       ]
+    },
+    {
+      "id": "song:broken-fruitz",
+      "title": "Broken Fruitz",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Broken_Fruitz",
+          "revision": 53622
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
+      "id": "song:c.s.q.n",
+      "title": "c.s.q.n.",
+      "aliases": [
+        "C.s.q.n."
+      ],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/C.s.q.n.",
+          "revision": 53225
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
+      "id": "song:c4n-t-ctrl",
+      "title": "C4N'T CTRL",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/C4N%27T_CTRL",
+          "revision": 53625
+        }
+      ],
+      "artwork_asset_ids": []
     },
     {
       "id": "song:caelus",
@@ -3053,7 +3115,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Caelus",
-          "revision": 51267
+          "revision": 53304
         },
         {
           "source_id": "wikis:fandom",
@@ -3186,7 +3248,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Carmeltaxite",
-          "revision": 51129
+          "revision": 53319
         },
         {
           "source_id": "wikis:fandom",
@@ -3363,7 +3425,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Chaos_Ignition",
-          "revision": 51260
+          "revision": 53280
         },
         {
           "source_id": "wikis:fandom",
@@ -3613,7 +3675,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/City_Girl_in_the_Love",
-          "revision": 50179
+          "revision": 52103
         },
         {
           "source_id": "wikis:fandom",
@@ -3915,7 +3977,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Counter_Terrorists",
-          "revision": 50183
+          "revision": 52069
         },
         {
           "source_id": "wikis:fandom",
@@ -3966,12 +4028,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Crank_up",
-          "revision": 50184
+          "revision": 53071
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Crank_up",
-          "revision": 49114
+          "revision": 49616
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -4165,7 +4227,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Cross%E2%80%A0Soul",
-          "revision": 50525
+          "revision": 51902
         },
         {
           "source_id": "wikis:fandom",
@@ -4213,12 +4275,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Cross_Time",
-          "revision": 50186
+          "revision": 52016
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Cross_Time",
-          "revision": 47876
+          "revision": 49481
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -4262,12 +4324,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/CROSSING_DELTA",
-          "revision": 50187
+          "revision": 52317
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/CROSSING_DELTA",
-          "revision": 44336
+          "revision": 49508
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -4309,7 +4371,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/CruX",
-          "revision": 50188
+          "revision": 52311
         },
         {
           "source_id": "wikis:fandom",
@@ -4458,12 +4520,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Crystal_Ribbon",
-          "revision": 49673
+          "revision": 52011
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Crystal_Ribbon",
-          "revision": 41189
+          "revision": 49486
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -4558,12 +4620,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Curtainfall!",
-          "revision": 50573
+          "revision": 53164
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Curtainfall!",
-          "revision": 47804
+          "revision": 49580
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -4591,7 +4653,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/CYBER_DIVER",
-          "revision": 51115
+          "revision": 53301
         },
         {
           "source_id": "wikis:fandom",
@@ -4628,7 +4690,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Dahlia",
-          "revision": 44918
+          "revision": 52860
         },
         {
           "source_id": "wikis:fandom",
@@ -4787,7 +4849,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Daydream",
-          "revision": 44921
+          "revision": 53433
         },
         {
           "source_id": "wikis:fandom",
@@ -4835,7 +4897,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Dead_Master",
-          "revision": 50192
+          "revision": 52423
         },
         {
           "source_id": "wikis:fandom",
@@ -4885,7 +4947,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Dead_Soul",
-          "revision": 51240
+          "revision": 53237
         },
         {
           "source_id": "wikis:fandom",
@@ -5130,7 +5192,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Deda_Dash",
-          "revision": 38964
+          "revision": 52171
         },
         {
           "source_id": "wikis:fandom",
@@ -5176,7 +5238,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Defended",
-          "revision": 50196
+          "revision": 53105
         },
         {
           "source_id": "wikis:fandom",
@@ -5198,6 +5260,26 @@
         "wikis:fandom:6a6d78627bd6cecc",
         "wikis:miraheze:6a6d78627bd6cecc"
       ]
+    },
+    {
+      "id": "song:deifixa",
+      "title": "Deifixa",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Deifixa",
+          "revision": 53621
+        }
+      ],
+      "artwork_asset_ids": []
     },
     {
       "id": "song:dement-after-legend",
@@ -5509,7 +5591,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E4%B8%8D%E5%8F%AF%E9%80%86%E7%9A%84Determination.",
-          "revision": 51259
+          "revision": 53279
         },
         {
           "source_id": "wikis:fandom",
@@ -5544,7 +5626,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Distance",
-          "revision": 41097
+          "revision": 52348
         },
         {
           "source_id": "wikis:fandom",
@@ -5634,7 +5716,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Do_Better",
-          "revision": 51211
+          "revision": 53262
         },
         {
           "source_id": "wikis:fandom",
@@ -5668,12 +5750,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Dogu",
-          "revision": 50201
+          "revision": 52313
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Dogu",
-          "revision": 44934
+          "revision": 49504
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -5823,7 +5905,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Duet",
-          "revision": 49630
+          "revision": 52261
         },
         {
           "source_id": "wikis:fandom",
@@ -5878,7 +5960,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Dusky_Disslove",
-          "revision": 50202
+          "revision": 52082
         },
         {
           "source_id": "wikis:fandom",
@@ -5963,7 +6045,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Echoes_of_the_Forest",
-          "revision": 51121
+          "revision": 53308
         },
         {
           "source_id": "wikis:fandom",
@@ -6194,7 +6276,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Empty_Stars",
-          "revision": 50207
+          "revision": 52132
         },
         {
           "source_id": "wikis:fandom",
@@ -6274,7 +6356,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Emulisy",
-          "revision": 50208
+          "revision": 52297
         },
         {
           "source_id": "wikis:fandom",
@@ -6372,12 +6454,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Energy",
-          "revision": 45212
+          "revision": 52005
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Energy",
-          "revision": 35995
+          "revision": 49492
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -6508,7 +6590,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Enter_-MAGICAL_CODE-",
-          "revision": 51859
+          "revision": 53286
         },
         {
           "source_id": "wikis:fandom",
@@ -6633,7 +6715,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Epitaxy",
-          "revision": 51861
+          "revision": 53287
         },
         {
           "source_id": "wikis:fandom",
@@ -6667,7 +6749,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Eschatology",
-          "revision": 44554
+          "revision": 51975
         },
         {
           "source_id": "wikis:fandom",
@@ -6774,7 +6856,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Euouae",
-          "revision": 51119
+          "revision": 53306
         },
         {
           "source_id": "wikis:fandom",
@@ -6805,6 +6887,46 @@
       ]
     },
     {
+      "id": "song:euphoric-enerzy-xd",
+      "title": "EUPHORIC ENERZY -XD-",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/EUPHORIC_ENERZY_-XD-",
+          "revision": 53620
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
+      "id": "song:everlasting-eternity",
+      "title": "Everlasting Eternity",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Everlasting_Eternity",
+          "revision": 53227
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
       "id": "song:evils-was-coming",
       "title": "Evils Was Coming",
       "aliases": [],
@@ -6829,12 +6951,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Evils_Was_Coming",
-          "revision": 50213
+          "revision": 52010
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Evils_Was_Coming",
-          "revision": 42945
+          "revision": 49487
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -6880,12 +7002,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Evoltex_(poppi%27n_mix)",
-          "revision": 50214
+          "revision": 53055
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Evoltex_(poppi%27n_mix)",
-          "revision": 45660
+          "revision": 49599
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -7024,7 +7146,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Faithtival",
-          "revision": 50215
+          "revision": 51940
         },
         {
           "source_id": "wikis:fandom",
@@ -7048,6 +7170,26 @@
       ]
     },
     {
+      "id": "song:fantasia-sonata-ghost-concerto",
+      "title": "Fantasia Sonata Ghost Concerto",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Fantasia_Sonata_Ghost_Concerto",
+          "revision": 53613
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
       "id": "song:fantasia-sonata-stars",
       "title": "Fantasia Sonata Stars",
       "aliases": [],
@@ -7062,7 +7204,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Fantasia_Sonata_Stars",
-          "revision": 51222
+          "revision": 53465
         },
         {
           "source_id": "wikis:fandom",
@@ -7097,7 +7239,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Far_East_Frontline",
-          "revision": 41372
+          "revision": 53047
         },
         {
           "source_id": "wikis:fandom",
@@ -7147,12 +7289,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Far_Eastern_Flavor",
-          "revision": 41927
+          "revision": 52403
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Far_Eastern_Flavor",
-          "revision": 47470
+          "revision": 49554
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -7213,6 +7355,66 @@
         "wikis:fandom:4b38d94f12f35814",
         "wikis:miraheze:4b38d94f12f35814"
       ]
+    },
+    {
+      "id": "song:feat-77a75321",
+      "title": "月ト太陽ノ秘術 (feat. 琴葉茜・葵)",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/%E6%9C%88%E3%83%88%E5%A4%AA%E9%99%BD%E3%83%8E%E7%A7%98%E8%A1%93_(feat._%E7%90%B4%E8%91%89%E8%8C%9C%E3%83%BB%E8%91%B5)",
+          "revision": 53252
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
+      "id": "song:feat-99bc3ac2",
+      "title": "電脳アディクション (feat. 琴葉茜・葵)",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/%E9%9B%BB%E8%84%B3%E3%82%A2%E3%83%87%E3%82%A3%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3_(feat._%E7%90%B4%E8%91%89%E8%8C%9C%E3%83%BB%E8%91%B5)",
+          "revision": 53251
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
+      "id": "song:feat-acc8ac94",
+      "title": "ドッペル (feat. 琴葉茜・葵)",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/%E3%83%89%E3%83%83%E3%83%9A%E3%83%AB_(feat._%E7%90%B4%E8%91%89%E8%8C%9C%E3%83%BB%E8%91%B5)",
+          "revision": 53253
+        }
+      ],
+      "artwork_asset_ids": []
     },
     {
       "id": "song:feat.-ia-6bf472e1",
@@ -7532,7 +7734,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E8%84%AB%E6%BD%BE",
-          "revision": 50039
+          "revision": 52383
         },
         {
           "source_id": "wikis:fandom",
@@ -7584,12 +7786,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E6%B5%81%E9%BA%97%E5%87%9B%E8%88%9E",
-          "revision": 42188
+          "revision": 52338
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/%E6%B5%81%E9%BA%97%E5%87%9B%E8%88%9E",
-          "revision": 44881
+          "revision": 49528
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -7787,7 +7989,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%CE%A6",
-          "revision": 44863
+          "revision": 52111
         },
         {
           "source_id": "wikis:fandom",
@@ -7887,12 +8089,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E7%94%BB%E7%AB%9C%E5%A4%A9%E6%99%B4",
-          "revision": 44883
+          "revision": 52337
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/%E7%94%BB%E7%AB%9C%E5%A4%A9%E6%99%B4",
-          "revision": 44882
+          "revision": 49527
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -7914,6 +8116,26 @@
         "wikis:fandom:78503562b763e7f6",
         "wikis:miraheze:78503562b763e7f6"
       ]
+    },
+    {
+      "id": "song:file-219c2f14",
+      "title": "妹",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/%E5%A6%B9",
+          "revision": 53614
+        }
+      ],
+      "artwork_asset_ids": []
     },
     {
       "id": "song:file-22a0f313",
@@ -7943,7 +8165,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E5%A4%A9%E7%85%A7_(Amaterasu)",
-          "revision": 51277
+          "revision": 52031
         },
         {
           "source_id": "wikis:fandom",
@@ -8081,7 +8303,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E8%83%A1%E8%9D%B6%E4%B9%83%E8%88%9E",
-          "revision": 51122
+          "revision": 53309
         },
         {
           "source_id": "wikis:fandom",
@@ -8118,7 +8340,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB",
-          "revision": 49786
+          "revision": 52266
         },
         {
           "source_id": "wikis:fandom",
@@ -8142,6 +8364,26 @@
       ]
     },
     {
+      "id": "song:file-342339f8",
+      "title": "リゼリア",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/%E3%83%AA%E3%82%BC%E3%83%AA%E3%82%A2",
+          "revision": 53612
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
       "id": "song:file-3a5f7d08",
       "title": "音速サチュレヱション",
       "aliases": [],
@@ -8156,7 +8398,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E9%9F%B3%E9%80%9F%E3%82%B5%E3%83%81%E3%83%A5%E3%83%AC%E3%83%B1%E3%82%B7%E3%83%A7%E3%83%B3",
-          "revision": 51252
+          "revision": 53270
         },
         {
           "source_id": "wikis:fandom",
@@ -8292,7 +8534,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E3%81%8A%E3%82%82%E3%81%B2%E3%81%A7%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%82%A2",
-          "revision": 49882
+          "revision": 52375
         },
         {
           "source_id": "wikis:fandom",
@@ -8330,7 +8572,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E3%82%B9%E3%83%88%E3%83%AC%E3%82%A4%E3%82%BD%E3%82%A6%E3%83%AB%E3%83%BB%E3%82%A2%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89",
-          "revision": 51108
+          "revision": 53291
         },
         {
           "source_id": "wikis:fandom",
@@ -8365,7 +8607,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E5%A3%B0%E3%81%8C%E5%B1%8A%E3%81%8B%E3%81%AA%E3%81%84%E3%81%AE%E3%81%AA%E3%82%89",
-          "revision": 49733
+          "revision": 52231
         },
         {
           "source_id": "wikis:fandom",
@@ -8558,7 +8800,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E5%85%AD%E5%84%84%E5%85%89%E5%B9%B4%E5%85%88%E3%81%AE%E9%B3%A5",
-          "revision": 51745
+          "revision": 53232
         },
         {
           "source_id": "wikis:fandom",
@@ -8594,12 +8836,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E3%83%87%E3%83%A5%E3%82%A2%E3%83%AB%E5%A4%A9%E4%BD%BF",
-          "revision": 49677
+          "revision": 52032
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/%E3%83%87%E3%83%A5%E3%82%A2%E3%83%AB%E5%A4%A9%E4%BD%BF",
-          "revision": 43941
+          "revision": 49465
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -8741,7 +8983,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E9%8A%80%E6%A2%85%E8%8A%B1",
-          "revision": 44890
+          "revision": 52272
         },
         {
           "source_id": "wikis:fandom",
@@ -8998,7 +9240,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E6%B6%85%E6%A7%83%E3%82%92%E7%81%AF%E3%81%99%E3%82%B7%E3%83%A3%E3%83%BC%E3%83%87%E3%83%B3%E3%83%95%E3%83%AD%E3%82%A4%E3%83%87",
-          "revision": 49873
+          "revision": 52046
         },
         {
           "source_id": "wikis:fandom",
@@ -9146,7 +9388,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E3%82%A2%E3%83%AA%E3%82%B9%E5%A4%B1%E6%A0%BC",
-          "revision": 50014
+          "revision": 52085
         },
         {
           "source_id": "wikis:fandom",
@@ -9394,7 +9636,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E5%A6%84%E6%83%B3%E2%99%A1%E3%81%A1%E3%82%85%E3%83%BC!!",
-          "revision": 50410
+          "revision": 52862
         },
         {
           "source_id": "wikis:fandom",
@@ -9444,7 +9686,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E7%B5%82%E3%81%AE%E8%88%9E%E5%A7%AB",
-          "revision": 50136
+          "revision": 53472
         },
         {
           "source_id": "wikis:fandom",
@@ -9494,7 +9736,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E6%B4%BB%E8%91%97",
-          "revision": 41550
+          "revision": 53154
         },
         {
           "source_id": "wikis:fandom",
@@ -9574,7 +9816,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E5%A3%B0%E6%86%B6",
-          "revision": 51606
+          "revision": 53231
         },
         {
           "source_id": "wikis:fandom",
@@ -9744,12 +9986,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E5%B8%86%E9%A2%A8%E3%81%AE%E5%B0%8E%E3%81%8D",
-          "revision": 51733
+          "revision": 53214
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/%E5%B8%86%E9%A2%A8%E3%81%AE%E5%B0%8E%E3%81%8D",
-          "revision": 47602
+          "revision": 49464
         }
       ],
       "artwork_asset_ids": []
@@ -9924,12 +10166,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E7%82%AF%E7%9C%BC%E3%81%AE%E7%B5%B6%E5%AF%BE%E9%9B%B6%E5%BA%A6",
-          "revision": 49836
+          "revision": 52126
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/%E7%82%AF%E7%9C%BC%E3%81%AE%E7%B5%B6%E5%AF%BE%E9%9B%B6%E5%BA%A6",
-          "revision": 48576
+          "revision": 49500
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -9962,7 +10204,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E5%85%89%E3%81%A8%E8%89%B2%E3%81%AE%E4%B8%96%E7%95%8C",
-          "revision": 45127
+          "revision": 53273
         },
         {
           "source_id": "wikis:fandom",
@@ -10099,12 +10341,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E6%9B%87%E3%82%8B%E9%91%91%E3%80%8A%E3%81%8B%E3%81%8C%E3%81%BF%E3%80%8B%E3%81%AE%E9%9C%A7%E3%82%92%E5%90%AB%E3%81%BF%E3%81%A6",
-          "revision": 50413
+          "revision": 52308
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/%E6%9B%87%E3%82%8B%E9%91%91%E3%80%8A%E3%81%8B%E3%81%8C%E3%81%BF%E3%80%8B%E3%81%AE%E9%9C%A7%E3%82%92%E5%90%AB%E3%81%BF%E3%81%A6",
-          "revision": 47278
+          "revision": 49466
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -10199,7 +10441,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E7%99%BD%E8%89%B2%E3%81%AE%E5%A4%A2%E3%81%A7%E3%80%82",
-          "revision": 49832
+          "revision": 52289
         },
         {
           "source_id": "wikis:fandom",
@@ -10287,7 +10529,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E3%82%AD%E3%83%9F%E3%81%A8%E3%83%9F%E3%83%A5%E3%83%BC%E3%83%87%E3%82%A4%E3%82%BA%EF%BC%81",
-          "revision": 51247
+          "revision": 53265
         },
         {
           "source_id": "wikis:fandom",
@@ -10417,7 +10659,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Final_Farewell",
-          "revision": 51127
+          "revision": 53314
         },
         {
           "source_id": "wikis:fandom",
@@ -10442,7 +10684,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Fire_Of_Heart",
-          "revision": 51245
+          "revision": 53261
         },
         {
           "source_id": "wikis:fandom",
@@ -10528,7 +10770,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Fission",
-          "revision": 50015
+          "revision": 52204
         },
         {
           "source_id": "wikis:fandom",
@@ -10576,7 +10818,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Fl0at_on_Air",
-          "revision": 49978
+          "revision": 52280
         },
         {
           "source_id": "wikis:fandom",
@@ -10624,7 +10866,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Flarebirds_of_Scarlet_Prism",
-          "revision": 49720
+          "revision": 53090
         },
         {
           "source_id": "wikis:fandom",
@@ -10768,7 +11010,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/For_my_longing",
-          "revision": 51130
+          "revision": 53320
         },
         {
           "source_id": "wikis:fandom",
@@ -10943,7 +11185,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/FORTALiCE",
-          "revision": 50743
+          "revision": 53044
         },
         {
           "source_id": "wikis:fandom",
@@ -10981,7 +11223,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Four-leaf_clover",
-          "revision": 51832
+          "revision": 53318
         },
         {
           "source_id": "wikis:fandom",
@@ -11016,7 +11258,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E5%A4%A9%E6%B3%A3_-fracture-",
-          "revision": 49748
+          "revision": 51877
         },
         {
           "source_id": "wikis:fandom",
@@ -11114,7 +11356,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/FREEZE",
-          "revision": 41254
+          "revision": 52429
         },
         {
           "source_id": "wikis:fandom",
@@ -11235,6 +11477,26 @@
       ]
     },
     {
+      "id": "song:fullthrottle",
+      "title": "FULLTHROTTLE",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/FULLTHROTTLE",
+          "revision": 53226
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
       "id": "song:funk-time",
       "title": "FUNK TIME!!!",
       "aliases": [],
@@ -11261,7 +11523,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/FUNK_TIME!!!",
-          "revision": 50064
+          "revision": 53366
         },
         {
           "source_id": "wikis:fandom",
@@ -11311,7 +11573,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Future_City_%E2%85%A5",
-          "revision": 49864
+          "revision": 52354
         },
         {
           "source_id": "wikis:fandom",
@@ -11578,7 +11840,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/GIFT",
-          "revision": 50228
+          "revision": 52950
         },
         {
           "source_id": "wikis:fandom",
@@ -11711,7 +11973,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Glassage",
-          "revision": 51728
+          "revision": 53213
         },
         {
           "source_id": "wikis:fandom",
@@ -11748,12 +12010,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Gleam_stone",
-          "revision": 45211
+          "revision": 52009
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Gleam_stone",
-          "revision": 45902
+          "revision": 49488
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -11797,7 +12059,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Glory_of_the_Sacred_Kingdom",
-          "revision": 49912
+          "revision": 51933
         },
         {
           "source_id": "wikis:fandom",
@@ -11843,7 +12105,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Go_Escape",
-          "revision": 45225
+          "revision": 52138
         },
         {
           "source_id": "wikis:fandom",
@@ -11864,8 +12126,10 @@
       "artwork_asset_ids": [
         "wikis:fandom:382093df7acef918",
         "wikis:fandom:7ace5e5ebdd173d4",
+        "wikis:fandom:be3392b107efbf6d",
         "wikis:miraheze:382093df7acef918",
-        "wikis:miraheze:7ace5e5ebdd173d4"
+        "wikis:miraheze:7ace5e5ebdd173d4",
+        "wikis:miraheze:be3392b107efbf6d"
       ]
     },
     {
@@ -11893,12 +12157,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/GOEMON",
-          "revision": 50230
+          "revision": 53075
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/GOEMON",
-          "revision": 48599
+          "revision": 49620
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -12102,7 +12366,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Grenade",
-          "revision": 49829
+          "revision": 52249
         },
         {
           "source_id": "wikis:fandom",
@@ -12232,7 +12496,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Guardian",
-          "revision": 51831
+          "revision": 53321
         },
         {
           "source_id": "wikis:fandom",
@@ -12452,7 +12716,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/HATEN_CODE_583",
-          "revision": 51132
+          "revision": 53322
         },
         {
           "source_id": "wikis:fandom",
@@ -12537,7 +12801,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Hauynite",
-          "revision": 50237
+          "revision": 52379
         },
         {
           "source_id": "wikis:fandom",
@@ -12633,12 +12897,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/HEADROOM_WITH_PLEASANT_RHYTHM",
-          "revision": 49684
+          "revision": 52006
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/HEADROOM_WITH_PLEASANT_RHYTHM",
-          "revision": 35033
+          "revision": 49491
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -12685,12 +12949,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Heart_Eyes",
-          "revision": 50239
+          "revision": 52014
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Heart_Eyes",
-          "revision": 44648
+          "revision": 49480
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -12733,7 +12997,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Heart_Of_Glass",
-          "revision": 50240
+          "revision": 52303
         },
         {
           "source_id": "wikis:fandom",
@@ -12785,12 +13049,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Heaven%27s_Cage",
-          "revision": 42225
+          "revision": 52343
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Heaven%27s_Cage",
-          "revision": 45058
+          "revision": 49532
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -12840,7 +13104,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Helios",
-          "revision": 49758
+          "revision": 52345
         },
         {
           "source_id": "wikis:fandom",
@@ -12948,7 +13212,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/HeracleS",
-          "revision": 50242
+          "revision": 52805
         },
         {
           "source_id": "wikis:fandom",
@@ -12996,12 +13260,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Hiccup_Drunk",
-          "revision": 49718
+          "revision": 53073
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Hiccup_Drunk",
-          "revision": 47482
+          "revision": 49618
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -13146,12 +13410,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Hiyaiya!",
-          "revision": 50244
+          "revision": 52332
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Hiyaiya!",
-          "revision": 44682
+          "revision": 49522
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -13189,7 +13453,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Holist_Lithos",
-          "revision": 51221
+          "revision": 53269
         },
         {
           "source_id": "wikis:fandom",
@@ -13523,12 +13787,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/HYPER-NOVA",
-          "revision": 49871
+          "revision": 52013
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/HYPER-NOVA",
-          "revision": 48496
+          "revision": 49483
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -13609,7 +13873,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/I_Keep_For_One_Thing",
-          "revision": 51114
+          "revision": 53334
         },
         {
           "source_id": "wikis:fandom",
@@ -13636,7 +13900,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/I_know_how_to_cause_glitches_in_real_life",
-          "revision": 51253
+          "revision": 53271
         },
         {
           "source_id": "wikis:fandom",
@@ -13663,7 +13927,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/I_Must_Say_No",
-          "revision": 2864
+          "revision": 52361
         },
         {
           "source_id": "wikis:fandom",
@@ -13791,7 +14055,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/IGNITED_HEART",
-          "revision": 51273
+          "revision": 53476
         }
       ],
       "artwork_asset_ids": []
@@ -13972,12 +14236,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/In_Search_Of...",
-          "revision": 50249
+          "revision": 52316
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/In_Search_Of...",
-          "revision": 43141
+          "revision": 49507
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -14117,7 +14381,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Infinity_Bullet",
-          "revision": 49987
+          "revision": 52452
         },
         {
           "source_id": "wikis:fandom",
@@ -14155,7 +14419,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Innocence_Keeper",
-          "revision": 51105
+          "revision": 53288
         },
         {
           "source_id": "wikis:fandom",
@@ -14230,7 +14494,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Interstellar",
-          "revision": 51219
+          "revision": 53256
         },
         {
           "source_id": "wikis:fandom",
@@ -14461,12 +14725,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/JOACHIM_:_D",
-          "revision": 50253
+          "revision": 51928
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/JOACHIM_:_D",
-          "revision": 46077
+          "revision": 49456
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -14698,7 +14962,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Karashidane",
-          "revision": 51113
+          "revision": 53299
         },
         {
           "source_id": "wikis:fandom",
@@ -14973,7 +15237,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Kyubi",
-          "revision": 50256
+          "revision": 51867
         },
         {
           "source_id": "wikis:fandom",
@@ -15022,7 +15286,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/L%27AMITIE",
-          "revision": 49631
+          "revision": 52267
         },
         {
           "source_id": "wikis:fandom",
@@ -15079,7 +15343,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Lacrimosa",
-          "revision": 41050
+          "revision": 52294
         },
         {
           "source_id": "wikis:fandom",
@@ -15177,12 +15441,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Last_farewell",
-          "revision": 49746
+          "revision": 53113
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Last_farewell",
-          "revision": 48389
+          "revision": 49631
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -15263,7 +15527,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/LAST_Re;S%C3%98RT",
-          "revision": 50257
+          "revision": 53298
         },
         {
           "source_id": "wikis:fandom",
@@ -15348,12 +15612,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Le_ciel_heureux",
-          "revision": 45216
+          "revision": 52018
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Le_ciel_heureux",
-          "revision": 44003
+          "revision": 49478
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -15395,7 +15659,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Leave_Me",
-          "revision": 50258
+          "revision": 52268
         },
         {
           "source_id": "wikis:fandom",
@@ -15495,7 +15759,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Lehigh",
-          "revision": 40596
+          "revision": 52110
         },
         {
           "source_id": "wikis:fandom",
@@ -15545,7 +15809,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Let_the_bass_kick",
-          "revision": 50259
+          "revision": 51908
         },
         {
           "source_id": "wikis:fandom",
@@ -15638,7 +15902,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Libra",
-          "revision": 50260
+          "revision": 52310
         },
         {
           "source_id": "wikis:fandom",
@@ -15884,7 +16148,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Lionhearted",
-          "revision": 49831
+          "revision": 52224
         },
         {
           "source_id": "wikis:fandom",
@@ -15986,12 +16250,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Little_Flower",
-          "revision": 49834
+          "revision": 52478
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Little_Flower",
-          "revision": 47296
+          "revision": 49558
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -16183,7 +16447,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/LOVE",
-          "revision": 41822
+          "revision": 52886
         },
         {
           "source_id": "wikis:fandom",
@@ -16228,7 +16492,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Love_like_we%27re_dying",
-          "revision": 49965
+          "revision": 52117
         },
         {
           "source_id": "wikis:fandom",
@@ -16336,12 +16600,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Lucid_Trigger",
-          "revision": 50264
+          "revision": 52333
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Lucid_Trigger",
-          "revision": 44781
+          "revision": 49523
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -16429,7 +16693,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Luminosity_(Don%27t_you_worry)",
-          "revision": 51106
+          "revision": 53289
         },
         {
           "source_id": "wikis:fandom",
@@ -16468,12 +16732,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Luna_Rossa",
-          "revision": 42203
+          "revision": 52335
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Luna_Rossa",
-          "revision": 45043
+          "revision": 49525
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -16539,7 +16803,9 @@
       ],
       "artwork_asset_ids": [
         "wikis:fandom:75aeb7d38f6d5a22",
-        "wikis:miraheze:75aeb7d38f6d5a22"
+        "wikis:fandom:de25c4a94f313ff9",
+        "wikis:miraheze:75aeb7d38f6d5a22",
+        "wikis:miraheze:de25c4a94f313ff9"
       ]
     },
     {
@@ -16557,12 +16823,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Lunavion",
-          "revision": 51000
+          "revision": 52691
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Lunavion",
-          "revision": 49397
+          "revision": 49564
         }
       ],
       "artwork_asset_ids": []
@@ -16616,7 +16882,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Luv%C3%86theR",
-          "revision": 51244
+          "revision": 53260
         },
         {
           "source_id": "wikis:fandom",
@@ -16652,12 +16918,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Luxvinore",
-          "revision": 50266
+          "revision": 52326
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Luxvinore",
-          "revision": 45002
+          "revision": 49517
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -16742,7 +17008,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Maholova",
-          "revision": 51858
+          "revision": 53285
         },
         {
           "source_id": "wikis:fandom",
@@ -16834,7 +17100,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Mamba",
-          "revision": 50047
+          "revision": 52844
         },
         {
           "source_id": "wikis:fandom",
@@ -16877,7 +17143,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Marion.net",
-          "revision": 50268
+          "revision": 52271
         },
         {
           "source_id": "wikis:fandom",
@@ -16929,12 +17195,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Marsh_Winds",
-          "revision": 50269
+          "revision": 52330
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Marsh_Winds",
-          "revision": 45102
+          "revision": 49521
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -17092,12 +17358,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Mechanical_J%C3%A4ger",
-          "revision": 49828
+          "revision": 52064
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Mechanical_J%C3%A4ger",
-          "revision": 45993
+          "revision": 49495
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -17140,7 +17406,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Mechanism%C3%B3s_ton_Antikyth%C3%ADron",
-          "revision": 51743
+          "revision": 53224
         },
         {
           "source_id": "wikis:fandom",
@@ -17178,7 +17444,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/MEGA_MIXed_Fruit_Juice",
-          "revision": 51217
+          "revision": 53235
         },
         {
           "source_id": "wikis:fandom",
@@ -17217,7 +17483,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/MEGA_POP",
-          "revision": 50273
+          "revision": 52093
         },
         {
           "source_id": "wikis:fandom",
@@ -17302,7 +17568,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Memory_of_Light_(Dynamix_Edit)",
-          "revision": 51258
+          "revision": 53277
         },
         {
           "source_id": "wikis:fandom",
@@ -17442,12 +17708,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Metropolitan_Chaser",
-          "revision": 50277
+          "revision": 52027
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Metropolitan_Chaser",
-          "revision": 43998
+          "revision": 49470
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -17530,7 +17796,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Midnight-FM_Indigo",
-          "revision": 51257
+          "revision": 53276
         },
         {
           "source_id": "wikis:fandom",
@@ -17661,7 +17927,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Mithridates",
-          "revision": 42029
+          "revision": 52925
         },
         {
           "source_id": "wikis:fandom",
@@ -17756,7 +18022,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Mitochondria",
-          "revision": 51118
+          "revision": 53305
         },
         {
           "source_id": "wikis:fandom",
@@ -17818,7 +18084,7 @@
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/MLG",
-          "revision": 48719
+          "revision": 49638
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -17851,7 +18117,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Momiji_illumination",
-          "revision": 51256
+          "revision": 53275
         },
         {
           "source_id": "wikis:fandom",
@@ -17943,7 +18209,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/MOONLIT_PARTY_(Game_Edit.)",
-          "revision": 50283
+          "revision": 52020
         },
         {
           "source_id": "wikis:fandom",
@@ -17981,7 +18247,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Morphevz",
-          "revision": 51248
+          "revision": 53266
         },
         {
           "source_id": "wikis:fandom",
@@ -18156,7 +18422,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/MVURBD",
-          "revision": 51107
+          "revision": 53290
         },
         {
           "source_id": "wikis:fandom",
@@ -18193,7 +18459,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/My_life_is_mine",
-          "revision": 49979
+          "revision": 52304
         },
         {
           "source_id": "wikis:fandom",
@@ -18241,7 +18507,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Mystic_Night",
-          "revision": 49735
+          "revision": 52054
         },
         {
           "source_id": "wikis:fandom",
@@ -18374,7 +18640,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Nagareboshi_(Rinth_Remix)",
-          "revision": 51243
+          "revision": 53259
         },
         {
           "source_id": "wikis:fandom",
@@ -18508,12 +18774,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Neptune",
-          "revision": 50055
+          "revision": 51887
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Neptune",
-          "revision": 47802
+          "revision": 49449
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -18525,6 +18791,28 @@
         "wikis:fandom:7b26441c9125e591",
         "wikis:miraheze:7b26441c9125e591"
       ]
+    },
+    {
+      "id": "song:neurodiverse",
+      "title": "neurodiverse",
+      "aliases": [
+        "Neurodiverse"
+      ],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Neurodiverse",
+          "revision": 53657
+        }
+      ],
+      "artwork_asset_ids": []
     },
     {
       "id": "song:new-story",
@@ -18651,12 +18939,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%C3%84ngstlicher_Vermeidender",
-          "revision": 50396
+          "revision": 52324
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/%C3%84ngstlicher_Vermeidender",
-          "revision": 44609
+          "revision": 49515
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -18777,6 +19065,26 @@
         "wikis:fandom:524b2143f1107602",
         "wikis:miraheze:524b2143f1107602"
       ]
+    },
+    {
+      "id": "song:night-of-verdigris",
+      "title": "Night of Verdigris",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Night_of_Verdigris",
+          "revision": 53228
+        }
+      ],
+      "artwork_asset_ids": []
     },
     {
       "id": "song:nightmare-girl",
@@ -18903,12 +19211,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/NightTheater",
-          "revision": 44981
+          "revision": 52063
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/NightTheater",
-          "revision": 49047
+          "revision": 49494
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -19284,6 +19592,26 @@
       ]
     },
     {
+      "id": "song:obliviscetur-historia",
+      "title": "Obliviscetur Historia",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Obliviscetur_Historia",
+          "revision": 53229
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
       "id": "song:occhoco-rest-less",
       "title": "OCCHOCO-REST-LESS",
       "aliases": [],
@@ -19464,12 +19792,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Okesuchi",
-          "revision": 49664
+          "revision": 52022
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Okesuchi",
-          "revision": 35974
+          "revision": 49473
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -19536,6 +19864,26 @@
       ]
     },
     {
+      "id": "song:ops-limone-final-ex",
+      "title": "Ops Limone -FINAL EX-",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Ops_Limone_-FINAL_EX-",
+          "revision": 53624
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
       "id": "song:oracle",
       "title": "Oracle",
       "aliases": [],
@@ -19562,7 +19910,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Oracle",
-          "revision": 51732
+          "revision": 53217
         },
         {
           "source_id": "wikis:fandom",
@@ -19662,12 +20010,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Ornament",
-          "revision": 50298
+          "revision": 52019
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Ornament",
-          "revision": 42946
+          "revision": 49477
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -19700,7 +20048,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Our_Red",
-          "revision": 51261
+          "revision": 53282
         },
         {
           "source_id": "wikis:fandom",
@@ -19839,12 +20187,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Pandemik",
-          "revision": 50490
+          "revision": 52028
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Pandemik",
-          "revision": 45488
+          "revision": 49469
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -19934,7 +20282,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Partenza",
-          "revision": 49966
+          "revision": 51924
         },
         {
           "source_id": "wikis:fandom",
@@ -20040,12 +20388,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Paved_Garden",
-          "revision": 50304
+          "revision": 52318
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Paved_Garden",
-          "revision": 44800
+          "revision": 49509
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -20088,7 +20436,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Peony",
-          "revision": 49789
+          "revision": 52264
         },
         {
           "source_id": "wikis:fandom",
@@ -20184,7 +20532,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Persephone",
-          "revision": 50306
+          "revision": 52260
         },
         {
           "source_id": "wikis:fandom",
@@ -20236,7 +20584,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Perspicuus_Aestus",
-          "revision": 51265
+          "revision": 53295
         },
         {
           "source_id": "wikis:fandom",
@@ -20295,12 +20643,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Petal",
-          "revision": 40077
+          "revision": 52325
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Petal",
-          "revision": 42280
+          "revision": 49516
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -20477,7 +20825,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Pillars_of_Ash",
-          "revision": 51112
+          "revision": 53297
         },
         {
           "source_id": "wikis:fandom",
@@ -20709,12 +21057,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/POP_SEQUENCE",
-          "revision": 49706
+          "revision": 52319
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/POP_SEQUENCE",
-          "revision": 44063
+          "revision": 49510
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -20757,12 +21105,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Prime",
-          "revision": 50314
+          "revision": 52076
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Prime",
-          "revision": 43288
+          "revision": 49475
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -20847,7 +21195,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Protector",
-          "revision": 51835
+          "revision": 53323
         },
         {
           "source_id": "wikis:fandom",
@@ -20872,7 +21220,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%2B%3DPULSAR",
-          "revision": 51242
+          "revision": 53250
         },
         {
           "source_id": "wikis:fandom",
@@ -20909,7 +21257,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Pumpkin_Lollipop",
-          "revision": 40870
+          "revision": 52256
         },
         {
           "source_id": "wikis:fandom",
@@ -20959,12 +21307,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/PUPA",
-          "revision": 50315
+          "revision": 53060
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/PUPA",
-          "revision": 47813
+          "revision": 49605
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -21009,7 +21357,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Purgat%C3%B3rio",
-          "revision": 50316
+          "revision": 53109
         },
         {
           "source_id": "wikis:fandom",
@@ -21031,6 +21379,26 @@
         "wikis:fandom:7e8e48d5fddfe02b",
         "wikis:miraheze:7e8e48d5fddfe02b"
       ]
+    },
+    {
+      "id": "song:pythius-disgust-upon-the-truth",
+      "title": "Pythius ~Disgust upon the truth~",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Pythius_~Disgust_upon_the_truth~",
+          "revision": 53619
+        }
+      ],
+      "artwork_asset_ids": []
     },
     {
       "id": "song:rabi-love-8d9f0169",
@@ -21059,7 +21427,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%E6%81%8B%E3%82%B9%E3%83%AB:Rabi-Love",
-          "revision": 49989
+          "revision": 52453
         },
         {
           "source_id": "wikis:fandom",
@@ -21097,7 +21465,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Radial_Raylights",
-          "revision": 51124
+          "revision": 53311
         },
         {
           "source_id": "wikis:fandom",
@@ -21134,7 +21502,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Ragnar%C3%B8k",
-          "revision": 50317
+          "revision": 52153
         },
         {
           "source_id": "wikis:fandom",
@@ -21183,7 +21551,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Rain",
-          "revision": 51739
+          "revision": 53221
         },
         {
           "source_id": "wikis:fandom",
@@ -21231,7 +21599,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Rainbow_Reaper",
-          "revision": 41999
+          "revision": 52808
         },
         {
           "source_id": "wikis:fandom",
@@ -21264,7 +21632,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Rampage_Frail",
-          "revision": 51116
+          "revision": 53302
         },
         {
           "source_id": "wikis:fandom",
@@ -21336,7 +21704,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Raptor",
-          "revision": 51729
+          "revision": 53212
         },
         {
           "source_id": "wikis:fandom",
@@ -21428,12 +21796,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Rave!_and_Get_on_it!",
-          "revision": 49713
+          "revision": 52323
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Rave!_and_Get_on_it!",
-          "revision": 43596
+          "revision": 49514
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -21581,7 +21949,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Re%3Dcorrect",
-          "revision": 50320
+          "revision": 51871
         },
         {
           "source_id": "wikis:fandom",
@@ -21632,7 +22000,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/RE:IGNITE",
-          "revision": 45218
+          "revision": 52180
         },
         {
           "source_id": "wikis:fandom",
@@ -21709,10 +22077,8 @@
     },
     {
       "id": "song:reason-of-fallen",
-      "title": "Reason Of Fallen",
-      "aliases": [
-        "Reason of Fallen"
-      ],
+      "title": "Reason of Fallen",
+      "aliases": [],
       "composers": [
         "Liq_mmry"
       ],
@@ -21722,8 +22088,8 @@
       ],
       "in_original_game": true,
       "inclusion_evidence": [
-        "https://dynamix.miraheze.org/wiki/Reason_Of_Fallen (Template:Song, Category:Event songs)",
-        "https://dynamixc4cat.fandom.com/wiki/Reason_Of_Fallen (Template:Song, Category:Event songs)",
+        "https://dynamix.miraheze.org/wiki/Reason_of_Fallen (Template:Song, Category:Event songs)",
+        "https://dynamixc4cat.fandom.com/wiki/Reason_of_Fallen (Template:Song, Category:Event songs)",
         "https://w.atwiki.jp/dynamix2ch/pages/37.html (Dynamix wiki (atwiki, Japanese): イベント楽曲・frag解禁曲一覧)"
       ],
       "universe_also": false,
@@ -21731,13 +22097,13 @@
       "evidence": [
         {
           "source_id": "wikis:miraheze",
-          "url": "https://dynamix.miraheze.org/wiki/Reason_Of_Fallen",
-          "revision": 50054
+          "url": "https://dynamix.miraheze.org/wiki/Reason_of_Fallen",
+          "revision": 51889
         },
         {
           "source_id": "wikis:fandom",
-          "url": "https://dynamixc4cat.fandom.com/wiki/Reason_Of_Fallen",
-          "revision": 48591
+          "url": "https://dynamixc4cat.fandom.com/wiki/Reason_of_Fallen",
+          "revision": 49448
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -22085,12 +22451,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/ReLyna",
-          "revision": 50323
+          "revision": 52827
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/ReLyna",
-          "revision": 44580
+          "revision": 49512
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -22142,7 +22508,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Reminds_Me_Of_You_(feat._Asuna_Vanilla)",
-          "revision": 49964
+          "revision": 52080
         },
         {
           "source_id": "wikis:fandom",
@@ -22182,7 +22548,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Renf0rcer",
-          "revision": 51836
+          "revision": 53324
         },
         {
           "source_id": "wikis:fandom",
@@ -22266,12 +22632,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Restricted_Access",
-          "revision": 50324
+          "revision": 52328
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Restricted_Access",
-          "revision": 44994
+          "revision": 49519
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -22321,12 +22687,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/.reversive_(Dynamix_Ver.)",
-          "revision": 50147
+          "revision": 52007
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/.reversive_(Dynamix_Ver.)",
-          "revision": 46023
+          "revision": 49485
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -22371,7 +22737,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Riot_Flavor",
-          "revision": 51798
+          "revision": 53242
         },
         {
           "source_id": "wikis:fandom",
@@ -22409,7 +22775,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Riot_Savor",
-          "revision": 51797
+          "revision": 53246
         }
       ],
       "artwork_asset_ids": []
@@ -22429,7 +22795,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Rising_GENERATION",
-          "revision": 51778
+          "revision": 53655
         }
       ],
       "artwork_asset_ids": []
@@ -22585,6 +22951,26 @@
         "wikis:fandom:00b62d4aa9d5c160",
         "wikis:miraheze:00b62d4aa9d5c160"
       ]
+    },
+    {
+      "id": "song:rock-this-town",
+      "title": "Rock This Town",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Rock_This_Town",
+          "revision": 53611
+        }
+      ],
+      "artwork_asset_ids": []
     },
     {
       "id": "song:rocket-lanterns",
@@ -22760,12 +23146,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Rondo_of_the_3ND",
-          "revision": 50327
+          "revision": 52329
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Rondo_of_the_3ND",
-          "revision": 44181
+          "revision": 49520
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -22913,7 +23299,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Sakura_Fubuki",
-          "revision": 51737
+          "revision": 53220
         },
         {
           "source_id": "wikis:fandom",
@@ -23022,7 +23408,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/SCARLET_NIGHT_RESIDENT",
-          "revision": 51731
+          "revision": 53202
         },
         {
           "source_id": "wikis:fandom",
@@ -23061,12 +23447,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Scualee",
-          "revision": 41798
+          "revision": 52807
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Scualee",
-          "revision": 47461
+          "revision": 49568
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -23156,12 +23542,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Secret_Illumination",
-          "revision": 42228
+          "revision": 52342
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Secret_Illumination",
-          "revision": 45057
+          "revision": 49531
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -23261,7 +23647,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Set_Free_-KIV%CE%9B_Edition-",
-          "revision": 50329
+          "revision": 52622
         },
         {
           "source_id": "wikis:fandom",
@@ -23349,7 +23735,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Shooting%E2%98%86Stars",
-          "revision": 51101
+          "revision": 53284
         },
         {
           "source_id": "wikis:fandom",
@@ -23433,7 +23819,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Skrik_(DNX_edit)",
-          "revision": 50331
+          "revision": 52150
         },
         {
           "source_id": "wikis:fandom",
@@ -23483,7 +23869,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Sky_Adventure!",
-          "revision": 49944
+          "revision": 53092
         },
         {
           "source_id": "wikis:fandom",
@@ -23521,7 +23907,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Sky_Fragment",
-          "revision": 51135
+          "revision": 53325
         },
         {
           "source_id": "wikis:fandom",
@@ -23607,12 +23993,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Slapstick_Parfait",
-          "revision": 49705
+          "revision": 52320
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Slapstick_Parfait",
-          "revision": 43979
+          "revision": 49511
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -23693,7 +24079,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Slide_Into_Light",
-          "revision": 51255
+          "revision": 53274
         },
         {
           "source_id": "wikis:fandom",
@@ -23727,7 +24113,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Slyness_Foxx",
-          "revision": 49915
+          "revision": 52154
         },
         {
           "source_id": "wikis:fandom",
@@ -23924,12 +24310,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Soul_Army",
-          "revision": 50336
+          "revision": 52273
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Soul_Army",
-          "revision": 47819
+          "revision": 49600
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -24071,12 +24457,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/SPECIAL%E2%99%AALIVE",
-          "revision": 49657
+          "revision": 52021
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/SPECIAL%E2%99%AALIVE",
-          "revision": 49223
+          "revision": 49476
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -24121,7 +24507,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Speedster,_Trickster",
-          "revision": 49780
+          "revision": 52041
         },
         {
           "source_id": "wikis:fandom",
@@ -24263,7 +24649,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Star_Cape",
-          "revision": 51205
+          "revision": 53200
         },
         {
           "source_id": "wikis:fandom",
@@ -24298,7 +24684,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Starbirds_of_Zenith_Blue",
-          "revision": 50341
+          "revision": 53091
         },
         {
           "source_id": "wikis:fandom",
@@ -24390,7 +24776,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/STARGAZ%CE%9ER",
-          "revision": 51212
+          "revision": 53255
         },
         {
           "source_id": "wikis:fandom",
@@ -24478,12 +24864,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Starlight_Traveler",
-          "revision": 42232
+          "revision": 52340
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Starlight_Traveler",
-          "revision": 45059
+          "revision": 49530
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -24521,7 +24907,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/STARLIT_NIGHT",
-          "revision": 51794
+          "revision": 53245
         }
       ],
       "artwork_asset_ids": []
@@ -24589,12 +24975,34 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Stella_Obscura",
-          "revision": 51215
+          "revision": 53257
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Stella_Obscura",
           "revision": 48049
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
+      "id": "song:stella_teller.exe",
+      "title": "Stella_teller.exe",
+      "aliases": [
+        "Stella teller exe"
+      ],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Stella_teller_exe",
+          "revision": 53656
         }
       ],
       "artwork_asset_ids": []
@@ -24678,7 +25086,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Sultan_Madness",
-          "revision": 50495
+          "revision": 51868
         },
         {
           "source_id": "wikis:fandom",
@@ -24827,12 +25235,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Super_Macaron",
-          "revision": 50345
+          "revision": 52023
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Super_Macaron",
-          "revision": 44242
+          "revision": 49474
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -24877,12 +25285,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Supernova",
-          "revision": 41523
+          "revision": 52816
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Supernova",
-          "revision": 47378
+          "revision": 49571
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -24974,7 +25382,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Sushi_Tornado",
-          "revision": 50550
+          "revision": 52850
         },
         {
           "source_id": "wikis:fandom",
@@ -25026,12 +25434,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/SUTTA_MONDAY",
-          "revision": 50347
+          "revision": 52327
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/SUTTA_MONDAY",
-          "revision": 44978
+          "revision": 49518
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -25170,7 +25578,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Tablear",
-          "revision": 51214
+          "revision": 53216
         },
         {
           "source_id": "wikis:fandom",
@@ -25209,7 +25617,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Taunami",
-          "revision": 50349
+          "revision": 52244
         },
         {
           "source_id": "wikis:fandom",
@@ -25407,7 +25815,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/%CE%91terl%CE%B2us",
-          "revision": 51738
+          "revision": 53218
         },
         {
           "source_id": "wikis:fandom",
@@ -25551,7 +25959,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/The_Clockwork_Doll",
-          "revision": 50354
+          "revision": 52425
         },
         {
           "source_id": "wikis:fandom",
@@ -25601,7 +26009,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/The_Defiant%E2%80%99s_Anthem",
-          "revision": 50042
+          "revision": 52883
         },
         {
           "source_id": "wikis:fandom",
@@ -25694,7 +26102,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/The_Endless_for_Traveler",
-          "revision": 51735
+          "revision": 53219
         },
         {
           "source_id": "wikis:fandom",
@@ -25793,12 +26201,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/The_Mysterious_Man",
-          "revision": 50356
+          "revision": 52315
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/The_Mysterious_Man",
-          "revision": 44374
+          "revision": 49506
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -25892,12 +26300,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/The_Show%27s_Over",
-          "revision": 50574
+          "revision": 51905
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/The_Show%27s_Over",
-          "revision": 47270
+          "revision": 49579
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -25984,7 +26392,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/The_Villager",
-          "revision": 51350
+          "revision": 53233
         }
       ],
       "artwork_asset_ids": []
@@ -26117,7 +26525,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/To_Drop_We_Ride",
-          "revision": 50052
+          "revision": 52876
         },
         {
           "source_id": "wikis:fandom",
@@ -26218,12 +26626,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Totally_bounded",
-          "revision": 49715
+          "revision": 52322
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Totally_bounded",
-          "revision": 46350
+          "revision": 49513
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -26320,7 +26728,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Triumph_%26_Regret",
-          "revision": 50362
+          "revision": 53150
         },
         {
           "source_id": "wikis:fandom",
@@ -26455,7 +26863,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Turndup",
-          "revision": 51159
+          "revision": 53303
         },
         {
           "source_id": "wikis:fandom",
@@ -26494,12 +26902,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Turning_POINT",
-          "revision": 50365
+          "revision": 52334
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Turning_POINT",
-          "revision": 44999
+          "revision": 49524
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -26549,7 +26957,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/TYPE-Rebellion",
-          "revision": 41866
+          "revision": 53156
         },
         {
           "source_id": "wikis:fandom",
@@ -26668,6 +27076,26 @@
       ]
     },
     {
+      "id": "song:ultra-giga",
+      "title": "ULTRA GIGA",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/ULTRA_GIGA",
+          "revision": 53615
+        }
+      ],
+      "artwork_asset_ids": []
+    },
+    {
       "id": "song:unidentified-new-entry",
       "title": "((unidentified new entry))",
       "aliases": [],
@@ -26694,7 +27122,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/((unidentified_new_entry))",
-          "revision": 50144
+          "revision": 52190
         },
         {
           "source_id": "wikis:fandom",
@@ -26732,7 +27160,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Unpredictable_Nascent_Invasion",
-          "revision": 50981
+          "revision": 53317
         },
         {
           "source_id": "wikis:fandom",
@@ -26865,12 +27293,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Utopia",
-          "revision": 50369
+          "revision": 52025
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Utopia",
-          "revision": 45130
+          "revision": 49472
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -26915,7 +27343,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Vanilla_Sky",
-          "revision": 51742
+          "revision": 53223
         },
         {
           "source_id": "wikis:fandom",
@@ -27014,7 +27442,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Vector_Matrix",
-          "revision": 50372
+          "revision": 52213
         },
         {
           "source_id": "wikis:fandom",
@@ -27052,7 +27480,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Veil_of_Summer",
-          "revision": 51123
+          "revision": 53310
         },
         {
           "source_id": "wikis:fandom",
@@ -27173,7 +27601,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/VERTEXION",
-          "revision": 51251
+          "revision": 53268
         },
         {
           "source_id": "wikis:fandom",
@@ -27211,7 +27639,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Vexaria",
-          "revision": 49740
+          "revision": 52411
         },
         {
           "source_id": "wikis:fandom",
@@ -27288,6 +27716,26 @@
         "wikis:fandom:526818ae500c350f",
         "wikis:miraheze:526818ae500c350f"
       ]
+    },
+    {
+      "id": "song:vibrant-ray-game-edit",
+      "title": "Vibrant Ray (Game Edit)",
+      "aliases": [],
+      "composers": [],
+      "illustrators": [],
+      "collections": [],
+      "in_original_game": false,
+      "inclusion_evidence": [],
+      "universe_also": true,
+      "removed": false,
+      "evidence": [
+        {
+          "source_id": "wikis:miraheze",
+          "url": "https://dynamix.miraheze.org/wiki/Vibrant_Ray_(Game_Edit)",
+          "revision": 53623
+        }
+      ],
+      "artwork_asset_ids": []
     },
     {
       "id": "song:virtual-nature",
@@ -27410,7 +27858,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Volcano",
-          "revision": 51768
+          "revision": 53243
         },
         {
           "source_id": "wikis:fandom",
@@ -27511,12 +27959,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Vs.TREAME%D0%AF",
-          "revision": 50378
+          "revision": 52339
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Vs.TREAME%D0%AF",
-          "revision": 45092
+          "revision": 49529
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -27659,7 +28107,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Waltz_of_Starry_Skies_and_Hope",
-          "revision": 51213
+          "revision": 53263
         },
         {
           "source_id": "wikis:fandom",
@@ -27742,7 +28190,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/War_in_the_Mirrorworld",
-          "revision": 50926
+          "revision": 52861
         },
         {
           "source_id": "wikis:fandom",
@@ -27780,7 +28228,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/We_Ride_on_Groove_Digital_Reverie",
-          "revision": 51719
+          "revision": 53240
         }
       ],
       "artwork_asset_ids": []
@@ -27812,7 +28260,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Welcome,_SSSpooky!!!",
-          "revision": 50381
+          "revision": 52276
         },
         {
           "source_id": "wikis:fandom",
@@ -27915,12 +28363,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/White_Chocolate_(dynamix_edit)",
-          "revision": 50383
+          "revision": 52029
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/White_Chocolate_(dynamix_edit)",
-          "revision": 43154
+          "revision": 49468
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -28000,7 +28448,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/White_Ice_World",
-          "revision": 51144
+          "revision": 53326
         },
         {
           "source_id": "wikis:fandom",
@@ -28041,7 +28489,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/White%EF%BC%9ARevolve",
-          "revision": 50978
+          "revision": 53293
         },
         {
           "source_id": "wikis:fandom",
@@ -28276,7 +28724,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Wolfsbane",
-          "revision": 51730
+          "revision": 53211
         },
         {
           "source_id": "wikis:fandom",
@@ -28348,7 +28796,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/WORLDCALL",
-          "revision": 50982
+          "revision": 53207
         },
         {
           "source_id": "wikis:fandom",
@@ -28430,12 +28878,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Worldwide_RAVE-Attack!!",
-          "revision": 45213
+          "revision": 52030
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/Worldwide_RAVE-Attack!!",
-          "revision": 45921
+          "revision": 49467
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -28480,7 +28928,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Wuthering_Weapon",
-          "revision": 50040
+          "revision": 52358
         },
         {
           "source_id": "wikis:fandom",
@@ -28530,7 +28978,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Wuthering_Wind",
-          "revision": 50045
+          "revision": 52359
         },
         {
           "source_id": "wikis:fandom",
@@ -28575,7 +29023,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/(XD)",
-          "revision": 50145
+          "revision": 52363
         },
         {
           "source_id": "wikis:fandom",
@@ -28613,7 +29061,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Xenolith",
-          "revision": 51152
+          "revision": 53313
         },
         {
           "source_id": "wikis:fandom",
@@ -28695,7 +29143,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Yotta",
-          "revision": 50390
+          "revision": 52312
         },
         {
           "source_id": "wikis:fandom",
@@ -28791,12 +29239,12 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/You_Spin_Me_Around",
-          "revision": 50391
+          "revision": 52369
         },
         {
           "source_id": "wikis:fandom",
           "url": "https://dynamixc4cat.fandom.com/wiki/You_Spin_Me_Around",
-          "revision": 47001
+          "revision": 49446
         },
         {
           "source_id": "wikis:atwiki-ja",
@@ -29023,7 +29471,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Zestful_Edge",
-          "revision": 51763
+          "revision": 53241
         }
       ],
       "artwork_asset_ids": []
@@ -29043,7 +29491,7 @@
         {
           "source_id": "wikis:miraheze",
           "url": "https://dynamix.miraheze.org/wiki/Zutto",
-          "revision": 51758
+          "revision": 53234
         },
         {
           "source_id": "wikis:fandom",
@@ -29341,14 +29789,6 @@
       "values": {
         "wikis:miraheze": "Rave! and Get On It!",
         "wikis:atwiki-ja": "Rave! and Get on it!?"
-      }
-    },
-    {
-      "song_id": "song:reason-of-fallen",
-      "field": "title",
-      "values": {
-        "wikis:miraheze": "Reason Of Fallen",
-        "wikis:atwiki-ja": "Reason of Fallen"
       }
     },
     {
