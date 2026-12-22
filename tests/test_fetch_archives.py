@@ -1995,15 +1995,12 @@ class RunnerStateTests(ArchivesTestCase):
             routes[f"https://press.example.org/img/{name}"] = self.file((shade, 1, 1))
         before = self.refresh(routes, rules=rules)
         records = self.manifest()["assets"]
-        page_links = runner.ADAPTERS["page_links"]
-        discover = page_links.discover
 
-        def untitled(ctx, seed):
-            discovery = discover(ctx, seed)
-            next(draft for draft in discovery.candidates if draft.upstream_key == "img/b.png").title = ""
-            return discovery
+        def untitled(drafts):
+            drafts["img/b.png"].title = ""
+            return drafts
 
-        with mock.patch.object(page_links, "discover", untitled):
+        with self.redrafted(untitled):
             self.run_family([self.seed(rules=rules)], FakeNetwork(routes))
         snapshot = manifest.load_discovery(self.root, "archives:press")
         found = {candidate["upstream_key"]: candidate for candidate in snapshot["candidates"]}
@@ -2511,6 +2508,81 @@ class RunnerStateTests(ArchivesTestCase):
         messages = [e["message"] for e in manifest.load_discovery(self.root, "archives:press")["errors"]]
         self.assertTrue(any("refresh of archives:press:img/a.png failed" in m for m in messages), messages)
         self.verify()
+
+    def redrafted(self, change):
+        """Patch the adapter: ``change(drafts)`` alters its drafts, given and returned as ``{upstream key: draft}``."""
+        page_links = runner.ADAPTERS["page_links"]
+        discover = page_links.discover
+
+        def changed(ctx, seed):
+            discovery = discover(ctx, seed)
+            drafts = {draft.upstream_key: draft for draft in discovery.candidates}
+            discovery.candidates = list(change(drafts).values())
+            return discovery
+
+        return mock.patch.object(page_links, "discover", changed)
+
+    def unread(self, name):
+        """A read of the item ``name`` that failed (e.g. a video's oEmbed), as the draft of that item."""
+        error = net.HttpError("HTTP 503", url=self.PAGE, http_status=503)
+        return model.error_draft(name, self.PAGE, name, error, phase="discover")
+
+    def test_a_duplicate_is_kept_like_an_archived_candidate(self):
+        """The bytes of a duplicate_bytes candidate are archived (under another candidate): a --metadata-only run, a
+        failed or held download and a failed read of its page change nothing, as for a downloaded candidate."""
+        a, b = "https://press.example.org/img/a.png", "https://press.example.org/img/b.png"
+        same = self.file((5, 6, 7))
+        routes = {self.PAGE: self.page("a.png", "b.png"), a: same, b: same}
+        before = self.refresh(routes)
+        self.assertEqual(before["img/b.png"]["disposition"], "duplicate_bytes")
+        self.assertEqual(self.refresh(routes, metadata_only=True), before)
+
+        def hold(drafts):
+            drafts["img/b.png"].check_download = lambda result: "awaiting_download: another capture"
+            return drafts
+
+        failing = {**routes, b: {"error": net.HttpError("HTTP 503", url=b, http_status=503)}}
+        for name, served, change, message in (
+            ("download failed", failing, lambda drafts: drafts, "refresh of archives:press:img/b.png failed"),
+            ("download held", routes, hold, "refresh of archives:press:img/b.png held"),
+            (
+                "page not read",
+                routes,
+                lambda drafts: {**drafts, "img/b.png": self.unread("img/b.png")},
+                f"archives:press:img/b.png is now failed (http_5xx: HTTP 503); the archived record "
+                f"{before['img/a.png']['asset_id']} {runner.KEPT_FOR_REVIEW}",
+            ),
+        ):
+            with self.subTest(name), self.redrafted(change):
+                self.assertEqual(self.refresh(served), before)
+                self.assertEqual(self.manifest()["failures"], [])
+                [error] = manifest.load_discovery(self.root, "archives:press")["errors"]
+                self.assertIn(message, error["message"])
+
+    def test_a_duplicate_of_a_withdrawn_record_is_not_kept(self):
+        """A curated rule withdraws the record a.png is a duplicate of: a.png is archived itself, or failed when its
+        page cannot be read in the same run."""
+        a, b = "https://press.example.org/img/a.png", "https://press.example.org/img/b.png"
+        same = self.file((5, 6, 7))
+        withdrawn = {
+            "match": "^img/b\\.png$",
+            "action": "exclude",
+            "reason": "site_ui: logo",
+            "withdraw_archived": True,
+        }
+        rules = [withdrawn, {"match": "^img/", "role": "promotional", "game": "dynamix"}]
+        for unread, disposition in ((False, "downloaded"), (True, "failed")):
+            with self.subTest(disposition=disposition), tempfile.TemporaryDirectory() as root:
+                self.root = Path(root)
+                self.refresh({self.PAGE: self.page("b.png"), b: same})
+                routes = {self.PAGE: self.page("a.png", "b.png"), a: same, b: same}
+                self.assertEqual(self.refresh(routes)["img/a.png"]["disposition"], "duplicate_bytes")
+                change = (lambda drafts: {**drafts, "img/a.png": self.unread("img/a.png")}) if unread else dict
+                with self.redrafted(change):
+                    found = self.refresh(routes, rules=rules)
+                self.assertEqual(
+                    (found["img/a.png"]["disposition"], found["img/b.png"]["disposition"]), (disposition, "excluded")
+                )
 
     def test_a_corrupted_file_is_repaired_when_the_bytes_match_the_record(self):
         url = "https://press.example.org/img/a.png"

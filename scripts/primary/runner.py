@@ -13,8 +13,8 @@ Robustness rules (07 §Integrity):
   documented to refuse single items (YouTube oEmbed, until 3 in a row) and for a download URL the fetcher derived that
   has URLs the source lists: that one falls back to them like a 404 (09, archived fallback renditions).
 * Archived bytes are never dropped. A transient failure while refreshing a candidate that already has an archived file
-  keeps the previous record and logs a discovery error; new bytes for the same candidate supersede the old record
-  (``upstream_status: superseded``) instead of replacing it.
+  (for ``duplicate_bytes``, the one another candidate holds) keeps the previous record and logs a discovery error; new
+  bytes for the same candidate supersede the old record (``upstream_status: superseded``) instead of replacing it.
 * ``--metadata-only`` never downloads and never changes archived records; not-yet-archived candidates are ``pending``.
 
 Carry-over (:meth:`Runner._carry_over`) of a previous candidate that this run's discovery did not list again:
@@ -843,7 +843,9 @@ class Runner:
             if draft.meta and self._wiki_credits:
                 fill_cited_credits(draft.meta, self._wiki_credits)
         keys = [draft.upstream_key for draft in drafts]
-        for draft in drafts:  # first pass: everything not needing a download, and placeholders
+        # First pass: everything not needing a download, and placeholders. Withdrawals come first, so that no candidate
+        # is kept as a duplicate of a withdrawn record.
+        for draft in sorted(drafts, key=lambda draft: not draft.withdraw_archived):
             cid = schema.candidate_id(state.source_id, draft.upstream_key)
             if draft.action == "download":
                 previous_asset = self._previous_current_asset(state, cid)
@@ -1080,6 +1082,8 @@ class Runner:
                     **draft.candidate_extra,
                     "notes": " ".join(filter(None, [draft.candidate_extra.get("notes"), earlier.group(0)])),
                 }
+        if draft.error is not None:  # a failed read, no decision about the candidate
+            previous_asset = previous_asset or self._previous_duplicate(state, cid)
         if previous_asset is not None:
             # Archived bytes are never dropped by a refresh: a transient error, a missing evidence quote or a changed
             # classification keeps the archived record and is reported for review instead (``--verify`` fails on an
@@ -1109,6 +1113,7 @@ class Runner:
         cid = schema.candidate_id(sid, draft.upstream_key)
         previous_asset = self._previous_current_asset(state, cid)
         if self.metadata_only:
+            previous_asset = previous_asset or self._previous_duplicate(state, cid)
             if previous_asset is not None:
                 state.candidates[cid] = self._previous_candidate(state, cid) or candidate_record(
                     sid, draft, "downloaded", asset_id=previous_asset["id"]
@@ -1411,6 +1416,7 @@ class Runner:
             source_reported=draft.source_reported,
         )
         failed.candidate_extra = draft.candidate_extra
+        previous_asset = previous_asset or self._previous_duplicate(state, cid)
         if previous_asset is not None:
             # Archived bytes are never dropped: the previous candidate record stays exactly as it was (a changed seed
             # role or title applies with the next successful refresh) and the failure is reported on the snapshot. A
@@ -1444,6 +1450,7 @@ class Runner:
         sid = state.source_id
         cid = schema.candidate_id(sid, draft.upstream_key)
         LOG.warning("%s: download held: %s", cid, reason)
+        previous_asset = previous_asset or self._previous_duplicate(state, cid)
         if previous_asset is not None:
             state.candidates[cid] = self._previous_candidate(state, cid) or candidate_record(
                 sid, draft, "downloaded", asset_id=previous_asset["id"]
@@ -1479,6 +1486,15 @@ class Runner:
         if candidate and candidate["disposition"] == "downloaded":
             asset = state.assets.get(candidate.get("asset_id"))
             return asset if asset is not None and asset["candidate_id"] == cid else None
+        return None
+
+    def _previous_duplicate(self, state: SourceState, cid: str) -> dict | None:
+        """Another candidate's archived asset whose bytes the previous snapshot names for ``cid`` (duplicate_bytes), if
+        it still exists here: a run that cannot observe the bytes anew keeps that candidate like an archived one."""
+        candidate = self._previous_candidate(state, cid)
+        if candidate and candidate["disposition"] == "duplicate_bytes":
+            asset = state.assets.get(candidate.get("asset_id"))
+            return asset if asset is not None and asset["candidate_id"] != cid else None
         return None
 
     def _reusable(self, asset: Mapping[str, Any], draft: model.Draft) -> bool:
