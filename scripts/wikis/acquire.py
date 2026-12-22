@@ -43,7 +43,7 @@ from urllib.parse import urlsplit
 
 from lib import manifest, media, net, paths, schema
 
-from . import classify, config, discover, variants
+from . import classify, config, discover, songindex, variants
 from .workdir import (
     Journal,
     LockHeld,  # noqa: F401 (re-exported)
@@ -283,6 +283,36 @@ class State:
 
     def asset_with_sha(self, source_id: str, sha256: str) -> dict | None:
         return self.assets.get(schema.asset_id(source_id, sha256))
+
+    def follow_index(self, index: songindex.SongIndex) -> None:
+        """Keep the removed and superseded records, which :func:`resolve` never refreshes, valid beside a rebuilt song
+        ``index`` and the refreshed current records. Only for a complete discovery: a partial index lacks songs.
+
+        - One file, one kind: a record whose bytes the other wiki's current record now files under another kind takes
+          what that record says about them (``CONTENT_FIELDS``), and its history note says so.
+        - ``song_ids`` are looked up again by the record's own ``song_titles``, as for a current record. A title that
+          the index holds only in another letter case (a retitled song) gets that spelling beside it. A title that
+          left the index gives no ID but stays with its status and evidence, so the link returns with the song."""
+        old = {key for key, asset in self.assets.items() if asset.get("upstream_status") in ("removed", "superseded")}
+        current = {asset["sha256"]: asset for key, asset in self.assets.items() if key not in old}
+        for key in old:
+            asset = self.assets[key]
+            twin = current.get(asset["sha256"])
+            if twin is not None and twin["kind"] != asset["kind"]:
+                entry = f"filed as {asset['kind']} until the current record of the same bytes ({twin['id']}) changed"
+                notes = _replace_history(asset.get("notes"), _add_history(history(asset), entry))
+                asset = {name: value for name, value in asset.items() if name not in CONTENT_FIELDS}
+                asset.update({name: twin[name] for name in CONTENT_FIELDS if name in twin}, notes=notes)
+                asset["rights"] = dict(twin["rights"], url=asset["page_url"])
+            titles, ids = [], []
+            for title in asset["song_titles"]:
+                song = index.lookup(title) or index.recased(title)
+                titles.append(title)
+                if song is not None:
+                    ids.append(song.id)
+                    if title not in song.titles:
+                        titles.append(song.title)
+            self.assets[key] = dict(asset, song_titles=list(dict.fromkeys(titles)), song_ids=list(dict.fromkeys(ids)))
 
     def manifest(self) -> dict:
         data = {
@@ -737,6 +767,10 @@ DESCRIPTIVE_FIELDS = (
     "game_associations",
     "notes",
     "transformed",
+)
+# Of these, the ones that say what the bytes are (the same for both wikis' records of one file, but for rights.url).
+CONTENT_FIELDS = tuple(
+    name for name in DESCRIPTIVE_FIELDS if name not in ("page_url", "quality", "notes", "transformed")
 )
 
 

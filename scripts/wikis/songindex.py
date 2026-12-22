@@ -74,6 +74,11 @@ class SongIndex:
     def lookup(self, title: str | None) -> SongEntry | None:
         return self.by_title.get(title) if title else None
 
+    def recased(self, title: str) -> SongEntry | None:
+        """The one song with a spelling that differs from ``title`` only in letter case, if exactly one has."""
+        found = [entry for entry in self.entries.values() if title.casefold() in map(str.casefold, entry.titles)]
+        return found[0] if len(found) == 1 else None
+
     def to_json(self, *, as_of: str, generated_from: list[str], artwork: Mapping[str, list[str]] | None = None) -> dict:
         songs = []
         for entry in self.entries.values():
