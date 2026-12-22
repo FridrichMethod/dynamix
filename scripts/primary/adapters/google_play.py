@@ -1,6 +1,6 @@
 """Google Play listing screenshots (``play.google.com/store/apps/details?id=...``).
 
-The listing's ``<img data-screenshot-index=...>`` elements (alt text is localized) carry ``play-lh.googleusercontent.com``
+The listing's ``data-screenshot-index`` images (alt text is localized) carry ``play-lh.googleusercontent.com``
 URLs with a size suffix (``=w526-h296``, srcset ``=w1052-h592``). The suffix is a resize request, not the image's
 size, and may even disagree with the decoded result (e.g. 1052x591 for ``-h592``); the base URL with ``=s0`` asks for the
 stored image at its native size. Width and height always come from decoding the saved bytes; ``source_reported``
@@ -46,8 +46,9 @@ def screenshots(html: str, page_url: str) -> list[dict]:
     """Unique screenshots in page order: {token, base, srcs[]} (first index wins)."""
     document = base.soup(html)
     found: dict[str, dict] = {}
-    # ``data-screenshot-index`` marks the gallery in every locale (the alt text is localized).
-    images = document.find_all("img", attrs={"data-screenshot-index": True}) or document.find_all(
+    # ``data-screenshot-index`` marks the gallery in every locale (the alt text is localized), on the image itself or on
+    # the button around it.
+    images = document.select("img[data-screenshot-index], [data-screenshot-index] img") or document.find_all(
         "img", attrs={"alt": "Screenshot image"}
     )
     for image in images:

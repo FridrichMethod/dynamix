@@ -429,6 +429,21 @@ class GooglePlayTests(OfficialTestCase):
             ],
         )
 
+    def test_a_marker_on_the_button_around_the_image_is_read(self):
+        lh = "https://play-lh.googleusercontent.com/"
+        page = (
+            "<html><body>"
+            f'<button data-screenshot-index="0"><img alt="Screenshot 1 of 2" src="{lh}AAA=w526-h296"></button>'
+            f'<button data-screenshot-index="1"><img alt="Screenshot 2 of 2" src="{lh}BBB=w526-h296" '
+            f'srcset="{lh}BBB=w1052-h592 2x"></button>'
+            f'<img alt="A reviewer" src="{lh}CCC=s64">'
+            "</body></html>"
+        )
+        self.assertEqual(
+            [(shot["token"], shot["srcs"]) for shot in google_play.screenshots(page, self.EN)],
+            [("AAA", [f"{lh}AAA=w526-h296"]), ("BBB", [f"{lh}BBB=w526-h296", f"{lh}BBB=w1052-h592"])],
+        )
+
     def test_an_unread_listing_keeps_its_earlier_candidates(self):
         """The excluded icon was listed on the English page: while that page shows no screenshots (and the Japanese
         one is unreadable) the icon stays in the snapshot and the archived screenshots stay current."""
