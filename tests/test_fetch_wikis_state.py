@@ -418,12 +418,34 @@ class EarlierRecordTests(WikiRun):
             self.assertEqual(removed["rights"]["creator"], "HAT")
             self.assertTrue(
                 removed["notes"].endswith(
-                    "Upstream history: filed as promotional until the current record of the same bytes "
-                    f"({current['id']}) changed."
+                    "Upstream history: filed as promotional until it took the kind of "
+                    f"{current['id']} (the same bytes)."
                 )
             )
             build_catalog.check_titles(assets.values())
             build_catalog._group_by_sha(list(assets.values()))
+
+    def test_file_deleted_after_a_run_of_one_wiki_reclassified_it(self) -> None:
+        """A ``--source`` run re-classifies one wiki's record only. When both wikis then drop the file, no current
+        record is left to follow, so Miraheze's record (the primary one of an entry) decides the kind."""
+        for wiki, letter in (("fandom", "A"), ("miraheze", "B")):
+            with self.subTest(wiki=wiki):
+                name = f"SameSize{letter}.png"
+                self.refresh()
+                ids = [self.asset(key, f"File:{name}")["id"] for key in ("miraheze", "fandom")]
+                self.edit("Twin Song", f'{name}|Used Background "{letter}"', f"{name}|Used Character")
+                assets = self.refresh("--source", wiki)
+                kinds = {"miraheze": "background", "fandom": "background", wiki: "character"}
+                self.assertEqual([assets[item]["kind"] for item in ids], [kinds["miraheze"], kinds["fandom"]])
+                self.remove(name)
+                for _ in range(2):
+                    assets = self.refresh()
+                    primary, other = (assets[item] for item in ids)
+                    self.assertEqual({primary["upstream_status"], other["upstream_status"]}, {"removed"})
+                    self.assertEqual((primary["kind"], other["kind"]), (kinds["miraheze"],) * 2)
+                    self.assertNotIn("filed as", primary.get("notes", ""))
+                    self.assertIn(f"filed as {kinds['fandom']} until it took the kind of {ids[0]}", other["notes"])
+                    build_catalog._group_by_sha(list(assets.values()))
 
 
 class SourceNoteTests(WikiRun):

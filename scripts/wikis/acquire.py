@@ -288,18 +288,20 @@ class State:
         """Keep the removed and superseded records, which :func:`resolve` never refreshes, valid beside a rebuilt song
         ``index`` and the refreshed current records. Only for a complete discovery: a partial index lacks songs.
 
-        - One file, one kind: a record whose bytes the other wiki's current record now files under another kind takes
-          what that record says about them (``CONTENT_FIELDS``), and its history note says so.
+        - One file, one kind: a record whose bytes the other wiki's record files under another kind takes what that
+          record says about them (``CONTENT_FIELDS``), and its history note says so. The current record decides; when
+          neither is current (a ``--source`` or incomplete run re-classified only one), Miraheze's does.
         - ``song_ids`` are looked up again by the record's own ``song_titles``, as for a current record. A title that
           the index holds only in another letter case (a retitled song) gets that spelling beside it. A title that
           left the index gives no ID but stays with its status and evidence, so the link returns with the song."""
         old = {key for key, asset in self.assets.items() if asset.get("upstream_status") in ("removed", "superseded")}
-        current = {asset["sha256"]: asset for key, asset in self.assets.items() if key not in old}
+        ranked = sorted(self.assets.values(), key=lambda asset: (asset["id"] not in old, asset["source_id"]))
+        deciding = {asset["sha256"]: asset for asset in ranked}
         for key in old:
             asset = self.assets[key]
-            twin = current.get(asset["sha256"])
-            if twin is not None and twin["kind"] != asset["kind"]:
-                entry = f"filed as {asset['kind']} until the current record of the same bytes ({twin['id']}) changed"
+            twin = deciding[asset["sha256"]]
+            if twin["kind"] != asset["kind"]:
+                entry = f"filed as {asset['kind']} until it took the kind of {twin['id']} (the same bytes)"
                 notes = _replace_history(asset.get("notes"), _add_history(history(asset), entry))
                 asset = {name: value for name, value in asset.items() if name not in CONTENT_FIELDS}
                 asset.update({name: twin[name] for name in CONTENT_FIELDS if name in twin}, notes=notes)
