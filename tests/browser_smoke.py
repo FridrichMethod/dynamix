@@ -1759,6 +1759,7 @@ def check_without_javascript(smoke, base):
     smoke.goto(page, urljoin(base, "index.html"))
     assert page.evaluate("getComputedStyle(document.querySelector('.dynamix-view')).opacity") == "1"
     assert page.locator(".intro").is_visible() and not page.locator(".next").is_visible()
+    assert page.locator(".bt:visible").count() == 0  # transparent until the load handler runs, but still clickable
     smoke.monitor.leave(page)
     page.locator('.asset-caption a[href="archive.html"]').click()
     page.wait_for_url(urljoin(base, "archive.html"))

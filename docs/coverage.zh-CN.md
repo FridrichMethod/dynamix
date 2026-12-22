@@ -189,9 +189,9 @@
 | `previews` | 57,060,430 字节（57.1 MB） |
 | `catalog_json` | 40,165,499 字节（40.2 MB） |
 | `catalog_script` | 29,326,886 字节（29.3 MB） |
-| `index_html` | 534,804 字节（0.5 MB） |
+| `index_html` | 534,809 字节（0.5 MB） |
 | `coverage_json` | 532,972 字节（0.5 MB） |
-| `staged_site_estimate` | 929,556,661 字节（929.6 MB） |
+| `staged_site_estimate` | 929,556,666 字节（929.6 MB） |
 | `pages_budget` | 950,000,000 字节（950.0 MB） |
 | `within_pages_budget` | 是 |
 
