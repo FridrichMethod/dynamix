@@ -350,8 +350,8 @@ def page_evidence(
 ) -> list[tuple[str, Evidence]]:
     """``(file title, Evidence)`` for every file reference on an article page. ``song_titles`` (see
     :func:`original_song_titles`) lets a cover-art caption that quotes another original-game song's title name that
-    song instead of the host page's. ``redirects`` (title of a file redirect -> the file) resolves an ``Imgsuffix``
-    that keeps the old name of a renamed cover."""
+    song instead of the host page's. ``redirects`` (title of a file redirect -> the file) resolves a reference that
+    keeps the old name of a renamed file; the evidence then quotes that name."""
     content = (page.get("revision") or {}).get("content") or ""
     found_regions = wikitext.regions(content)
     found_headings = wikitext.headings(content)
@@ -360,7 +360,7 @@ def page_evidence(
     for ref in wikitext.file_refs(content):
         file_title = "File:" + ref.name
         is_imgsuffix = ref.context == "template" and ref.template in SONG_TEMPLATES and ref.param == "Imgsuffix"
-        if is_imgsuffix and redirects:
+        if redirects:
             file_title = redirects.get(file_title, file_title)
         if file_title not in files:
             continue  # broken file link or a title another wiki has; usage lists cover real embeddings
@@ -378,6 +378,9 @@ def page_evidence(
             where.append(f"caption {ref.caption[:120]!r}")
         if ref.link:
             where.append(f"link={ref.link[:120]}")
+        redirected = ", a file redirect to this file" if file_title != "File:" + ref.name else ""
+        if redirected:
+            where.append(f"named {ref.raw[:120]}{redirected}")
         detail = ", ".join(where)
         role, strength, song, song_page, context = None, 0, None, None, ref.context
         other_games: tuple[str, ...] = ()
@@ -387,9 +390,7 @@ def page_evidence(
             role, strength, game = "song_art", 3, SONG_TEMPLATES[ref.template]
             song, song_page = (record.title if record else info.title), info.title
             context = f"Template:{ref.template}|Imgsuffix"
-            detail = f"Imgsuffix = {ref.raw[:120]}"
-            if file_title != "File:" + ref.name:
-                detail += ", a file redirect to this file"
+            detail = f"Imgsuffix = {ref.raw[:120]}{redirected}"
         elif ref.context == "template":
             context = f"Template:{ref.template}|{ref.param}"
             if config.SITE_UI_TEMPLATE_RE.match(f"Template:{ref.template}"):
