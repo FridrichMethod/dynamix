@@ -138,15 +138,22 @@ class WikitextTests(unittest.TestCase):
         self.assertEqual(wikitext.section_path(heads, refs[0].offset), ["Trivia"])
 
     def test_gallery_captions_are_not_link_options(self) -> None:
-        """DX2-05: a gallery line knows only alt=, link=, class=, lang= and page=; every other part is caption text
-        (the last one wins), including words that are options of a [[File:]] link."""
+        """DX2-05: a gallery line knows only alt=, link=, class=, lang=, page= and Fandom's linktext=; every other
+        part is caption text (the last one wins), including words that are options of a [[File:]] link."""
         text = (
             "<gallery>\nX.png|Left\nY.png|200px\nZ.png|alt=Alt text|link=Cosmic Pulse|thumb\n"
-            "W.png|page=2|Cover art\n</gallery>"
+            "W.png|page=2|Cover art\n"
+            "V.png|Summer Event 2020|linktext=Festival obtainable!|link=https://x.test/1\n</gallery>"
         )
         self.assertEqual(
             [(ref.caption, ref.link) for ref in wikitext.file_refs(text)],
-            [("Left", None), ("200px", None), ("thumb", "Cosmic Pulse"), ("Cover art", None)],
+            [
+                ("Left", None),
+                ("200px", None),
+                ("thumb", "Cosmic Pulse"),
+                ("Cover art", None),
+                ("Summer Event 2020", "https://x.test/1"),
+            ],
         )
         [link] = wikitext.file_refs("[[File:X.png|Left]] [[File:Y.png|200px|thumb|first|last]]")[:1]
         self.assertEqual(link.caption, "")  # in a link these are options
