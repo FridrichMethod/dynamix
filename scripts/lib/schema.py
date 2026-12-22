@@ -207,7 +207,7 @@ def normalize_mime(mime: str | None) -> str | None:
 
 
 def tier_for(kind: str, fmt: str) -> str:
-    """Storage tier: ``archive`` for reference/gameplay screenshots and any PDF, otherwise ``site``."""
+    """Storage tier: ``archive`` for the kinds in :data:`ARCHIVE_KINDS` and any PDF, otherwise ``site``."""
     if kind not in KINDS:
         raise ValueError(f"unknown kind: {kind!r}")
     if fmt not in FORMATS:
@@ -1041,7 +1041,8 @@ def _reconcile_asset(
     MediaWiki keeps the ``File:`` title (hence the candidate ID) across re-uploads, so earlier revisions share the
     candidate of the current one: they stay archived with ``upstream_status`` ``superseded`` (``superseded_by`` chain
     ending at the asset the candidate now names, or no successor when the new revision is not archived) or
-    ``removed``.
+    ``removed``. A chain may also end at another candidate's record (the candidate served those bytes in between) or
+    at a ``removed`` one (its file was gone in between): both runs were valid, and the candidate has changed since.
     """
     label = _label("asset", asset)
     upstream = asset.get("upstream_status")
@@ -1064,8 +1065,10 @@ def _reconcile_asset(
         end = _supersession_end(asset, assets)
         if end["id"] == target and end is not asset:
             return
-        if end.get("upstream_status") == "superseded" and disposition not in ("downloaded", "duplicate_bytes"):
-            return  # the newest archived revision is superseded by one that was not archived (failed/blocked/...)
+        if end["candidate_id"] != asset["candidate_id"] or end.get("upstream_status") == "removed":
+            return  # the candidate then served another candidate's bytes, or its file was gone; it changed since
+        if end.get("upstream_status") == "superseded" and disposition != "downloaded" and target != end["id"]:
+            return  # the newest revision was not archived (failed/blocked/...) or is another candidate's record
         _fail(
             label,
             "superseded_by",

@@ -85,8 +85,17 @@ def _redact_pairs(text: str, separator: str, keys: frozenset[str]) -> str:
     return separator.join(pieces)
 
 
+def _redact_pairs_in_text(text: str, keys: frozenset[str]) -> str:
+    return _PAIR_IN_TEXT.sub(
+        lambda match: f"{match.group(1)}={REDACTED}" if unquote(match.group(1)).lower() in keys else match.group(0),
+        text,
+    )
+
+
 def redact_url(url: str, *, strict: bool = True) -> str:
-    """``url`` without userinfo and with credential query/fragment values replaced; unchanged when already clean.
+    """``url`` without userinfo and with credential query/fragment values replaced, and every other credential
+    ``name=value`` pair :func:`redact_text` finds (after ``;``, in a fragment route, in the path); unchanged when
+    already clean.
 
     ``strict=True`` (logs, messages) uses :data:`SENSITIVE_QUERY_KEYS`; ``strict=False`` (stored provenance URLs,
     Failure ``url``) uses the narrower :data:`CREDENTIAL_QUERY_KEYS`.
@@ -102,13 +111,13 @@ def redact_url(url: str, *, strict: bool = True) -> str:
     query = _redact_pairs(parts.query, "&", keys)
     fragment = _redact_pairs(parts.fragment, "&", keys)
     if (netloc, query, fragment) == (parts.netloc, parts.query, parts.fragment):
-        return url
+        return _redact_pairs_in_text(url, keys)
     rebuilt = f"{parts.scheme}://{netloc}{parts.path}" if parts.scheme else f"{netloc}{parts.path}"
     if parts.query or "?" in url:
         rebuilt += "?" + query
     if parts.fragment or "#" in url:
         rebuilt += "#" + fragment
-    return rebuilt
+    return _redact_pairs_in_text(rebuilt, keys)
 
 
 def redact_text(text: str, *, strict: bool = True) -> str:
@@ -116,10 +125,7 @@ def redact_text(text: str, *, strict: bool = True) -> str:
     replaced, and Authorization/Cookie/Set-Cookie header values and bearer tokens removed."""
     keys = _keys(strict)
     text = _URL_IN_TEXT.sub(lambda match: redact_url(match.group(0), strict=strict), str(text))
-    text = _PAIR_IN_TEXT.sub(
-        lambda match: f"{match.group(1)}={REDACTED}" if unquote(match.group(1)).lower() in keys else match.group(0),
-        text,
-    )
+    text = _redact_pairs_in_text(text, keys)
     text = _HEADER_SECRET.sub(lambda match: f"{match.group(1)}{match.group(2)}{REDACTED}", text)
     return _BEARER.sub(lambda match: f"{match.group(1)} {REDACTED}", text)
 
@@ -264,7 +270,7 @@ def date(value: Any) -> str | None:
 
 
 def http_url(value: Any) -> str | None:
-    """A stored URL: :func:`url_problem` plus no credential query parameters (:data:`CREDENTIAL_QUERY_KEYS`)."""
+    """A stored URL: :func:`url_problem` plus no credential parameters (:data:`CREDENTIAL_QUERY_KEYS`)."""
     problem = url_problem(value)
     if problem:
         return problem

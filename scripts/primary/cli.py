@@ -2,8 +2,9 @@
 
 Every acquisition holds the family lock on ``<root>/assets/public/<family>`` (``--lock`` adds a second lock, it never
 replaces this one), so two writers of the same manifest cannot run at once. Exit status: 0 done; 1 ``--verify`` errors,
-a source that stopped on an unexpected error, or candidates left ``failed`` or ``blocked`` (incomplete acquisition, as
-``fetch_wikis.py`` reports failed/blocked downloads); 2 invalid option combination; 3 a lock is held; 130 interrupted.
+a source that stopped on an unexpected error, a list that could not be read completely, or candidates left ``failed`` or
+``blocked`` (incomplete acquisition, as ``fetch_wikis.py`` reports failed/blocked downloads); 2 invalid option
+combination; 3 a lock is held; 130 interrupted.
 """
 
 from __future__ import annotations
@@ -194,6 +195,12 @@ def main(family: str, argv: Sequence[str] | None = None) -> int:
     code = verify(root, family, [seed["id"] for seed in seeds])
     for source_id, problem in sorted(acquisition.source_errors.items()):
         print(f"fetch_{family}.py: {source_id} stopped early ({problem}); recorded in its snapshot", file=sys.stderr)
+    for source_id, messages in sorted(acquisition.read_errors.items()):
+        print(
+            f"fetch_{family}.py: {source_id} reported {len(messages)} read error(s): {messages[0]}"
+            f"{'; ...' if len(messages) > 1 else ''}; acquisition incomplete",
+            file=sys.stderr,
+        )
     unfinished = unfinished_counts(counts)
     for source_id, left in sorted(unfinished.items()):
         print(
@@ -202,7 +209,7 @@ def main(family: str, argv: Sequence[str] | None = None) -> int:
             + " candidate(s); acquisition incomplete",
             file=sys.stderr,
         )
-    return code or (1 if acquisition.source_errors or unfinished else 0)
+    return code or (1 if acquisition.source_errors or acquisition.read_errors or unfinished else 0)
 
 
 def unfinished_counts(counts: dict[str, dict[str, int]]) -> dict[str, dict[str, int]]:

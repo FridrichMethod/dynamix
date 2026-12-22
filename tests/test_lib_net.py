@@ -191,6 +191,16 @@ class SuccessTests(NetTestCase):
         data, final_url = self.client().get_json(self.url("/old"))
         self.assertEqual((data, urlsplit(final_url).path), ([1], "/new"))
 
+    def test_redirect_body_is_left_unread(self):
+        """requests reads the body of any redirect it can follow, also with allow_redirects=False, outside the size cap
+        and the overall deadline; the client discards it unread."""
+        self.script.add("/old", {"status": 302, "headers": {"Location": "/new"}, "body": b"moved"})
+        self.script.add("/new", {"status": 200, "body": b"page"})
+        unread = mock.patch.object(net.requests.Response, "iter_content", side_effect=AssertionError("body read"))
+        with unread:  # requests' own reader; the client reads bodies through raw.read1
+            text, final_url, _ = self.client().get_text(self.url("/old"))
+        self.assertEqual((text, urlsplit(final_url).path), ("page", "/new"))
+
     def test_download_writes_hidden_temp_file_only(self):
         payload = bytes(range(256)) * 40
         self.script.add(
@@ -349,6 +359,20 @@ class BoundaryTests(NetTestCase):
             self.client().get_json(self.url("/a"))
         self.assertIn("evil.invalid", caught.exception.message)
         self.assertEqual(self.script.hits, {"/a": 1})
+
+    def test_unparseable_redirect_location_is_a_fetch_error(self):
+        for location in ("http://[bad/", "//["):
+            self.script.add("/a", {"status": 302, "headers": {"Location": location}})
+            with self.subTest(location=location):
+                with self.assertRaises(net.HostNotAllowedError) as caught:
+                    self.client().get_text(self.url("/a"))
+                self.assertEqual(caught.exception.message, "unparseable redirect Location")
+                self.assertEqual(caught.exception.url, self.url("/a"))
+
+    def test_latin_1_redirect_location_is_followed(self):
+        self.script.add("/a", {"status": 302, "headers": {"Location": "/caf\u00e9"}})  # http.server sends Latin-1
+        self.script.add("/caf%C3%A9", {"status": 200, "body": b"page"})
+        self.assertEqual(self.client().get_text(self.url("/a"))[0], "page")
 
     def test_redirect_to_private_address_is_rejected(self):
         self.script.add("/a", {"status": 301, "headers": {"Location": "http://10.0.0.1/x"}})

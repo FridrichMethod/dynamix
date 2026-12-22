@@ -13,8 +13,8 @@ Robustness rules (07 §Integrity):
   documented to refuse single items (YouTube oEmbed, until 3 in a row) and for a download URL the fetcher derived that
   has URLs the source lists: that one falls back to them like a 404 (09, archived fallback renditions).
 * Archived bytes are never dropped. A transient failure while refreshing a candidate that already has an archived file
-  keeps the previous record and logs a discovery error; new bytes for the same candidate supersede the old record
-  (``upstream_status: superseded``) instead of replacing it.
+  (for ``duplicate_bytes``, the one another candidate holds) keeps the previous record and logs a discovery error; new
+  bytes for the same candidate supersede the old record (``upstream_status: superseded``) instead of replacing it.
 * ``--metadata-only`` never downloads and never changes archived records; not-yet-archived candidates are ``pending``.
 
 Carry-over (:meth:`Runner._carry_over`) of a previous candidate that this run's discovery did not list again:
@@ -681,6 +681,7 @@ class SourceState:
     errors: list[dict] = field(default_factory=list)
     pending_ids: set[str] = field(default_factory=set)
     keep_previous: bool = False  # discovery failed: every previous candidate is carried over unchanged
+    persisted: bool = False  # this run has written the source's snapshot and records
     # candidate ID -> upstream key of the candidate whose record holds its bytes (seed rule ``archive_under``)
     yields: dict[str, str] = field(default_factory=dict)
     # Archived files that no record names any more (a record moved to another path, a withdrawn record): deleted only
@@ -722,6 +723,7 @@ class Runner:
         self.downloads = 0
         self.interrupt_after = interrupt_after  # tests: raise KeyboardInterrupt after N downloads
         self.source_errors: dict[str, str] = {}  # source ID -> unexpected error that ended its run early
+        self.read_errors: dict[str, list[str]] = {}  # source ID -> adapter errors of a run that left a list open
         self._md5_index: dict[str, str] | None = None  # MD5 -> asset ID of this family's archived files (lazy)
         self._songs = song_lookup(load_song_index(self.root))  # title/alias -> song IDs of the reconciled index
         self._wiki_credits = wiki_credit_fields(self.root)  # (wiki page, role, name) -> Template:Song field, quote
@@ -782,6 +784,11 @@ class Runner:
                 keep_previous=crashed,
             )
             state.errors = list(discovery.errors)
+            # A list that could not be read completely has no candidate that could be failed or blocked. Later errors
+            # of the run (a kept refresh, a held download) concern single candidates, and an adapter that sets the
+            # status itself (an availability probe) reports a failed read as its result: neither counts here.
+            if discovery.errors and not discovery.complete and discovery.status is None and not crashed:
+                self.read_errors[source_id] = [entry["message"] for entry in discovery.errors]
             if crashed and not state.assets:
                 discovery.status = "temporarily_unavailable"
             try:
@@ -797,7 +804,8 @@ class Runner:
         return counts
 
     def _abort_source(self, state: SourceState, error: Exception) -> None:
-        """Record an unexpected resolution error on the source (open continuation) and persist when still valid."""
+        """Record an unexpected resolution error on the source (open continuation) and persist when still valid. Before
+        the run's first write the candidates are only partly filled, so the previous state is restored first."""
         state.errors.append(
             model.discovery_error(
                 "discover", stored_url(state.seed["url"]), f"source run aborted: {type(error).__name__}: {error}"
@@ -805,6 +813,12 @@ class Runner:
         )
         state.discovery.continuation["run"] = f"error:{type(error).__name__}"
         try:
+            if not state.persisted and state.previous:
+                state.assets = {a["id"]: a for a in self.manifest["assets"] if a["source_id"] == state.source_id}
+                for partial in (state.candidates, state.failures, state.pending_ids, state.obsolete_paths):
+                    partial.clear()
+                state.keep_previous = True
+                self._carry_over(state, set())
             self._persist(state)
         except Exception:  # the in-memory state is not valid: the files keep the last persisted state
             LOG.exception("%s: could not record the aborted run; the previous snapshot stays", state.source_id)
@@ -835,7 +849,9 @@ class Runner:
             if draft.meta and self._wiki_credits:
                 fill_cited_credits(draft.meta, self._wiki_credits)
         keys = [draft.upstream_key for draft in drafts]
-        for draft in drafts:  # first pass: everything not needing a download, and placeholders
+        # First pass: everything not needing a download, and placeholders. Withdrawals come first, so that no candidate
+        # is kept as a duplicate of a withdrawn record.
+        for draft in sorted(drafts, key=lambda draft: not draft.withdraw_archived):
             cid = schema.candidate_id(state.source_id, draft.upstream_key)
             if draft.action == "download":
                 previous_asset = self._previous_current_asset(state, cid)
@@ -959,8 +975,11 @@ class Runner:
         key, e.g. a renamed page link, or a candidate now serves another candidate's earlier revision) either restores
         the record (still named by its own candidate: ``current`` again, noting the other listing) or adopts it: the
         record becomes the candidate's current asset (same asset ID and file, ``upstream_status: current``) with a note
-        naming the candidate it was first archived for, and the candidate is ``downloaded``. Returns whether the snapshot
-        must be written again: a record changed, or a review error was recorded for a record that ends another
+        naming the candidate it was first archived for, and the candidate is ``downloaded``.
+
+        One file has one kind within a source: a duplicate that keeps its earlier role because this run did not observe
+        it anew (no draft of this run gave it that role) takes the kind its record has now. Returns whether the snapshot
+        must be written again: a record or a role changed, or a review error was recorded for a record that ends another
         candidate's supersession chain (kept ``duplicate_bytes``)."""
         changed = False
         for cid in sorted(state.candidates):
@@ -1022,6 +1041,16 @@ class Runner:
                 owner.get("upstream_status"),
             )
             changed = True
+        for cid, candidate in state.candidates.items():  # after the adoptions, which may change a record's kind
+            draft, owner = drafts.get(cid), state.assets.get(candidate.get("asset_id") or "")
+            if (
+                candidate["disposition"] == "duplicate_bytes"
+                and owner is not None
+                and candidate["role"] != owner["kind"]
+                and (draft is None or candidate["role"] != draft.role)  # else the seed rules disagree: --verify says so
+            ):
+                state.candidates[cid] = {**candidate, "role": owner["kind"]}
+                changed = True
         return changed
 
     def _link_pixel_twins(self, state: SourceState) -> bool:
@@ -1072,6 +1101,8 @@ class Runner:
                     **draft.candidate_extra,
                     "notes": " ".join(filter(None, [draft.candidate_extra.get("notes"), earlier.group(0)])),
                 }
+        if draft.error is not None:  # a failed read, no decision about the candidate
+            previous_asset = previous_asset or self._previous_duplicate(state, cid)
         if previous_asset is not None:
             # Archived bytes are never dropped by a refresh: a transient error, a missing evidence quote or a changed
             # classification keeps the archived record and is reported for review instead (``--verify`` fails on an
@@ -1101,6 +1132,7 @@ class Runner:
         cid = schema.candidate_id(sid, draft.upstream_key)
         previous_asset = self._previous_current_asset(state, cid)
         if self.metadata_only:
+            previous_asset = previous_asset or self._previous_duplicate(state, cid)
             if previous_asset is not None:
                 state.candidates[cid] = self._previous_candidate(state, cid) or candidate_record(
                     sid, draft, "downloaded", asset_id=previous_asset["id"]
@@ -1403,10 +1435,12 @@ class Runner:
             source_reported=draft.source_reported,
         )
         failed.candidate_extra = draft.candidate_extra
+        previous_asset = previous_asset or self._previous_duplicate(state, cid)
         if previous_asset is not None:
             # Archived bytes are never dropped: the previous candidate record stays exactly as it was (a changed seed
-            # role or title applies with the next successful refresh) and the failure is reported on the snapshot. A
-            # damaged archived file is named, so --verify's file error has its cause next to it.
+            # role or title applies with the next successful refresh, a duplicate's role follows its record) and the
+            # failure is reported on the snapshot. A damaged archived file is named, so --verify's file error has its
+            # cause next to it.
             state.candidates[cid] = self._previous_candidate(state, cid) or candidate_record(
                 sid, draft, "downloaded", asset_id=previous_asset["id"]
             )
@@ -1418,6 +1452,7 @@ class Runner:
                     f"; the archived file {previous_asset['path']} does not verify ({problem}) and could not be "
                     "repaired"
                 )
+            LOG.warning("%s", message)
             state.errors.append(
                 model.discovery_error(
                     "verify" if problem else phase, stored_url(draft.file_url), model.clip(message, 600)
@@ -1436,6 +1471,7 @@ class Runner:
         sid = state.source_id
         cid = schema.candidate_id(sid, draft.upstream_key)
         LOG.warning("%s: download held: %s", cid, reason)
+        previous_asset = previous_asset or self._previous_duplicate(state, cid)
         if previous_asset is not None:
             state.candidates[cid] = self._previous_candidate(state, cid) or candidate_record(
                 sid, draft, "downloaded", asset_id=previous_asset["id"]
@@ -1465,10 +1501,21 @@ class Runner:
         return next((c for c in state.previous["candidates"] if c["id"] == cid), None)
 
     def _previous_current_asset(self, state: SourceState, cid: str) -> dict | None:
-        """The archived asset the previous snapshot names for ``cid`` (downloaded), if it still exists here."""
+        """The archived asset the previous snapshot names for ``cid`` (downloaded), if it still exists here and is still
+        this candidate's (:meth:`_take_over` hands a record to another one)."""
         candidate = self._previous_candidate(state, cid)
         if candidate and candidate["disposition"] == "downloaded":
-            return state.assets.get(candidate.get("asset_id"))
+            asset = state.assets.get(candidate.get("asset_id"))
+            return asset if asset is not None and asset["candidate_id"] == cid else None
+        return None
+
+    def _previous_duplicate(self, state: SourceState, cid: str) -> dict | None:
+        """Another candidate's archived asset whose bytes the previous snapshot names for ``cid`` (duplicate_bytes), if
+        it still exists here: a run that cannot observe the bytes anew keeps that candidate like an archived one."""
+        candidate = self._previous_candidate(state, cid)
+        if candidate and candidate["disposition"] == "duplicate_bytes":
+            asset = state.assets.get(candidate.get("asset_id"))
+            return asset if asset is not None and asset["candidate_id"] != cid else None
         return None
 
     def _reusable(self, asset: Mapping[str, Any], draft: model.Draft) -> bool:
@@ -1770,6 +1817,7 @@ class Runner:
         manifest.write_json_atomic(paths.safe_path(self.root, paths.discovery_relpath(sid)), snapshot)
         manifest.write_json_atomic(paths.safe_path(self.root, paths.manifest_relpath(self.family)), updated)
         self.manifest = updated
+        state.persisted = True
         named = {asset["path"] for asset in updated["assets"]}
         for rel in state.obsolete_paths:  # the written manifest no longer names them
             if rel not in named:

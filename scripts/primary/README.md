@@ -87,7 +87,12 @@ python -I scripts/fetch_<family>.py [--metadata-only] [--resume] [--verify] [--r
   `adapter` continuation and the error, the remaining sources run, and the CLI exits 1. The CLI also exits 1 when the
   run leaves candidates `failed` or `blocked` (an incomplete acquisition, as `fetch_wikis.py` reports failed or blocked
   downloads), and lists them per source on stderr. A page or API read that fails
-  keeps its list open (`not-read:<error class>`), so `discovery_complete` is never inferred from an error.
+  keeps its list open (`not-read:<error class>`), so `discovery_complete` is never inferred from an error. An adapter
+  error that leaves a list open (a CDX query, an iTunes lookup, a changed page structure, a timeline) is printed on
+  stderr with the source and makes the CLI exit 1 too, because such a list has no candidate that could be `failed` or
+  `blocked`. A list that is open without an error (a sample, a seed's `unenumerated_lists`), a candidate held
+  `pending`, a refresh that kept the archived file and the failed read of a `page_probe` (its result) do not change the
+  exit status.
 
 ## Seed rules (`model.py`)
 

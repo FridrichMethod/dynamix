@@ -1864,6 +1864,22 @@ class RunnerStateTests(ArchivesTestCase):
     def assets(self):
         return {asset["candidate_id"].rsplit(":", 1)[-1]: asset for asset in self.manifest()["assets"]}
 
+    def refresh(self, routes, rules=None, **options):
+        """One run that no source aborted and that leaves a valid archive."""
+        acquisition = runner.Runner(
+            self.root,
+            "archives",
+            [self.seed(rules=rules)],
+            client_factory=FakeNetwork(routes).factory,
+            now=lambda: FIXED_NOW,
+            sleep=lambda s: None,
+            **options,
+        )
+        acquisition.run()
+        self.assertEqual(acquisition.source_errors, {})
+        self.verify()
+        return self.candidates("archives:press")
+
     def test_a_file_gone_from_a_complete_listing_is_marked_removed(self):
         routes = {
             self.PAGE: self.page("a.png", "b.png"),
@@ -1965,6 +1981,40 @@ class RunnerStateTests(ArchivesTestCase):
             self.assertIn("Carried over from an earlier run: this run's discovery failed.", found[key]["notes"])
         self.assertEqual((self.manifest()["failures"], self.manifest()["assets"]), (failures, assets))
         self.verify()
+
+    def test_an_error_before_the_first_write_keeps_the_previous_state(self):
+        """A draft that fails validation stops the run while the candidate list is only partly filled: the snapshot
+        keeps every previous candidate and names the error, and the next run works again."""
+        rules = [
+            {"match": "^img/b\\.png$", "action": "exclude", "reason": "site_ui: logo"},
+            {"match": "^img/", "role": "promotional", "game": "dynamix"},
+        ]
+        names = ("a.png", "b.png", "c.png", "d.png")
+        routes = {self.PAGE: self.page(*names)}
+        for shade, name in enumerate(names):
+            routes[f"https://press.example.org/img/{name}"] = self.file((shade, 1, 1))
+        before = self.refresh(routes, rules=rules)
+        records = self.manifest()["assets"]
+
+        def untitled(drafts):
+            drafts["img/b.png"].title = ""
+            return drafts
+
+        with self.redrafted(untitled):
+            self.run_family([self.seed(rules=rules)], FakeNetwork(routes))
+        snapshot = manifest.load_discovery(self.root, "archives:press")
+        found = {candidate["upstream_key"]: candidate for candidate in snapshot["candidates"]}
+        self.assertEqual(
+            {key: (c["disposition"], c.get("asset_id")) for key, c in found.items()},
+            {key: (c["disposition"], c.get("asset_id")) for key, c in before.items()},
+        )
+        self.assertEqual(self.manifest()["assets"], records)
+        self.assertFalse(snapshot["discovery_complete"])
+        [error] = snapshot["errors"]
+        self.assertIn("source run aborted: ValueError", error["message"])
+        self.assertIn("title: must be a non-empty string", error["message"])
+        self.verify()
+        self.assertEqual(self.refresh(routes, rules=rules), before)
 
     def test_a_file_two_seed_pages_link_is_held_while_either_page_is_unread(self):
         """A file that two seed pages link is one candidate, the first page's, whose notes name the other page. When
@@ -2256,6 +2306,27 @@ class RunnerStateTests(ArchivesTestCase):
         )
         self.verify()
 
+    def test_archive_under_leaves_the_taken_over_record_alone_when_the_yielding_url_changed(self):
+        """img/b.png takes img/a.png's record over; in the same run a.png's own URL fails, or serves other bytes. The
+        record is b.png's by then: a.png gets a failure, or a record, of its own."""
+        a_url, b_url = "https://press.example.org/img/a.png", "https://press.example.org/img/b.png"
+        failing = {"error": net.HttpError("HTTP 503", url=a_url, http_status=503)}
+        for answer, disposition in ((failing, "failed"), (self.file((8, 8, 8)), "downloaded")):
+            with self.subTest(disposition=disposition), tempfile.TemporaryDirectory() as root:
+                self.root = Path(root)
+                same = self.file((5, 6, 7))
+                routes = {self.PAGE: self.page("a.png", "b.png"), a_url: same, b_url: same}
+                taken = self.refresh(routes)["img/a.png"]["asset_id"]
+                routes[a_url] = answer
+                found = self.refresh(routes, rules=self.TAKE_OVER_RULES)
+                self.assertEqual(
+                    (found["img/b.png"]["asset_id"], found["img/a.png"]["disposition"]), (taken, disposition)
+                )
+                self.assertNotEqual(found["img/a.png"].get("asset_id"), taken)
+                self.assertEqual({asset["upstream_status"] for asset in self.manifest()["assets"]}, {"current"})
+                failed = [failure["candidate_id"] for failure in self.manifest()["failures"]]
+                self.assertEqual(failed, ["archives:press:img/a.png"] if disposition == "failed" else [])
+
     def test_archive_under_clears_the_target_candidates_earlier_failure(self):
         a_url, b_url = "https://press.example.org/img/a.png", "https://press.example.org/img/b.png"
         routes = {
@@ -2338,6 +2409,11 @@ class RunnerStateTests(ArchivesTestCase):
         errors, _, _ = runner.verify_family(self.root, "archives")
         self.assertEqual(len(errors), 1, errors)
         self.assertIn("archives:press:img/b.png: role 'reference' differs from the kind 'promotional'", errors[0])
+        # The rules still disagree when a later run cannot download the duplicate.
+        url = "https://press.example.org/img/b.png"
+        routes[url] = {"error": net.HttpError("HTTP 503", url=url, http_status=503)}
+        self.run_family([self.seed(rules=rules)], FakeNetwork(routes))
+        self.assertEqual(runner.verify_family(self.root, "archives")[0], errors)
 
     def test_bytes_that_revert_supersede_the_newer_record(self):
         url = "https://press.example.org/img/a.png"
@@ -2364,6 +2440,52 @@ class RunnerStateTests(ArchivesTestCase):
         self.assertEqual(self.candidates("archives:press")["img/a.png"]["asset_id"], first)
         self.verify()
 
+    def test_a_candidate_that_served_another_ones_bytes_is_refreshed_again(self):
+        """b.png starts to serve a.png's bytes: it becomes duplicate_bytes and its own record is superseded by a.png's.
+        Every later run still works: nothing changed, a new file upstream, and b.png with other bytes of its own."""
+        a, b, c = (f"https://press.example.org/img/{name}" for name in ("a.png", "b.png", "c.png"))
+        routes = {self.PAGE: self.page("a.png", "b.png"), a: self.file((1, 1, 1)), b: self.file((2, 2, 2))}
+        first = self.refresh(routes)
+        routes[b] = self.file((1, 1, 1))
+        for options in ({}, {}, {"resume": True}, {"metadata_only": True}):
+            with self.subTest(options=options):
+                self.refresh(routes, **options)
+        routes.update({self.PAGE: self.page("a.png", "b.png", "c.png"), c: self.file((3, 3, 3))})
+        found = self.refresh(routes, resume=True)
+        self.assertEqual(
+            (found["img/b.png"]["disposition"], found["img/c.png"]["disposition"]), ("duplicate_bytes", "downloaded")
+        )
+        self.assertEqual(found["img/b.png"]["asset_id"], first["img/a.png"]["asset_id"])
+        routes[b] = self.file((4, 4, 4))
+        found = self.refresh(routes)
+        self.assertEqual(found["img/b.png"]["disposition"], "downloaded")
+        assets = {asset["id"]: asset for asset in self.manifest()["assets"]}
+        earlier = assets[first["img/b.png"]["asset_id"]]
+        self.assertEqual(
+            (earlier["upstream_status"], earlier["superseded_by"]), ("superseded", first["img/a.png"]["asset_id"])
+        )
+        self.assertEqual(assets[found["img/b.png"]["asset_id"]]["upstream_status"], "current")
+
+    def test_a_replaced_file_that_was_gone_is_archived_again(self):
+        """a.png was replaced once, left the complete listing (its newest record is removed) and is listed again, with
+        the same or with other bytes."""
+        a, b = "https://press.example.org/img/a.png", "https://press.example.org/img/b.png"
+        for returned in ((2, 2, 2), (3, 3, 3)):
+            with self.subTest(returned=returned), tempfile.TemporaryDirectory() as root:
+                self.root = Path(root)
+                routes = {self.PAGE: self.page("a.png", "b.png"), a: self.file((1, 1, 1)), b: self.file((9, 9, 9))}
+                self.refresh(routes)
+                routes[a] = self.file((2, 2, 2))
+                self.refresh(routes)
+                routes[self.PAGE] = self.page("b.png")
+                self.assertEqual(list(self.refresh(routes)), ["img/b.png"])
+                routes.update({self.PAGE: self.page("a.png", "b.png"), a: self.file(returned)})
+                for _ in range(2):
+                    found = self.refresh(routes)
+                    self.assertEqual(found["img/a.png"]["disposition"], "downloaded")
+                    status = {asset["id"]: asset["upstream_status"] for asset in self.manifest()["assets"]}
+                    self.assertEqual(status[found["img/a.png"]["asset_id"]], "current")
+
     def test_a_failed_refresh_keeps_the_previous_candidate_record(self):
         url = "https://press.example.org/img/a.png"
         routes = {
@@ -2382,7 +2504,9 @@ class RunnerStateTests(ArchivesTestCase):
             now=lambda: FIXED_NOW,
             sleep=lambda s: None,
         )
-        acquisition.run()
+        with self.assertLogs(runner.LOG, "WARNING") as logged:  # the run reports it, as any other failed download
+            acquisition.run()
+        self.assertIn("refresh of archives:press:img/a.png failed, previous archive kept", "\n".join(logged.output))
         self.assertEqual(acquisition.source_errors, {})
         found = self.candidates("archives:press")
         self.assertEqual(found["img/a.png"], before)  # role change applies with the next successful refresh
@@ -2391,6 +2515,116 @@ class RunnerStateTests(ArchivesTestCase):
         messages = [e["message"] for e in manifest.load_discovery(self.root, "archives:press")["errors"]]
         self.assertTrue(any("refresh of archives:press:img/a.png failed" in m for m in messages), messages)
         self.verify()
+
+    def redrafted(self, change):
+        """Patch the adapter: ``change(drafts)`` alters its drafts, given and returned as ``{upstream key: draft}``."""
+        page_links = runner.ADAPTERS["page_links"]
+        discover = page_links.discover
+
+        def changed(ctx, seed):
+            discovery = discover(ctx, seed)
+            drafts = {draft.upstream_key: draft for draft in discovery.candidates}
+            discovery.candidates = list(change(drafts).values())
+            return discovery
+
+        return mock.patch.object(page_links, "discover", changed)
+
+    def unread(self, name):
+        """A read of the item ``name`` that failed (e.g. a video's oEmbed), as the draft of that item."""
+        error = net.HttpError("HTTP 503", url=self.PAGE, http_status=503)
+        return model.error_draft(name, self.PAGE, name, error, phase="discover")
+
+    def test_a_duplicate_is_kept_like_an_archived_candidate(self):
+        """The bytes of a duplicate_bytes candidate are archived (under another candidate): a --metadata-only run, a
+        failed or held download and a failed read of its page change nothing, as for a downloaded candidate."""
+        a, b = "https://press.example.org/img/a.png", "https://press.example.org/img/b.png"
+        same = self.file((5, 6, 7))
+        routes = {self.PAGE: self.page("a.png", "b.png"), a: same, b: same}
+        before = self.refresh(routes)
+        self.assertEqual(before["img/b.png"]["disposition"], "duplicate_bytes")
+        self.assertEqual(self.refresh(routes, metadata_only=True), before)
+
+        def hold(drafts):
+            drafts["img/b.png"].check_download = lambda result: "awaiting_download: another capture"
+            return drafts
+
+        failing = {**routes, b: {"error": net.HttpError("HTTP 503", url=b, http_status=503)}}
+        for name, served, change, message in (
+            ("download failed", failing, lambda drafts: drafts, "refresh of archives:press:img/b.png failed"),
+            ("download held", routes, hold, "refresh of archives:press:img/b.png held"),
+            (
+                "page not read",
+                routes,
+                lambda drafts: {**drafts, "img/b.png": self.unread("img/b.png")},
+                f"archives:press:img/b.png is now failed (http_5xx: HTTP 503); the archived record "
+                f"{before['img/a.png']['asset_id']} {runner.KEPT_FOR_REVIEW}",
+            ),
+        ):
+            with self.subTest(name), self.redrafted(change):
+                self.assertEqual(self.refresh(served), before)
+                self.assertEqual(self.manifest()["failures"], [])
+                [error] = manifest.load_discovery(self.root, "archives:press")["errors"]
+                self.assertIn(message, error["message"])
+
+    def test_a_duplicate_of_a_withdrawn_record_is_not_kept(self):
+        """A curated rule withdraws the record a.png is a duplicate of: a.png is archived itself, or failed when its
+        page cannot be read in the same run."""
+        a, b = "https://press.example.org/img/a.png", "https://press.example.org/img/b.png"
+        same = self.file((5, 6, 7))
+        withdrawn = {
+            "match": "^img/b\\.png$",
+            "action": "exclude",
+            "reason": "site_ui: logo",
+            "withdraw_archived": True,
+        }
+        rules = [withdrawn, {"match": "^img/", "role": "promotional", "game": "dynamix"}]
+        for unread, disposition in ((False, "downloaded"), (True, "failed")):
+            with self.subTest(disposition=disposition), tempfile.TemporaryDirectory() as root:
+                self.root = Path(root)
+                self.refresh({self.PAGE: self.page("b.png"), b: same})
+                routes = {self.PAGE: self.page("a.png", "b.png"), a: same, b: same}
+                self.assertEqual(self.refresh(routes)["img/a.png"]["disposition"], "duplicate_bytes")
+                change = (lambda drafts: {**drafts, "img/a.png": self.unread("img/a.png")}) if unread else dict
+                with self.redrafted(change):
+                    found = self.refresh(routes, rules=rules)
+                self.assertEqual(
+                    (found["img/a.png"]["disposition"], found["img/b.png"]["disposition"]), (disposition, "excluded")
+                )
+
+    def test_a_kept_duplicate_takes_the_new_kind_of_its_record(self):
+        """A rule reclassifies a file and its duplicate in a run that cannot read the duplicate (its download, its own
+        page or the page listing it fails): its role follows the record of its bytes, whichever of the two sorts first,
+        and stays so in the next run."""
+        other_page = "https://press.example.org/gallery-2"
+        failed = {"error": net.HttpError("HTTP 404", url=self.PAGE, http_status=404)}
+
+        def seed(role):
+            seed = self.seed(role)
+            seed["items"].append({**seed["items"][0], "url": other_page})
+            return seed
+
+        for owner, duplicate in (("a.png", "b.png"), ("b.png", "a.png")):
+            key, url = f"img/{duplicate}", f"https://press.example.org/img/{duplicate}"
+            for name, unread, change in (
+                ("download failed", {url: failed}, dict),
+                ("page not read", {}, lambda drafts, key=key: {**drafts, key: self.unread(key)}),
+                ("listing not read", {other_page: failed}, dict),
+            ):
+                with self.subTest(name, duplicate=duplicate), tempfile.TemporaryDirectory() as root:
+                    self.root = Path(root)
+                    same = self.file((5, 6, 7))
+                    routes = {self.PAGE: self.page(owner), other_page: self.page(), url: same}
+                    routes[f"https://press.example.org/img/{owner}"] = same
+                    self.run_family([seed("promotional")], FakeNetwork(routes))
+                    routes[other_page] = self.page(duplicate)
+                    self.run_family([seed("promotional")], FakeNetwork(routes))
+                    self.assertEqual(self.candidates("archives:press")[key]["disposition"], "duplicate_bytes")
+                    for resume in (False, True):
+                        with self.redrafted(change):
+                            self.run_family([seed("background")], FakeNetwork({**routes, **unread}), resume=resume)
+                        found = self.candidates("archives:press")[key]
+                        self.assertEqual((found["disposition"], found["role"]), ("duplicate_bytes", "background"))
+                        self.verify()
 
     def test_a_corrupted_file_is_repaired_when_the_bytes_match_the_record(self):
         url = "https://press.example.org/img/a.png"
@@ -3299,7 +3533,10 @@ class CliExitTests(ArchivesTestCase):
         )
         return path
 
-    def main(self, routes, *extra):
+    def main(self, routes, *extra, sources=None):
+        seeds = self.write_seeds()
+        if sources is not None:
+            seeds.write_text(json.dumps({"family": "archives", "sources": sources}), encoding="utf-8")
         network = FakeNetwork(routes)
         err = io.StringIO()
         with (
@@ -3309,7 +3546,7 @@ class CliExitTests(ArchivesTestCase):
             redirect_stdout(io.StringIO()),
             redirect_stderr(err),
         ):
-            code = cli.main("archives", ["--root", str(self.root), "--seeds", str(self.write_seeds()), *extra])
+            code = cli.main("archives", ["--root", str(self.root), "--seeds", str(seeds), *extra])
         return code, err.getvalue()
 
     def routes(self, error=None):
@@ -3334,6 +3571,49 @@ class CliExitTests(ArchivesTestCase):
         code, err = self.main(self.routes())
         self.assertEqual(code, 0, err)
         self.assertEqual({c["disposition"] for c in self.candidates("archives:press").values()}, {"downloaded"})
+
+    def test_a_list_that_could_not_be_read_exits_one(self):
+        """A failed enumeration leaves no candidate that could be failed or blocked; the run names it and exits 1, also
+        while earlier candidates are carried over. A held candidate, a list that is open by design and a failed
+        availability probe do not count."""
+        item = {"name": "official-img", "url": "dynamix.c4-cat.com/img/a.png"}
+        source = {
+            "id": "archives:wayback",
+            "name": "Wayback",
+            "url": "https://web.archive.org/",
+            "platform": "wayback",
+            "adapter": "wayback_cdx",
+            "quality": QUALITY,
+            "items": [item, {"name": "official-pdf", "url": "dynamix.c4-cat.com/a.pdf"}],
+            "unenumerated_lists": {"other-captures": "not enumerated"},  # open in every run
+            "rules": [],  # an unclassified capture is held as pending
+        }
+        capture = ["com,c4-cat,dynamix)/img/a.png", "20150412124448", f"http://{item['url']}", "image/png", "200"]
+        listed = {
+            cdx_url(item): {"json": [HEADER, [*capture, cdx_digest(b"a"), "9"]]},
+            cdx_url(source["items"][1]): {"json": []},
+        }
+        down = {"error": net.HttpError("HTTP 503", url=wayback.CDX, http_status=503)}
+        code, err = self.main(listed, sources=[source])
+        self.assertEqual((code, err), (0, ""))
+        for options in ((), ("--resume",), ("--metadata-only",)):
+            with self.subTest(options=options):
+                code, err = self.main(dict.fromkeys(listed, down), *options, sources=[source])
+                self.assertEqual(code, 1, err)
+                self.assertIn("archives:wayback reported 2 read error(s): official-img: CDX listing interrupted", err)
+                [held] = self.candidates("archives:wayback").values()
+                self.assertEqual(held["disposition"], "pending")
+        probe = {
+            "id": "archives:site",
+            "name": "Site",
+            "url": "https://gone.example.org/",
+            "platform": "web",
+            "adapter": "page_probe",
+            "hosts": ["gone.example.org"],
+            "items": [{"url": "https://gone.example.org/"}],
+        }
+        gone = {"error": net.ConnectionFetchError("cannot resolve gone.example.org", url=probe["url"])}
+        self.assertEqual(self.main({**listed, probe["url"]: gone}, sources=[probe, source]), (0, ""))
 
     def test_explicit_lock_does_not_replace_the_family_lock(self):
         held = cli.acquire_lock(cli.default_lock_path(self.root, "archives"))
