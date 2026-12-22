@@ -609,8 +609,8 @@ class PoliteClient:
                     location = response.headers.get("Location")
                     if not location:
                         raise HttpError("redirect without Location", url=current, http_status=response.status_code)
-                    target = _redirect_target(current, location)
                     try:
+                        target = _redirect_target(current, location)
                         downgrade = urlsplit(current).scheme == "https" and urlsplit(target).scheme == "http"
                     except ValueError:
                         raise HostNotAllowedError("unparseable redirect Location", url=current) from None

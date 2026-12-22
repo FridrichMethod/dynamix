@@ -360,6 +360,15 @@ class BoundaryTests(NetTestCase):
         self.assertIn("evil.invalid", caught.exception.message)
         self.assertEqual(self.script.hits, {"/a": 1})
 
+    def test_unparseable_redirect_location_is_a_fetch_error(self):
+        for location in ("http://[bad/", "//["):
+            self.script.add("/a", {"status": 302, "headers": {"Location": location}})
+            with self.subTest(location=location):
+                with self.assertRaises(net.HostNotAllowedError) as caught:
+                    self.client().get_text(self.url("/a"))
+                self.assertEqual(caught.exception.message, "unparseable redirect Location")
+                self.assertEqual(caught.exception.url, self.url("/a"))
+
     def test_latin_1_redirect_location_is_followed(self):
         self.script.add("/a", {"status": 302, "headers": {"Location": "/caf\u00e9"}})  # http.server sends Latin-1
         self.script.add("/caf%C3%A9", {"status": 200, "body": b"page"})
