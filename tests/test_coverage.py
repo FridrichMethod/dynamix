@@ -433,12 +433,13 @@ class SongCoverageTests(Base):
         self.assertEqual([item["song_id"] for item in report["mismatches"]["song_index_artwork"]], [MISSING])
 
     def test_only_current_song_art_is_compared_with_the_index_artwork(self):
-        """artwork_asset_ids lists current song art: a chart list, a background or a superseded cover naming the song
-        is not missing from it; current song art of any family is."""
+        """artwork_asset_ids lists current song art: a chart list, a background or a removed or superseded cover naming
+        the song is not missing from it; current song art of any family is."""
         for size, fields in (
             ((61, 40), {"kind": "reference"}),
             ((62, 40), {"kind": "background"}),
             ((63, 40), {"upstream_status": "superseded"}),
+            ((65, 40), {"upstream_status": "removed"}),
         ):
             self.add_song_art("wikis:fixture-mirror", size, MISSING_TITLE, MISSING, **fields)
         self.assertEqual(coverage.build(self.root)["mismatches"]["song_index_artwork"], [])
