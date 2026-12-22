@@ -35,7 +35,6 @@ ALLOWED_ACTIONS = {
     "actions/upload-pages-artifact",
     "actions/deploy-pages",
 }
-PAGES_ONLY_ACTIONS = {"actions/upload-pages-artifact", "actions/deploy-pages", "actions/configure-pages"}
 USES_LINE = re.compile(r"^\s*(?:- )?uses:\s*(\S+)(.*)$")
 PINNED = re.compile(r"^([\w.-]+/[\w.-]+)@([0-9a-f]{40})$")
 VERSION_COMMENT = re.compile(r"^\s+# v\d+(?:\.\d+){1,2}\s*$")
