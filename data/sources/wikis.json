@@ -113292,7 +113292,7 @@
       "id": "wikis:fandom:5adb0d9e0bd6ea24",
       "source_id": "wikis:fandom",
       "candidate_id": "wikis:fandom:File:NovaHighwayBG.png",
-      "title": "NovaHighwayBG",
+      "title": "\"Nova Highway\" Background",
       "kind": "background",
       "game": "dynamix",
       "page_url": "https://dynamixc4cat.fandom.com/wiki/File:NovaHighwayBG.png",
@@ -113309,12 +113309,29 @@
       "height": 200,
       "fetched_at": "2026-10-10T17:17:25Z",
       "illustrators": [],
-      "composers": [],
-      "song_titles": [],
-      "song_ids": [],
-      "collections": [],
-      "mapping_status": "unmapped",
-      "mapping_evidence": [],
+      "composers": [
+        "aoWAVE"
+      ],
+      "song_titles": [
+        "Nova Highway"
+      ],
+      "song_ids": [
+        "song:nova-highway"
+      ],
+      "collections": [
+        "Event",
+        "Open Submission (Gold)",
+        "Open Submission"
+      ],
+      "mapping_status": "confirmed_wiki",
+      "mapping_evidence": [
+        {
+          "url": "https://dynamix.miraheze.org/wiki/Nova_Highway",
+          "field": "gallery",
+          "quote": "section Gallery, caption '\"Nova Highway\" Background', named NovaHighway-BG.png, a file redirect to this file",
+          "source_id": "wikis:miraheze"
+        }
+      ],
       "quality": {
         "source_variant": "site_original",
         "origin_status": "wiki_copy",
@@ -113353,6 +113370,15 @@
         "dimensions_match": true,
         "format_match": true
       },
+      "credit_evidence": [
+        {
+          "role": "composer",
+          "name": "aoWAVE",
+          "url": "https://dynamix.miraheze.org/wiki/Nova_Highway",
+          "field": "Template:Song|Artist",
+          "quote": "aoWAVE"
+        }
+      ],
       "upstream_status": "current"
     },
     {
@@ -278528,7 +278554,7 @@
       "id": "wikis:fandom:db8184ea5be57cab",
       "source_id": "wikis:fandom",
       "candidate_id": "wikis:fandom:File:GalaxyBG-HQ.png",
-      "title": "GalaxyBG-HQ",
+      "title": "Used \"Galaxy\" Background",
       "kind": "background",
       "game": "dynamix",
       "page_url": "https://dynamixc4cat.fandom.com/wiki/File:GalaxyBG-HQ.png",
@@ -278545,12 +278571,29 @@
       "height": 325,
       "fetched_at": "2026-10-10T17:00:43Z",
       "illustrators": [],
-      "composers": [],
-      "song_titles": [],
-      "song_ids": [],
-      "collections": [],
-      "mapping_status": "unmapped",
-      "mapping_evidence": [],
+      "composers": [
+        "奏音"
+      ],
+      "song_titles": [
+        "ほしぞらトラベル"
+      ],
+      "song_ids": [
+        "song:file-30604f03"
+      ],
+      "collections": [
+        "Event",
+        "Open Submission (Gold)",
+        "Open Submission"
+      ],
+      "mapping_status": "confirmed_wiki",
+      "mapping_evidence": [
+        {
+          "url": "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB",
+          "field": "gallery",
+          "quote": "section Gallery, caption 'Used \"Galaxy\" Background', named HoshizoratoraberuBG-HQ.png, a file redirect to this file",
+          "source_id": "wikis:miraheze"
+        }
+      ],
       "quality": {
         "source_variant": "site_original",
         "origin_status": "wiki_copy",
@@ -278589,6 +278632,15 @@
         "dimensions_match": true,
         "format_match": true
       },
+      "credit_evidence": [
+        {
+          "role": "composer",
+          "name": "奏音",
+          "url": "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB",
+          "field": "Template:Song|Artist",
+          "quote": "奏音"
+        }
+      ],
       "upstream_status": "current"
     },
     {
@@ -316684,7 +316736,7 @@
       "id": "wikis:fandom:f97bf529960490c0",
       "source_id": "wikis:fandom",
       "candidate_id": "wikis:fandom:File:NovaHighwayBG-HQ.png",
-      "title": "NovaHighwayBG-HQ",
+      "title": "Used \"Nova Highway\" Background",
       "kind": "background",
       "game": "dynamix",
       "page_url": "https://dynamixc4cat.fandom.com/wiki/File:NovaHighwayBG-HQ.png",
@@ -316701,12 +316753,29 @@
       "height": 274,
       "fetched_at": "2026-10-10T17:17:23Z",
       "illustrators": [],
-      "composers": [],
-      "song_titles": [],
-      "song_ids": [],
-      "collections": [],
-      "mapping_status": "unmapped",
-      "mapping_evidence": [],
+      "composers": [
+        "aoWAVE"
+      ],
+      "song_titles": [
+        "Nova Highway"
+      ],
+      "song_ids": [
+        "song:nova-highway"
+      ],
+      "collections": [
+        "Event",
+        "Open Submission (Gold)",
+        "Open Submission"
+      ],
+      "mapping_status": "confirmed_wiki",
+      "mapping_evidence": [
+        {
+          "url": "https://dynamix.miraheze.org/wiki/Nova_Highway",
+          "field": "gallery",
+          "quote": "section Gallery, caption 'Used \"Nova Highway\" Background', named NovaHighway-BG-HQ.png, a file redirect to this file",
+          "source_id": "wikis:miraheze"
+        }
+      ],
       "quality": {
         "source_variant": "unknown",
         "origin_status": "wiki_copy",
@@ -316745,6 +316814,15 @@
         "dimensions_match": true,
         "format_match": true
       },
+      "credit_evidence": [
+        {
+          "role": "composer",
+          "name": "aoWAVE",
+          "url": "https://dynamix.miraheze.org/wiki/Nova_Highway",
+          "field": "Template:Song|Artist",
+          "quote": "aoWAVE"
+        }
+      ],
       "upstream_status": "current",
       "notes": "The wiki API reports different sha1 and bytes than the served bytes (the API reports 357 more bytes than were served; cause not established); recorded as source_reported versus download_observed, not as a second version."
     },
@@ -439342,7 +439420,7 @@
       "id": "wikis:miraheze:5adb0d9e0bd6ea24",
       "source_id": "wikis:miraheze",
       "candidate_id": "wikis:miraheze:File:NovaHighwayBG.png",
-      "title": "NovaHighwayBG",
+      "title": "\"Nova Highway\" Background",
       "kind": "background",
       "game": "dynamix",
       "page_url": "https://dynamix.miraheze.org/wiki/File:NovaHighwayBG.png",
@@ -439359,12 +439437,29 @@
       "height": 200,
       "fetched_at": "2026-10-10T17:05:14Z",
       "illustrators": [],
-      "composers": [],
-      "song_titles": [],
-      "song_ids": [],
-      "collections": [],
-      "mapping_status": "unmapped",
-      "mapping_evidence": [],
+      "composers": [
+        "aoWAVE"
+      ],
+      "song_titles": [
+        "Nova Highway"
+      ],
+      "song_ids": [
+        "song:nova-highway"
+      ],
+      "collections": [
+        "Event",
+        "Open Submission (Gold)",
+        "Open Submission"
+      ],
+      "mapping_status": "confirmed_wiki",
+      "mapping_evidence": [
+        {
+          "url": "https://dynamix.miraheze.org/wiki/Nova_Highway",
+          "field": "gallery",
+          "quote": "section Gallery, caption '\"Nova Highway\" Background', named NovaHighway-BG.png, a file redirect to this file",
+          "source_id": "wikis:miraheze"
+        }
+      ],
       "quality": {
         "source_variant": "site_original",
         "origin_status": "wiki_copy",
@@ -439403,6 +439498,15 @@
         "dimensions_match": true,
         "format_match": true
       },
+      "credit_evidence": [
+        {
+          "role": "composer",
+          "name": "aoWAVE",
+          "url": "https://dynamix.miraheze.org/wiki/Nova_Highway",
+          "field": "Template:Song|Artist",
+          "quote": "aoWAVE"
+        }
+      ],
       "upstream_status": "current"
     },
     {
@@ -606107,7 +606211,7 @@
       "id": "wikis:miraheze:db8184ea5be57cab",
       "source_id": "wikis:miraheze",
       "candidate_id": "wikis:miraheze:File:GalaxyBG-HQ.png",
-      "title": "GalaxyBG-HQ",
+      "title": "Used \"Galaxy\" Background",
       "kind": "background",
       "game": "dynamix",
       "page_url": "https://dynamix.miraheze.org/wiki/File:GalaxyBG-HQ.png",
@@ -606124,12 +606228,29 @@
       "height": 325,
       "fetched_at": "2026-10-10T16:51:56Z",
       "illustrators": [],
-      "composers": [],
-      "song_titles": [],
-      "song_ids": [],
-      "collections": [],
-      "mapping_status": "unmapped",
-      "mapping_evidence": [],
+      "composers": [
+        "奏音"
+      ],
+      "song_titles": [
+        "ほしぞらトラベル"
+      ],
+      "song_ids": [
+        "song:file-30604f03"
+      ],
+      "collections": [
+        "Event",
+        "Open Submission (Gold)",
+        "Open Submission"
+      ],
+      "mapping_status": "confirmed_wiki",
+      "mapping_evidence": [
+        {
+          "url": "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB",
+          "field": "gallery",
+          "quote": "section Gallery, caption 'Used \"Galaxy\" Background', named HoshizoratoraberuBG-HQ.png, a file redirect to this file",
+          "source_id": "wikis:miraheze"
+        }
+      ],
       "quality": {
         "source_variant": "site_original",
         "origin_status": "wiki_copy",
@@ -606168,6 +606289,15 @@
         "dimensions_match": true,
         "format_match": true
       },
+      "credit_evidence": [
+        {
+          "role": "composer",
+          "name": "奏音",
+          "url": "https://dynamix.miraheze.org/wiki/%E3%81%BB%E3%81%97%E3%81%9E%E3%82%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB",
+          "field": "Template:Song|Artist",
+          "quote": "奏音"
+        }
+      ],
       "upstream_status": "current"
     },
     {
@@ -644373,7 +644503,7 @@
       "id": "wikis:miraheze:f97bf529960490c0",
       "source_id": "wikis:miraheze",
       "candidate_id": "wikis:miraheze:File:NovaHighwayBG-HQ.png",
-      "title": "NovaHighwayBG-HQ",
+      "title": "Used \"Nova Highway\" Background",
       "kind": "background",
       "game": "dynamix",
       "page_url": "https://dynamix.miraheze.org/wiki/File:NovaHighwayBG-HQ.png",
@@ -644390,12 +644520,29 @@
       "height": 274,
       "fetched_at": "2026-10-10T17:05:13Z",
       "illustrators": [],
-      "composers": [],
-      "song_titles": [],
-      "song_ids": [],
-      "collections": [],
-      "mapping_status": "unmapped",
-      "mapping_evidence": [],
+      "composers": [
+        "aoWAVE"
+      ],
+      "song_titles": [
+        "Nova Highway"
+      ],
+      "song_ids": [
+        "song:nova-highway"
+      ],
+      "collections": [
+        "Event",
+        "Open Submission (Gold)",
+        "Open Submission"
+      ],
+      "mapping_status": "confirmed_wiki",
+      "mapping_evidence": [
+        {
+          "url": "https://dynamix.miraheze.org/wiki/Nova_Highway",
+          "field": "gallery",
+          "quote": "section Gallery, caption 'Used \"Nova Highway\" Background', named NovaHighway-BG-HQ.png, a file redirect to this file",
+          "source_id": "wikis:miraheze"
+        }
+      ],
       "quality": {
         "source_variant": "site_original",
         "origin_status": "wiki_copy",
@@ -644434,6 +644581,15 @@
         "dimensions_match": true,
         "format_match": true
       },
+      "credit_evidence": [
+        {
+          "role": "composer",
+          "name": "aoWAVE",
+          "url": "https://dynamix.miraheze.org/wiki/Nova_Highway",
+          "field": "Template:Song|Artist",
+          "quote": "aoWAVE"
+        }
+      ],
       "upstream_status": "current",
       "notes": "Fandom's API records this title's upload with another SHA-1 and +357 bytes (Fandom upload 2018-06-15T15:56:58Z); this Miraheze copy is not byte-identical to that upload."
     },

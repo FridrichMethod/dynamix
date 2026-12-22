@@ -53,8 +53,9 @@ _LINK_OPTION = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 # A gallery line recognizes only these options besides link= (MediaWiki's Parser::renderImageGallery: alt, class,
-# link and the media handler's parameters without the width); every other part, "left" or "200px" included, is caption.
-_GALLERY_OPTION = re.compile(r"^(?:alt|class|lang|page)\s*=", re.IGNORECASE)
+# link and the media handler's parameters without the width) and linktext=, which only Fandom's galleries know; every
+# other part, "left" or "200px" included, is caption.
+_GALLERY_OPTION = re.compile(r"^(?:alt|class|lang|linktext|page)\s*=", re.IGNORECASE)
 UNKNOWN_CREDITS = frozenset(
     {"", "-", "–", "—", "?", "??", "???", "n/a", "na", "none", "unknown", "tba", "tbd", "not credited", "uncredited"}
 )

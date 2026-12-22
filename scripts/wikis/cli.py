@@ -248,6 +248,11 @@ class Runner:
                 self.state.sources[source.source_id] = outputs.html_source(
                     source, snapshot, self.ja[key], self.state.failures.values()
                 )
+        every_source = self.index is not None and set(self.selected) == set(config.SOURCES)
+        ja_complete = all(page.error is None for pages in self.ja.values() for page in pages)
+        rebuilt = self.index if every_source and self.evidence_complete and ja_complete else None
+        if rebuilt is not None:
+            self.state.follow_index(rebuilt)
         data = self.state.manifest()
         schema.validate_manifest(data, "wikis")
         all_snapshots = {}
@@ -255,15 +260,10 @@ class Runner:
             all_snapshots[source_id] = snapshots.get(source_id) or manifest.load_discovery(self.root, source_id)
         schema.reconcile(data, {key: value for key, value in all_snapshots.items() if value is not None})
         index = None
-        ja_complete = all(page.error is None for pages in self.ja.values() for page in pages)
-        if (
-            self.index is not None
-            and set(self.selected) == set(config.SOURCES)
-            and not (self.evidence_complete and ja_complete)
-        ):
+        if every_source and rebuilt is None:
             self.log("song index proposal not rewritten: the discovery is incomplete")
-        elif self.index is not None and set(self.selected) == set(config.SOURCES):
-            index = self.index.to_json(
+        elif rebuilt is not None:
+            index = rebuilt.to_json(
                 as_of=min(s["finished_at"] for s in snapshots.values())[:10],
                 generated_from=outputs.GENERATED_FROM,
                 artwork=songindex.artwork_ids(data["assets"]),

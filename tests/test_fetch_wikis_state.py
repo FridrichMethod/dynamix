@@ -21,6 +21,7 @@ for path in (ROOT / "tests", ROOT / "scripts", ROOT / "tests" / "fixtures" / "wi
 
 from fakewiki import image_bytes  # noqa: E402
 
+import build_catalog  # noqa: E402
 from lib import net  # noqa: E402
 from test_fetch_wikis import NOW, WikiRun  # noqa: E402
 from wikis import acquire, cli, config, variants  # noqa: E402
@@ -316,6 +317,170 @@ class ArchiveStateTests(WikiRun):
         self.assertFalse((self.root / event["path"]).exists())
         self.assertNotIn(event["id"], {a["id"] for a in self.manifest()["assets"]})
         self.assertEqual(self.verify(), 0, "\n".join(self.logs))
+
+
+class EarlierRecordTests(WikiRun):
+    """Records marked removed or superseded are not refreshed from the wikis, but they stay valid when the song index
+    or the kind of their bytes changes: every complete run works, and no mapping is lost."""
+
+    def reupload(self, name: str) -> None:
+        self.scenario.data[name] = image_bytes("PNG", (64, 36), 90)
+        for wiki in ("miraheze", "fandom"):
+            self.scenario.overrides[(wiki, name)] = {"timestamp": "2026-09-01T00:00:00Z"}
+
+    def remove(self, *names: str, wikis: tuple[str, ...] = ("miraheze", "fandom")) -> None:
+        for wiki in wikis:
+            listed = getattr(self.scenario, f"{wiki}_names")
+            listed[:] = [name for name in listed if name not in names]
+
+    def edit(self, page: str, old: str, new: str, *, moved_to: str | None = None) -> None:
+        """Edit a page of both wikis (and move it, without leaving a page of the old title)."""
+        for pages in (self.scenario.miraheze_pages, self.scenario.fandom_pages):
+            text = pages[page]["wikitext"]
+            self.assertIn(old, text)
+            pages[moved_to or page] = dict(pages.pop(page), wikitext=text.replace(old, new))
+
+    def refresh(self, *args: str) -> dict:
+        code, stderr = self.run_cli_stderr(*args)
+        self.assertEqual(code, 0, stderr)
+        self.assertEqual(self.verify(), 0, "\n".join(self.logs))
+        return {asset["id"]: asset for asset in self.manifest()["assets"]}
+
+    def songs(self, asset: dict) -> tuple:
+        return asset["upstream_status"], asset["song_titles"], asset["song_ids"], asset["mapping_status"]
+
+    def test_song_retitled_after_a_reupload_and_a_removal(self) -> None:
+        self.refresh()
+        covers = [self.asset(wiki, "File:TwinDynamix.png")["id"] for wiki in ("miraheze", "fandom")]
+        backgrounds = [self.asset(wiki, "File:SameSizeA.png")["id"] for wiki in ("miraheze", "fandom")]
+        self.reupload("TwinDynamix.png")
+        self.remove("SameSizeA.png")
+        assets = self.refresh()
+        self.assertEqual({assets[item]["upstream_status"] for item in covers}, {"superseded"})
+        self.edit("Twin Song", "{{Song\n", "{{Song\n|Title = Twin Tune\n")
+        for args in (("--metadata-only",), ("--resume",), ()):
+            assets = self.refresh(*args)
+            self.assertEqual(self.asset("miraheze", "File:TwinDynamix.png")["song_ids"], ["song:twin-tune"])
+            for status, ids in (("superseded", covers), ("removed", backgrounds)):
+                for item in ids:  # the page is still titled "Twin Song", so the old title names the same song
+                    self.assertEqual(
+                        self.songs(assets[item]), (status, ["Twin Song"], ["song:twin-tune"], "confirmed_wiki")
+                    )
+
+    def test_song_deleted_with_its_files_and_restored(self) -> None:
+        self.refresh()
+        old = self.asset("miraheze", "File:TwinDynamix.png")
+        pages = self.scenario.miraheze_pages.pop("Twin Song"), self.scenario.fandom_pages.pop("Twin Song")
+        self.remove("TwinDynamix.png", "SameSizeA.png", "SameSizeB.png", "Abc.png", "ABC.png")
+        gone = self.refresh()[old["id"]]
+        self.assertEqual(gone, dict(old, upstream_status="removed", song_ids=[]))  # titles and evidence stay
+        self.scenario.miraheze_pages["Twin Song"], self.scenario.fandom_pages["Twin Song"] = pages
+        self.assertEqual(self.refresh()[old["id"]], dict(old, upstream_status="removed"))
+
+    def test_file_renamed_and_song_retitled_in_letter_case_only(self) -> None:
+        """The live case 'Reason Of Fallen' -> 'Reason of Fallen': the song keeps its ID, no page keeps the old title,
+        and the first write of the run still holds the record of the old file title."""
+        self.refresh()
+        old = self.asset("miraheze", "File:SameSizeA.png")
+        self.scenario.data["Renamed A.png"] = self.scenario.data["SameSizeA.png"]
+        self.remove("SameSizeA.png")
+        for names in (self.scenario.miraheze_names, self.scenario.fandom_names):
+            names.append("Renamed A.png")
+        self.edit("Twin Song", "SameSizeA.png", "Renamed A.png", moved_to="Twin song")
+        for _ in range(2):
+            assets = self.refresh("--metadata-only")
+            self.assertEqual(
+                self.songs(assets[old["id"]]),
+                ("removed", ["Twin Song", "Twin song"], ["song:twin-song"], "confirmed_wiki"),
+            )
+        moved = self.refresh()[old["id"]]  # an acquiring run hands the record over to the new file title
+        self.assertEqual(self.songs(moved), ("current", ["Twin song"], ["song:twin-song"], "confirmed_wiki"))
+        self.assertEqual(moved["candidate_id"], "wikis:miraheze:File:Renamed_A.png")
+
+    def test_old_title_that_now_differs_from_another_song_only_in_punctuation(self) -> None:
+        """'Twin Song' leaves the wikis and 'Twin Song!!' takes over its ID: another song, so no link is made up."""
+        for pages in (self.scenario.miraheze_pages, self.scenario.fandom_pages):
+            pages["Twin Song!!"] = {"wikitext": "{{Song\n|Artist = X\n}}", "categories": ["Category:Songs"]}
+        self.refresh()
+        old = self.asset("miraheze", "File:TwinDynamix.png")
+        self.assertEqual(old["song_ids"], ["song:twin-song"])
+        self.remove("TwinDynamix.png", "SameSizeA.png", "SameSizeB.png", "Abc.png", "ABC.png")
+        for pages in (self.scenario.miraheze_pages, self.scenario.fandom_pages):
+            del pages["Twin Song"]
+        self.assertEqual(self.refresh()[old["id"]], dict(old, upstream_status="removed", song_ids=[]))
+
+    def test_incomplete_discovery_leaves_old_records_untouched(self) -> None:
+        """A partial song index lacks songs that still exist, so an outage must not unlink anything."""
+        self.refresh()
+        self.reupload("TwinDynamix.png")
+        self.remove("SameSizeA.png")
+        before = self.refresh()
+        self.assertEqual({asset["upstream_status"] for asset in before.values()}, {"current", "superseded", "removed"})
+        self.edit("Twin Song", "{{Song\n", "{{Song\n|Title = Twin Tune\n")
+
+        for wiki in (config.MIRAHEZE, config.FANDOM):
+            with self.subTest(wiki=wiki.key):
+                wikis = self.scenario.wikis()
+                wikis[wiki.api_url].fail[("pages", 1)] = net.HttpError("HTTP 503", url=wiki.api_url, http_status=503)
+                client = self.scenario.client(wikis)
+                self.assertEqual(self.run_cli(client=client), 2, "\n".join(self.logs))
+                self.assertEqual({asset["id"]: asset for asset in self.manifest()["assets"]}, before)
+                self.assertEqual(self.verify(), 0, "\n".join(self.logs))
+
+    def test_reclassification_reaches_the_record_of_the_wiki_that_dropped_the_file(self) -> None:
+        """One file, one kind (09): Miraheze deletes a file that Fandom keeps; when the file is re-classified later,
+        both records of its bytes take the new kind, credits and songs."""
+        self.refresh()
+        name = "File:Unused Event.png"
+        ids = [self.asset(wiki, name)["id"] for wiki in ("miraheze", "fandom")]
+        self.remove("Unused Event.png", wikis=("miraheze",))
+        assets = self.refresh()
+        self.assertEqual([assets[item]["upstream_status"] for item in ids], ["removed", "current"])
+        self.assertEqual([assets[item]["kind"] for item in ids], ["promotional"] * 2)
+        # The song's Imgsuffix names the file now: song art, which is titled with its song and credits an illustrator.
+        self.edit("Twin Song", "TwinDynamix.png", "Unused Event.png\n|Cover Artist = HAT")
+        self.remove("TwinDynamix.png")
+        for _ in range(2):
+            assets = self.refresh()
+            removed, current = (assets[item] for item in ids)
+            self.assertEqual([removed["upstream_status"], current["upstream_status"]], ["removed", "current"])
+            self.assertEqual((removed["kind"], removed["title"]), ("song_art", "Twin Song"))
+            for field in ("sha256", "composers", "credit_evidence", "mapping_status", "mapping_evidence"):
+                self.assertEqual(removed[field], current[field], field)
+            self.assertEqual((removed["song_ids"], removed["illustrators"]), (["song:twin-song"], ["HAT"]))
+            page = "https://dynamix.miraheze.org/wiki/File:Unused_Event.png"
+            self.assertEqual((removed["page_url"], removed["rights"]["url"]), (page, page))
+            self.assertEqual(removed["rights"]["creator"], "HAT")
+            self.assertTrue(
+                removed["notes"].endswith(
+                    "Upstream history: filed as promotional until it took the kind of "
+                    f"{current['id']} (the same bytes)."
+                )
+            )
+            build_catalog.check_titles(assets.values())
+            build_catalog._group_by_sha(list(assets.values()))
+
+    def test_file_deleted_after_a_run_of_one_wiki_reclassified_it(self) -> None:
+        """A ``--source`` run re-classifies one wiki's record only. When both wikis then drop the file, no current
+        record is left to follow, so Miraheze's record (the primary one of an entry) decides the kind."""
+        for wiki, letter in (("fandom", "A"), ("miraheze", "B")):
+            with self.subTest(wiki=wiki):
+                name = f"SameSize{letter}.png"
+                self.refresh()
+                ids = [self.asset(key, f"File:{name}")["id"] for key in ("miraheze", "fandom")]
+                self.edit("Twin Song", f'{name}|Used Background "{letter}"', f"{name}|Used Character")
+                assets = self.refresh("--source", wiki)
+                kinds = {"miraheze": "background", "fandom": "background", wiki: "character"}
+                self.assertEqual([assets[item]["kind"] for item in ids], [kinds["miraheze"], kinds["fandom"]])
+                self.remove(name)
+                for _ in range(2):
+                    assets = self.refresh()
+                    primary, other = (assets[item] for item in ids)
+                    self.assertEqual({primary["upstream_status"], other["upstream_status"]}, {"removed"})
+                    self.assertEqual((primary["kind"], other["kind"]), (kinds["miraheze"],) * 2)
+                    self.assertNotIn("filed as", primary.get("notes", ""))
+                    self.assertIn(f"filed as {kinds['fandom']} until it took the kind of {ids[0]}", other["notes"])
+                    build_catalog._group_by_sha(list(assets.values()))
 
 
 class SourceNoteTests(WikiRun):

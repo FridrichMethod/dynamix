@@ -138,15 +138,22 @@ class WikitextTests(unittest.TestCase):
         self.assertEqual(wikitext.section_path(heads, refs[0].offset), ["Trivia"])
 
     def test_gallery_captions_are_not_link_options(self) -> None:
-        """DX2-05: a gallery line knows only alt=, link=, class=, lang= and page=; every other part is caption text
-        (the last one wins), including words that are options of a [[File:]] link."""
+        """DX2-05: a gallery line knows only alt=, link=, class=, lang=, page= and Fandom's linktext=; every other
+        part is caption text (the last one wins), including words that are options of a [[File:]] link."""
         text = (
             "<gallery>\nX.png|Left\nY.png|200px\nZ.png|alt=Alt text|link=Cosmic Pulse|thumb\n"
-            "W.png|page=2|Cover art\n</gallery>"
+            "W.png|page=2|Cover art\n"
+            "V.png|Summer Event 2020|linktext=Festival obtainable!|link=https://x.test/1\n</gallery>"
         )
         self.assertEqual(
             [(ref.caption, ref.link) for ref in wikitext.file_refs(text)],
-            [("Left", None), ("200px", None), ("thumb", "Cosmic Pulse"), ("Cover art", None)],
+            [
+                ("Left", None),
+                ("200px", None),
+                ("thumb", "Cosmic Pulse"),
+                ("Cover art", None),
+                ("Summer Event 2020", "https://x.test/1"),
+            ],
         )
         [link] = wikitext.file_refs("[[File:X.png|Left]] [[File:Y.png|200px|thumb|first|last]]")[:1]
         self.assertEqual(link.caption, "")  # in a link these are options
@@ -1931,6 +1938,34 @@ class SongMappingTests(unittest.TestCase):
                     [(item["field"], item["quote"]) for item in decision.mapping_evidence],
                     [("Template:Song|Imgsuffix", "Imgsuffix = CosmicPulse.png, a file redirect to this file")],
                 )
+
+    def test_other_references_through_a_file_redirect(self) -> None:
+        """A gallery entry, a [[File:]] link and a template parameter that keep the old name of a renamed file give the
+        evidence that the present name gives, and its detail quotes the name to look for on the page."""
+
+        def evidence(background: str, part: str, icon: str, filepages: dict) -> dict[str, list]:
+            gallery = f'File:{background}|"[[Nova Highway]]" Background'
+            extra = f'[[File:{part}|Used Part "Nova"]]\n{{{{Icon|image={icon}}}}}'
+            page = _song_page("Nova Highway", "NovaHighwayDynamix.png", gallery, extra)
+            files = {f"File:{name}": {"mime": "image/png"} for name in ("BG.png", "Part.png", "Icon.png")}
+            wiki = classify.collect(config.MIRAHEZE, files, {}, {"Nova Highway": page}, None, filepages)
+            return {title: [e for e in items if e.page == "Nova Highway"] for title, items in wiki.evidence.items()}
+
+        renamed = {"File:Old BG.png": "File:BG.png", "File:P.png": "File:Part.png", "File:I.png": "File:Icon.png"}
+        filepages = {new: {"linkshere": [{"ns": 6, "title": old, "redirect": True}]} for old, new in renamed.items()}
+        found = evidence("Old_BG.png", "P.png", "I.png", filepages)
+        direct = evidence("BG.png", "Part.png", "Icon.png", {})
+        for title, raw, role, song in (
+            ("File:BG.png", "File:Old_BG.png", "background", "Nova Highway"),
+            ("File:Part.png", "File:P.png", "part", "Nova Highway"),
+            ("File:Icon.png", "I.png", None, None),
+        ):
+            with self.subTest(file=title):
+                [item], [expected] = found[title], direct[title]
+                self.assertEqual((item.role, item.song, item.game), (role, song, "dynamix"))
+                self.assertTrue(item.detail.endswith(f"named {raw}, a file redirect to this file"), item.detail)
+                self.assertEqual(dataclasses.replace(item, detail=expected.detail), expected)
+        self.assertEqual(self.decide(found["File:BG.png"]).mapping, "confirmed_wiki")
 
     def test_cover_shown_only_by_another_songs_caption(self) -> None:
         """No Imgsuffix names the file: a 'Cover Art of "<song>"' caption in another song's gallery names the cover's
