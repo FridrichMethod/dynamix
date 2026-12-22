@@ -110,15 +110,15 @@ Song index of 2026-10-10. Latest acquisition per family (manifest `fetched_at`):
 | Gallery images | 2,684 |
 | Slideshow images | 715 |
 | Songs in the original-game denominator | 537 |
-| Songs with confirmed song art | 531 (98.9%) |
+| Songs with confirmed song art | 537 (100.0%) |
 | Songs with a confirmed artist or official original | 18 (3.4%) |
-| Songs with confirmed song art of long edge ≥ 1920 px | 54 (10.1%) |
-| Songs without confirmed song art | 6: 6 inferred only, 0 conflict only, 0 without song art |
-| Songs whose confirmed song art credits no illustrator | 256 (47.7%) |
-| Artwork entries without a credited illustrator | 2,055 |
+| Songs with confirmed song art of long edge ≥ 1920 px | 56 (10.4%) |
+| Songs without confirmed song art | 0: 0 inferred only, 0 conflict only, 0 without song art |
+| Songs whose confirmed song art credits no illustrator | 258 (48.0%) |
+| Artwork entries without a credited illustrator | 2,051 |
 | Original bytes, site tier (the website serves the original) | 801,936,070 B (801.9 MB) |
 | Original bytes, archive tier (original in the repository, preview on the website) | 542,108,765 B (542.1 MB) |
-| Staged website estimate | 929,909,393 B (929.9 MB) of the 950,000,000 B budget (97.9%, within the budget) |
+| Staged website estimate | 929,556,661 B (929.6 MB) of the 950,000,000 B budget (97.8%, within the budget) |
 
 <!-- STATS:END -->
 
