@@ -975,8 +975,11 @@ class Runner:
         key, e.g. a renamed page link, or a candidate now serves another candidate's earlier revision) either restores
         the record (still named by its own candidate: ``current`` again, noting the other listing) or adopts it: the
         record becomes the candidate's current asset (same asset ID and file, ``upstream_status: current``) with a note
-        naming the candidate it was first archived for, and the candidate is ``downloaded``. Returns whether the snapshot
-        must be written again: a record changed, or a review error was recorded for a record that ends another
+        naming the candidate it was first archived for, and the candidate is ``downloaded``.
+
+        One file has one kind within a source: a duplicate that keeps its earlier role because this run did not observe
+        it anew (no draft of this run gave it that role) takes the kind its record has now. Returns whether the snapshot
+        must be written again: a record or a role changed, or a review error was recorded for a record that ends another
         candidate's supersession chain (kept ``duplicate_bytes``)."""
         changed = False
         for cid in sorted(state.candidates):
@@ -1038,6 +1041,16 @@ class Runner:
                 owner.get("upstream_status"),
             )
             changed = True
+        for cid, candidate in state.candidates.items():  # after the adoptions, which may change a record's kind
+            draft, owner = drafts.get(cid), state.assets.get(candidate.get("asset_id") or "")
+            if (
+                candidate["disposition"] == "duplicate_bytes"
+                and owner is not None
+                and candidate["role"] != owner["kind"]
+                and (draft is None or candidate["role"] != draft.role)  # else the seed rules disagree: --verify says so
+            ):
+                state.candidates[cid] = {**candidate, "role": owner["kind"]}
+                changed = True
         return changed
 
     def _link_pixel_twins(self, state: SourceState) -> bool:
@@ -1425,8 +1438,9 @@ class Runner:
         previous_asset = previous_asset or self._previous_duplicate(state, cid)
         if previous_asset is not None:
             # Archived bytes are never dropped: the previous candidate record stays exactly as it was (a changed seed
-            # role or title applies with the next successful refresh) and the failure is reported on the snapshot. A
-            # damaged archived file is named, so --verify's file error has its cause next to it.
+            # role or title applies with the next successful refresh, a duplicate's role follows its record) and the
+            # failure is reported on the snapshot. A damaged archived file is named, so --verify's file error has its
+            # cause next to it.
             state.candidates[cid] = self._previous_candidate(state, cid) or candidate_record(
                 sid, draft, "downloaded", asset_id=previous_asset["id"]
             )

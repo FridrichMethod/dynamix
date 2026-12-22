@@ -2409,6 +2409,11 @@ class RunnerStateTests(ArchivesTestCase):
         errors, _, _ = runner.verify_family(self.root, "archives")
         self.assertEqual(len(errors), 1, errors)
         self.assertIn("archives:press:img/b.png: role 'reference' differs from the kind 'promotional'", errors[0])
+        # The rules still disagree when a later run cannot download the duplicate.
+        url = "https://press.example.org/img/b.png"
+        routes[url] = {"error": net.HttpError("HTTP 503", url=url, http_status=503)}
+        self.run_family([self.seed(rules=rules)], FakeNetwork(routes))
+        self.assertEqual(runner.verify_family(self.root, "archives")[0], errors)
 
     def test_bytes_that_revert_supersede_the_newer_record(self):
         url = "https://press.example.org/img/a.png"
@@ -2585,6 +2590,41 @@ class RunnerStateTests(ArchivesTestCase):
                 self.assertEqual(
                     (found["img/a.png"]["disposition"], found["img/b.png"]["disposition"]), (disposition, "excluded")
                 )
+
+    def test_a_kept_duplicate_takes_the_new_kind_of_its_record(self):
+        """A rule reclassifies a file and its duplicate in a run that cannot read the duplicate (its download, its own
+        page or the page listing it fails): its role follows the record of its bytes, whichever of the two sorts first,
+        and stays so in the next run."""
+        other_page = "https://press.example.org/gallery-2"
+        failed = {"error": net.HttpError("HTTP 404", url=self.PAGE, http_status=404)}
+
+        def seed(role):
+            seed = self.seed(role)
+            seed["items"].append({**seed["items"][0], "url": other_page})
+            return seed
+
+        for owner, duplicate in (("a.png", "b.png"), ("b.png", "a.png")):
+            key, url = f"img/{duplicate}", f"https://press.example.org/img/{duplicate}"
+            for name, unread, change in (
+                ("download failed", {url: failed}, dict),
+                ("page not read", {}, lambda drafts, key=key: {**drafts, key: self.unread(key)}),
+                ("listing not read", {other_page: failed}, dict),
+            ):
+                with self.subTest(name, duplicate=duplicate), tempfile.TemporaryDirectory() as root:
+                    self.root = Path(root)
+                    same = self.file((5, 6, 7))
+                    routes = {self.PAGE: self.page(owner), other_page: self.page(), url: same}
+                    routes[f"https://press.example.org/img/{owner}"] = same
+                    self.run_family([seed("promotional")], FakeNetwork(routes))
+                    routes[other_page] = self.page(duplicate)
+                    self.run_family([seed("promotional")], FakeNetwork(routes))
+                    self.assertEqual(self.candidates("archives:press")[key]["disposition"], "duplicate_bytes")
+                    for resume in (False, True):
+                        with self.redrafted(change):
+                            self.run_family([seed("background")], FakeNetwork({**routes, **unread}), resume=resume)
+                        found = self.candidates("archives:press")[key]
+                        self.assertEqual((found["disposition"], found["role"]), ("duplicate_bytes", "background"))
+                        self.verify()
 
     def test_a_corrupted_file_is_repaired_when_the_bytes_match_the_record(self):
         url = "https://press.example.org/img/a.png"
