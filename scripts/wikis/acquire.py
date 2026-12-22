@@ -173,7 +173,12 @@ class State:
                     f"{journal.path}: line {number}: {problem}; the journal does not fit this "
                     "root's manifest (inspect it, then remove it or use another --work-dir)"
                 )
+            asset = event["asset"] if event["event"] == "asset" else None
+            previous_owner = state.assets.get(asset["id"]) if asset else None
             state.apply(event)
+            if asset:  # the run may have died before it journaled the status events that follow this record
+                for status in relink_events(state, asset, previous_owner=previous_owner):
+                    state.apply(status)
             if event["event"] == "withdraw":  # the file may outlive a crash between the journal entry and unlink
                 delete_asset_file(root, event["path"])
         return state

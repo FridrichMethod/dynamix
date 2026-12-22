@@ -248,6 +248,39 @@ class ArchiveStateTests(WikiRun):
         self.scenario.miraheze_names.append(title)
         self.assertEqual(refresh()[second]["upstream_status"], "current")
 
+    def test_a_run_that_dies_after_journaling_a_record_is_resumed(self) -> None:
+        """The disk is full right after the record of a re-uploaded title is journaled: the journal keeps that record
+        without the status events of the records it replaces, and the next run still links them."""
+        title, twin, append = "(XD)BG-HQ.png", "TwinDynamix.png", acquire.Journal.append
+
+        def full(journal: acquire.Journal, event: dict) -> None:
+            if event["event"] != "asset":
+                raise OSError(errno.ENOSPC, os.strerror(errno.ENOSPC))
+            append(journal, event)
+
+        def reupload(name: str, data: bytes, day: int) -> dict[str, dict]:
+            self.scenario.data[name] = data
+            self.scenario.overrides[("miraheze", name)] = {"timestamp": f"2026-09-{day:02d}T00:00:00Z"}
+            with mock.patch.object(acquire.Journal, "append", full):
+                self.assertEqual(self.run_cli("--source", "miraheze"), 5)
+            events = acquire.Journal(self.work / "journal.jsonl", self.root).read()
+            self.assertEqual([event["event"] for event in events], ["asset"])
+            self.assertEqual(self.run_cli("--source", "miraheze"), 0, "\n".join(self.logs))
+            self.assertEqual(self.verify(), 0, "\n".join(self.logs))
+            return {asset["id"]: asset for asset in self.manifest()["assets"]}
+
+        self.assertEqual(self.run_cli("--source", "miraheze"), 0, "\n".join(self.logs))
+        original = self.scenario.data[title]
+        first, other = (self.asset("miraheze", f"File:{name}")["id"] for name in (title, twin))
+        assets = reupload(title, image_bytes("PNG", (49, 42), 99), 1)
+        second = self.asset("miraheze", f"File:{title}")["id"]
+        self.assertEqual(assets[first]["superseded_by"], second)
+        assets = reupload(title, original, 2)  # a revert: the first record is current again
+        self.assertEqual((assets[second]["superseded_by"], assets[first]["upstream_status"]), (first, "current"))
+        self.scenario.miraheze_names.remove(title)
+        assets = reupload(twin, original, 3)  # the first record moves to another title
+        self.assertEqual((assets[other]["superseded_by"], assets[second].get("superseded_by")), (first, None))
+
     def test_metadata_only_defers_a_reviewed_withdrawal(self) -> None:
         self.assertEqual(self.run_cli("--source", "miraheze"), 0)
         event = self.asset("miraheze", "File:Unused Event.png")
