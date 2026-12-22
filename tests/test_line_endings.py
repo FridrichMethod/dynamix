@@ -9,6 +9,7 @@ The CRLF-checkout test and its Git helpers are adapted from FridrichMethod/deemo
 (Apache-2.0, commit b14bf0d5f5a05e5382c319f3fd5019a4936820b8).
 """
 
+import os
 import shutil
 import subprocess
 import tempfile
@@ -180,11 +181,14 @@ class ContentTests(unittest.TestCase):
 
     def test_crlf_filter_probe_detects_conversion(self):
         """The probe above is not vacuous: without these attributes the same Git call does produce CRLF."""
+        # Without the GIT_* variables that a hook or a linked worktree exports: they would point git init at the enclosing
+        # repository instead of the temporary one.
+        clean = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
         with tempfile.TemporaryDirectory() as temporary:
 
             def scratch(*args: str, stdin: bytes | None = None) -> bytes:
                 return subprocess.run(
-                    ["git", "-C", temporary, *args], input=stdin, capture_output=True, check=True
+                    ["git", "-C", temporary, *args], input=stdin, capture_output=True, check=True, env=clean
                 ).stdout
 
             scratch("init", "-q")

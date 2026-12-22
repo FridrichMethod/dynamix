@@ -196,7 +196,7 @@ class RenderTests(unittest.TestCase):
 
     def test_a_missing_title_falls_back_to_the_songs_then_the_file_name(self):
         """The data provides a human title; a record without one is named by its songs, then by its upstream file name,
-        then by its ID (as the archive page names it, which tests/browser_smoke.py checks on its /untitled/ site), never
+        then by its ID (as the archive page names it, which tests/browser_smoke.py checks on its /edges/ site), never
         left blank."""
         cases = [
             (asset(1, title="Human Title", song_titles=["Song"], original_filename="Song_jacket.png"), "Human Title"),

@@ -467,7 +467,8 @@ class ReleaseTextTests(unittest.TestCase):
         blocks = comment_blocks((WORKFLOWS / "pages.yml").read_text(encoding="utf-8"))
         comments = [comment for _, comment in blocks]
         self.assertTrue(any("outputs of an earlier attempt" in comment for comment in comments), comments)
-        self.assertIn("v7.0.1", comments, "the end-of-line comment of the checkout's pin is read")
+        pins = [comment for comment in comments if re.fullmatch(r"v\d+(?:\.\d+){1,2}", comment)]
+        self.assertTrue(pins, "the end-of-line version comments of the pinned actions are read")
         self.assertEqual([comment for comment in comments if rerun_stale(comment)], [])
 
     def test_the_rerun_check_comment_names_the_runs_that_skip_the_job(self):

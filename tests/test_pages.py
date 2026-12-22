@@ -533,6 +533,12 @@ class CommandLineTests(PagesTestCase):
 
     def setUp(self):
         super().setUp()
+        # Without the GIT_* variables that a hook or a linked worktree exports: they would point the git calls below at
+        # the enclosing repository instead of the temporary one.
+        clean = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        environment = mock.patch.dict(os.environ, clean, clear=True)
+        environment.start()
+        self.addCleanup(environment.stop)
         self.git("init", "-q")
         self.git("add", "--", *sorted(self.checkout.tracked))
         self.git("commit", "-q", "-m", "fixture")
