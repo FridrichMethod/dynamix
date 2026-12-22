@@ -16,9 +16,13 @@ LANGUAGES = ("en", "zh-CN")
 HAN = re.compile(r"[㐀-䶿一-鿿豈-﫿]")
 REGISTER = re.compile(r"DYNAMIX_I18N\.register\((\{.*\})\);\s*$", re.DOTALL)
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
-# Literal keys only; dynamic keys such as t(`comparison.${key}`) are checked by prefix.
+# Literal keys only; dynamic keys such as t(`comparison.${key}`) or label("kind", token) are checked by prefix.
 T_CALL = re.compile(r"""\bt\(\s*(["'])([^"'\n]+)\1\s*[,)]""")
 T_PREFIX = re.compile(r"""\bt\(\s*(?:`([\w.-]+)\$\{|(["'])([\w.-]+)\2\s*\+)""")
+TEMPLATE_PREFIX = re.compile(r"`((?:[a-z]\w*\.)+)\$\{")
+LABEL_PREFIX = re.compile(r"""\blabel\(\s*["']([\w.]+)["']""")
+# A key kept outside its t() call (chosen by a condition, passed to a helper): any dotted string literal.
+KEY_LITERAL = re.compile(r"""["']([a-z]+(?:\.\w+)+)["']""")
 # Entry pages and the scripts whose t() calls they run (inline scripts are read from the page itself).
 PAGES = {"archive.html": ["src/archive.js"], "templates/slideshow.html": []}
 RUNTIME = "src/i18n.js"
@@ -288,11 +292,20 @@ class PageTests(unittest.TestCase):
             keys |= set(message_tables(src)["en"])
         code = "\n".join(script.value for script in page.scripts if script.kind == "inline")
         code += "\n".join((ROOT / script).read_text(encoding="utf-8") for script in PAGES[relative])
-        used = page.keys | {match[1] for match in T_CALL.findall(code)}
-        self.assertEqual(sorted(used - keys), [], f"Keys used by {relative} but not defined")
-        for match in T_PREFIX.findall(code):
-            prefix = match[0] or match[2]
+        prefixes = {match[0] or match[2] for match in T_PREFIX.findall(code)} | set(TEMPLATE_PREFIX.findall(code))
+        prefixes |= {f"{prefix}." for prefix in LABEL_PREFIX.findall(code)}
+        for prefix in sorted(prefixes):
             self.assertTrue(any(key.startswith(prefix) for key in keys), f"No keys start with {prefix!r}")
+        groups = {key.split(".")[0] for key in keys}
+        literals = {
+            key for key in KEY_LITERAL.findall(code) if key.split(".")[0] in groups and f"{key}." not in prefixes
+        }
+        used = page.keys | {match[1] for match in T_CALL.findall(code)} | literals
+        self.assertEqual(sorted(used - keys), [], f"Keys used by {relative} but not defined")
+        # A string of the page's own table that nothing uses is dead, or its element lost its data-i18n attribute.
+        own = {key for src in tables_loaded if src != "src/i18n/common.js" for key in message_tables(src)["en"]}
+        unused = {key for key in own - used if not key.startswith(tuple(prefixes))}
+        self.assertEqual(sorted(unused), [], f"Keys defined for {relative} but not used")
         self.assertEqual(
             page.han, [], f'Untranslated Han text in {relative}; tag it lang="zh-CN" or move it to src/i18n/'
         )
