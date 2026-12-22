@@ -130,8 +130,13 @@ def category_collections(categories: Iterable[str], page: str = "") -> list[str]
 
 
 def package_members(inventory: Inventory, pages: Mapping[str, classify.PageInfo]) -> dict[str, list[str]]:
-    """Song page title -> original-game package names, from ``[[File:...|link=Song]]`` entries on package pages."""
+    """Song page title -> original-game package names, from ``[[File:...|link=Song]]`` entries on package pages. A link
+    that is no page title (a page redirect, or a title with ``#``) names the only song page with the same loose key."""
     members: dict[str, list[str]] = {}
+    songs: dict[str, list[str]] = {}
+    for title, info in pages.items():
+        if info.songs:
+            songs.setdefault(wikitext.normalize_key(title), []).append(title)
     for title, info in pages.items():
         if not info.package or info.game != "dynamix":
             continue
@@ -140,6 +145,9 @@ def package_members(inventory: Inventory, pages: Mapping[str, classify.PageInfo]
         for ref in wikitext.file_refs(content):
             if ref.link:
                 target = wikitext.canonical_page_title(ref.link)
+                if target not in pages:
+                    same_key = songs.get(wikitext.normalize_key(ref.link), [])
+                    target = same_key[0] if len(same_key) == 1 else target
                 if target and target != title:
                     _add(members.setdefault(target, []), [name])
     return members

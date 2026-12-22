@@ -3337,7 +3337,8 @@
         "Kplecraft"
       ],
       "collections": [
-        "Song packs (IAP)"
+        "Song packs (IAP)",
+        "Kplecraft"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/8-Bit_Goa_4 (Template:Song|Imgsuffix; Imgsuffix = 8BitGoa4Dynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/8-Bit_Goa_4 (Template:Song|Imgsuffix; Imgsuffix = 8BitGoa4Dynamix.png); song_art <- https://dynamix.miraheze.org/wiki/Store/Dynamix (link; section Package > Song Package 8-16 > Kplecraft Collection, link=8-Bit Goa 4, image linked to an original-game song page); song_art <- https://dynamixc4cat.fandom.com/wiki/Store/Dynamix (link; section Package > Song Package 8-16 > Kplecraft Collection, link=8-Bit Goa 4, image linked to an original-game song page); song_art <- https://dynamix.miraheze.org/wiki/File:8BitGoa4Dynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:8BitGoa4Dynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
     },
@@ -30553,7 +30554,8 @@
       "collections": [
         "Collaboration",
         "Song packs (IAP)",
-        "Collaboration: OverRapid"
+        "Collaboration: OverRapid",
+        "ArcStarCollaboration"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/Danse_de_Romani (Template:Song|Imgsuffix; Imgsuffix = DanseDeRomaniDynamix.png); song_art <- https://dynamixc4cat.fandom.com/wiki/Danse_de_Romani (Template:Song|Imgsuffix; Imgsuffix = DanseDeRomaniDynamix.png); song_art <- https://dynamix.miraheze.org/wiki/File:DanseDeRomaniDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/); song_art <- https://dynamixc4cat.fandom.com/wiki/File:DanseDeRomaniDynamix.png (filename; filename convention /Dynamix\\.(?:png|jpe?g)$/)"
     },
@@ -102032,7 +102034,8 @@
         "mmry"
       ],
       "collections": [
-        "Song packs (IAP)"
+        "Song packs (IAP)",
+        "Two Square: Horoscope"
       ],
       "notes": "role evidence: song_art <- https://dynamix.miraheze.org/wiki/PARALLEL_ADDRESS (Template:Song|Imgsuffix; Imgsuffix = Parallel Address BG.png); song_art <- https://dynamixc4cat.fandom.com/wiki/PARALLEL_ADDRESS (Template:Song|Imgsuffix; Imgsuffix = Parallel Address BG.png); background <- https://dynamix.miraheze.org/wiki/File:Parallel_Address_BG.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/); background <- https://dynamixc4cat.fandom.com/wiki/File:Parallel_Address_BG.png (filename; filename convention /[ _-]?BG(?:[ _-]?HQ)?\\.(?:png|jpe?g)$/)"
     },

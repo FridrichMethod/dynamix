@@ -1787,6 +1787,27 @@ class SmallHelperTests(unittest.TestCase):
             ["Event", "Open Submission (Gold)", "Collaboration: RAVON"],
         )
 
+    def test_package_members_through_redirects_and_hash_titles(self) -> None:
+        """A package page's link= that is no page title (a page redirect left out of the page list, or a "#" that a
+        page title cannot hold) names the one song page whose title differs only in case, spacing or punctuation."""
+        songs = ("Danse de Romani", "8-Bit Goa 4", "HOPE", "Hope!!", "Kinnara")
+        links = ("Danse De Romani", "8-Bit Goa #4", "Hope", "Kinnara", "Dynamix")
+        pages = {title: _song_page(title, title + ".png") for title in songs}
+        content = "\n".join(f"[[File:{index}.png|link={link}]]" for index, link in enumerate(links))
+        pages["Kplecraft"] = {
+            "title": "Kplecraft",
+            "ns": 0,
+            "fullurl": "u",
+            "categories": [{"title": "Category:Song Package"}, {"title": "Category:Dynamix"}],
+            "revision": {"content": content},
+        }
+        inventory = discover.Inventory(config.MIRAHEZE, "", "", pages=pages)
+        index = songindex.build({"miraheze": inventory}, {})
+        self.assertEqual(
+            {title: index.lookup(title).collections for title in songs},
+            {title: [] if title in ("HOPE", "Hope!!") else ["Kplecraft"] for title in songs},  # "Hope": two songs
+        )
+
     def test_non_collaboration_songs_get_no_collaboration_collection(self) -> None:
         """A game's song category also holds songs its page lists under "Non Collaboration Songs"
         (config.NON_COLLABORATION_SONGS): only that game's label is left out, other collections stay."""
