@@ -681,6 +681,7 @@ class SourceState:
     errors: list[dict] = field(default_factory=list)
     pending_ids: set[str] = field(default_factory=set)
     keep_previous: bool = False  # discovery failed: every previous candidate is carried over unchanged
+    persisted: bool = False  # this run has written the source's snapshot and records
     # candidate ID -> upstream key of the candidate whose record holds its bytes (seed rule ``archive_under``)
     yields: dict[str, str] = field(default_factory=dict)
     # Archived files that no record names any more (a record moved to another path, a withdrawn record): deleted only
@@ -797,7 +798,8 @@ class Runner:
         return counts
 
     def _abort_source(self, state: SourceState, error: Exception) -> None:
-        """Record an unexpected resolution error on the source (open continuation) and persist when still valid."""
+        """Record an unexpected resolution error on the source (open continuation) and persist when still valid. Before
+        the run's first write the candidates are only partly filled, so the previous state is restored first."""
         state.errors.append(
             model.discovery_error(
                 "discover", stored_url(state.seed["url"]), f"source run aborted: {type(error).__name__}: {error}"
@@ -805,6 +807,12 @@ class Runner:
         )
         state.discovery.continuation["run"] = f"error:{type(error).__name__}"
         try:
+            if not state.persisted and state.previous:
+                state.assets = {a["id"]: a for a in self.manifest["assets"] if a["source_id"] == state.source_id}
+                for partial in (state.candidates, state.failures, state.pending_ids, state.obsolete_paths):
+                    partial.clear()
+                state.keep_previous = True
+                self._carry_over(state, set())
             self._persist(state)
         except Exception:  # the in-memory state is not valid: the files keep the last persisted state
             LOG.exception("%s: could not record the aborted run; the previous snapshot stays", state.source_id)
@@ -1772,6 +1780,7 @@ class Runner:
         manifest.write_json_atomic(paths.safe_path(self.root, paths.discovery_relpath(sid)), snapshot)
         manifest.write_json_atomic(paths.safe_path(self.root, paths.manifest_relpath(self.family)), updated)
         self.manifest = updated
+        state.persisted = True
         named = {asset["path"] for asset in updated["assets"]}
         for rel in state.obsolete_paths:  # the written manifest no longer names them
             if rel not in named:

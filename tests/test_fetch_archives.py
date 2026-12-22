@@ -1982,6 +1982,43 @@ class RunnerStateTests(ArchivesTestCase):
         self.assertEqual((self.manifest()["failures"], self.manifest()["assets"]), (failures, assets))
         self.verify()
 
+    def test_an_error_before_the_first_write_keeps_the_previous_state(self):
+        """A draft that fails validation stops the run while the candidate list is only partly filled: the snapshot
+        keeps every previous candidate and names the error, and the next run works again."""
+        rules = [
+            {"match": "^img/b\\.png$", "action": "exclude", "reason": "site_ui: logo"},
+            {"match": "^img/", "role": "promotional", "game": "dynamix"},
+        ]
+        names = ("a.png", "b.png", "c.png", "d.png")
+        routes = {self.PAGE: self.page(*names)}
+        for shade, name in enumerate(names):
+            routes[f"https://press.example.org/img/{name}"] = self.file((shade, 1, 1))
+        before = self.refresh(routes, rules=rules)
+        records = self.manifest()["assets"]
+        page_links = runner.ADAPTERS["page_links"]
+        discover = page_links.discover
+
+        def untitled(ctx, seed):
+            discovery = discover(ctx, seed)
+            next(draft for draft in discovery.candidates if draft.upstream_key == "img/b.png").title = ""
+            return discovery
+
+        with mock.patch.object(page_links, "discover", untitled):
+            self.run_family([self.seed(rules=rules)], FakeNetwork(routes))
+        snapshot = manifest.load_discovery(self.root, "archives:press")
+        found = {candidate["upstream_key"]: candidate for candidate in snapshot["candidates"]}
+        self.assertEqual(
+            {key: (c["disposition"], c.get("asset_id")) for key, c in found.items()},
+            {key: (c["disposition"], c.get("asset_id")) for key, c in before.items()},
+        )
+        self.assertEqual(self.manifest()["assets"], records)
+        self.assertFalse(snapshot["discovery_complete"])
+        [error] = snapshot["errors"]
+        self.assertIn("source run aborted: ValueError", error["message"])
+        self.assertIn("title: must be a non-empty string", error["message"])
+        self.verify()
+        self.assertEqual(self.refresh(routes, rules=rules), before)
+
     def test_a_file_two_seed_pages_link_is_held_while_either_page_is_unread(self):
         """A file that two seed pages link is one candidate, the first page's, whose notes name the other page. When
         the first page is read completely without it while the other page, which linked it too, cannot be read, its
