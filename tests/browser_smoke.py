@@ -1106,6 +1106,13 @@ def check_slideshow(smoke, base, catalog, fixture):
     assert [clock.get_attribute("aria-pressed"), page.evaluate("randomFlag")] == ["false", 1]
     clock.click()
     assert [clock.get_attribute("aria-pressed"), page.evaluate("randomFlag")] == ["true", 0]
+    # Autoplay beats in a hidden tab turn nothing (each turn would download artwork nobody sees); back in view they do.
+    before, unseen, seen = page.evaluate("""() => { const state = () => [introShown, autoTurns, slideIndex];
+        setIntro(true); const states = [state()];
+        Object.defineProperty(document, 'hidden', {configurable: true, value: true});
+        autoplayTick(); autoplayTick(); states.push(state());
+        delete document.hidden; autoplayTick(); states.push(state()); return states; }""")
+    assert unseen == before and before[0] and not seen[0], (before, unseen, seen)
     # Tab runs along the bottom row as it is drawn.
     row = []
     for _ in range(30):

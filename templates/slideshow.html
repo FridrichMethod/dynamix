@@ -227,8 +227,9 @@ https://github.com/FridrichMethod/dynamix
         // Each autoplay beat first hands the title card over to the current slide's notes, then moves on;
         // every fifth turn brings the title card back over the new slide.
         function autoplayTick() {
-            // A beat before the page has loaded (and shown its first slide) would spend the opening title card.
-            if (!slideShown || !hasSlides) return;
+            // A beat before the page has loaded (and shown its first slide) would spend the opening title card; one in
+            // a hidden tab would download artwork that nobody sees.
+            if (!slideShown || !hasSlides || document.hidden) return;
             if (introShown) {
                 setIntro(false);
                 return;
