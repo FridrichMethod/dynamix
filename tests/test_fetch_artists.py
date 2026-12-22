@@ -1554,6 +1554,26 @@ class BilibiliTests(ArtistsTestCase):
         )
         self.assertEqual(self.snapshot(self.SOURCE)["continuation"]["seed-posts"], "not-read:other")
 
+    def test_an_answer_without_the_post_is_a_failed_read(self):
+        # Code 0 with only a ``fallback`` is the API's answer for an old column article: it says nothing about pictures.
+        fallback = {"item": None, "fallback": {"type": 2, "id": "34646640"}}
+        for data in (fallback, {}, None):
+            with self.subTest(data=data):
+                answer = bilibili_answer(json.dumps({"code": 0, "message": "0", "data": data}))
+                self.run_family([bilibili_seed({"mid": "12345"})], FakeNetwork({bilibili_api(): answer}))
+                candidate = self.candidates(self.SOURCE)[BILI_OPUS]
+                self.assertEqual(candidate["disposition"], "failed")
+                self.assertIn("holds no post", candidate["reason"])
+                self.assertEqual(self.snapshot(self.SOURCE)["continuation"]["seed-posts"], "not-read:other")
+        # A post that was read and has no picture is excluded, and the list is complete.
+        network = FakeNetwork(bilibili_routes(bilibili_payload(12345, "ariiol", pics=[])))
+        self.run_family([bilibili_seed({"mid": "12345"})], network)
+        candidate = self.candidates(self.SOURCE)[BILI_OPUS]
+        self.assertEqual(
+            (candidate["disposition"], candidate["reason"]), ("excluded", "out_of_scope_other: no pictures")
+        )
+        self.assertTrue(self.snapshot(self.SOURCE)["discovery_complete"])
+
 
 # --- Interrupted runs and idempotent resume ---------------------------------------------------------------------------
 
