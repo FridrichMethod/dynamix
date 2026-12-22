@@ -1281,3 +1281,11 @@ canvas {
         transition: none;
     }
 }
+
+/* High-contrast modes repaint the round controls' discs in the page's color, a white one in a light theme, but not
+   their white icons, which are images. The controls keep their own colors. */
+@media (forced-colors: active) {
+    .bt {
+        forced-color-adjust: none;
+    }
+}

@@ -700,12 +700,10 @@ def check_viewer(smoke, base, catalog, fixture):
         links = page.evaluate(NEW_TAB_LINKS)
         assert all(link["safe"] for link in links), (asset["id"], [link["href"] for link in links if not link["safe"]])
         provenance_links += sum(link["provenance"] for link in links)
-        credits = page.locator("#viewer-credits").inner_text()
-        for role in ("illustrators", "composers"):
-            names = asset[role]
-            assert all(name in credits for name in names), (role, names, credits)
-        if not asset["illustrators"]:
-            assert page.evaluate("DYNAMIX_I18N.t('credit.unknown')") in credits
+        # Each role has its own row: a composer is never shown as the illustrator.
+        credits = page.locator("#viewer-credits > *").all_text_contents()[:4]
+        illustrators, composers = (" / ".join(asset[role]) or "Unknown" for role in ("illustrators", "composers"))
+        assert credits == ["Illustrator", illustrators, "Composer", composers], (asset["id"], credits)
     assert provenance_links, "no provenance link opens a new tab, so their rel was never checked"
     smoke.finish(page)
     # Each file opens at its title, however far the last file's text was scrolled.
@@ -722,6 +720,16 @@ def check_viewer(smoke, base, catalog, fixture):
             else:
                 page.keyboard.press("ArrowRight")
             assert info.evaluate("(el) => el.scrollTop") == 0, "reopened" if reopen else "next file"
+    smoke.finish(page)
+    # At 400% zoom (a 1080p screen is then about 480 x 237) the viewer opens with its controls in view under the image.
+    page = smoke.page(base, 480, 237)
+    open_archive(smoke, page, base)
+    page.locator(".card-image").first.click()
+    dialog, control = (page.locator(selector).bounding_box() for selector in ("#viewer", "#next"))
+    assert dialog["y"] <= control["y"] and control["y"] + control["height"] <= dialog["y"] + dialog["height"], (
+        dialog,
+        control,
+    )
     smoke.finish(page)
 
 
@@ -1160,8 +1168,8 @@ def check_layout(smoke, base, catalog, lang, size):
 # Slideshow checks
 
 
-def open_slideshow(smoke, base, query, width=1440, height=900):
-    page = smoke.page(base, width, height)
+def open_slideshow(smoke, base, query, width=1440, height=900, **options):
+    page = smoke.page(base, width, height, **options)
     smoke.goto(page, urljoin(base, "index.html" + query))
     page.wait_for_function("document.querySelector('.dynamix-view').style.opacity === '1'")
     page.wait_for_function(SLIDE_SHOWN, timeout=10_000)
@@ -1506,6 +1514,29 @@ def check_screenshot_overlay(smoke, base, catalog):
     smoke.finish(page)
 
 
+# Takes a screenshot, noting each font the renderer sets on a canvas, as the canvas took it (it ignores an invalid one).
+DRAWN_FONTS = """() => { const font = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
+    window.drawnFonts = [];
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', {get() { return font.get.call(this); },
+        set(value) { font.set.call(this, value); window.drawnFonts.push(this.font); }});
+    screenshot(); }"""
+
+
+def check_forced_colors(smoke, base, catalog):
+    """With a light contrast theme (forced colors) the round controls keep the dark discs their white icons need, and a
+    saved screenshot draws its text in the page's fonts, not in the canvas's default."""
+    if not any(asset["slideshow"] for asset in catalog["assets"]):
+        raise Skip("the catalog has no slideshow images")
+    page = open_slideshow(smoke, base, "", forced_colors="active", color_scheme="light")
+    discs = page.evaluate("[...document.querySelectorAll('.bt')].map((disc) => getComputedStyle(disc).backgroundColor)")
+    assert discs and set(discs) == {"rgb(32, 36, 44)"}, discs
+    page.evaluate(DRAWN_FONTS)
+    page.wait_for_function(OVERLAY_OPEN, timeout=20_000)
+    fonts = page.evaluate("window.drawnFonts")
+    assert fonts and "10px sans-serif" not in fonts, fonts
+    smoke.finish(page)
+
+
 def check_empty(smoke, base):
     """An empty catalog: the archive says so and still renders its inventory; the slideshow keeps its title card."""
     page = smoke.page(base)
@@ -1719,6 +1750,7 @@ def run_suite(smoke, base, catalog, fixture, label):
     smoke.run(f"{label}: catalog strings render as text", check_injection, base, catalog)
     smoke.run(f"{label}: slideshow deep links, controls and names", check_slideshow, base, catalog, fixture)
     smoke.run(f"{label}: screenshot overlay", check_screenshot_overlay, base, catalog)
+    smoke.run(f"{label}: slideshow with forced colors", check_forced_colors, base, catalog)
     smoke.run(
         f"{label}: short screens keep notes and caption clear of the controls",
         check_short_screens,
