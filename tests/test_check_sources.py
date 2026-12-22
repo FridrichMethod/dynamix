@@ -360,6 +360,17 @@ class IncompleteListingTests(CheckTestCase):
                 self.assertEqual(entry["removed"], [])
                 self.assertTrue(entry["live"]["errors"])
 
+    def test_empty_listing_is_not_a_complete_listing(self):
+        """An answer that lists no file at all says nothing about the saved files, although it has no continuation."""
+        report, _ = self.check({None: {"batchcomplete": True, "query": {"allimages": []}}})
+        entry = entry_for(report, "wikis:miraheze")
+        self.assertNoRemovalConcluded(entry, 8)
+        self.assertEqual(entry["live"]["pages"], 1)
+        self.assertEqual(len(entry["live"]["errors"]), 1)
+        self.assertIn("the API listed no file at all", entry["live"]["errors"][0]["message"])
+        self.assertFalse(report["complete"])
+        self.assertFalse(report["differences"])
+
     def test_page_limit_keeps_the_continuation(self):
         report, client = self.check(RECORDED, max_pages=1)
         entry = entry_for(report, "wikis:miraheze")

@@ -11,8 +11,8 @@ For each source with a cheap read-only adapter (the MediaWiki ``list=allimages``
   saved ``source_reported`` values (a value the snapshot did not record is not comparable and never a change);
 * **removed**: saved candidates absent from a live listing that was enumerated **completely** (every continuation
   followed without an error and every entry parsed). When the live listing is incomplete (HTTP error, timeout, block,
-  API error, an entry without a usable title, page limit) missing candidates are only reported as *not seen*, never as
-  removed;
+  API error, an entry without a usable title, no file listed at all, page limit) missing candidates are only reported
+  as *not seen*, never as removed;
 * **aliases not listed**: saved file redirects and aliases (``excluded`` with reason ``redirect_or_alias``), which
   ``allimages`` never lists, so their absence is expected and never a removal.
 
@@ -193,7 +193,11 @@ def enumerate_allimages(client: Any, wiki: MediaWiki, max_pages: int) -> Listing
         following = _read_page(listing, data, wiki.api)
         if following is None:
             break
-        if not following:  # enumerated to the end; complete unless an entry could not be read
+        if not following:  # enumerated to the end; complete unless an entry could not be read or nothing was listed
+            if not listing.files and not listing.errors:
+                listing.errors.append(
+                    _error(wiki.api, "the API listed no file at all; an empty answer is not a complete listing")
+                )
             listing.complete, listing.continuation = not listing.errors, None
             return listing
         if following == continuation:
@@ -579,8 +583,9 @@ def render(report: Mapping[str, Any]) -> str:
         f"listed · {totals['unchanged']} unchanged",
         "",
         "A file is reported as removed only when the live listing was enumerated completely; a timeout, block, HTTP "
-        "or API error, an entry without a usable title, or the page limit leaves the listing incomplete, and missing "
-        "files are then only *not seen*. Saved file redirects and aliases are never in the listing. "
+        "or API error, an entry without a usable title, an empty listing, or the page limit leaves the listing "
+        "incomplete, and missing files are then only *not seen*. Saved file redirects and aliases are never in the "
+        "listing. "
         "Archived bytes are never deleted because of this report; review it, then refresh snapshots and downloads "
         "with the fetchers (e.g. `fetch_wikis.py --resume`) and commit the reviewed result.",
         "",
