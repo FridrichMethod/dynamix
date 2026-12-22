@@ -20,7 +20,8 @@ native size (it does not enlarge); the stored size is decoded from the bytes and
 advertised URL (and its format only when the requested rendition has the same one). A screenshot listed by several
 storefronts is one candidate whose notes name every storefront. A listed URL of another shape is a discovery error and
 keeps ``itunes-lookup`` open, so it never marks an archived screenshot as removed upstream; the same holds for a
-storefront whose answer lists no screenshot, and for a product page whose shelves list none (``product-media-shelves``).
+storefront whose answer lists no screenshot, and for a product page whose shelves list none or one without a usable
+``template`` (``product-media-shelves``).
 """
 
 from __future__ import annotations
@@ -361,7 +362,11 @@ def discover(ctx: Any, seed: Mapping[str, Any]) -> model.Discovery:
             rendition = native_rendition(artwork)
             uuid = _UUID.search(artwork.get("template") or "")
             key = f"{device}:{uuid.group(1) if uuid else index}"
-            if rendition is None:
+            if rendition is None:  # no evidence that an archived screenshot is gone: the list stays open
+                discovery.errors.append(
+                    model.discovery_error("discover", page_url, f"{device} screenshot {index} has no usable template")
+                )
+                discovery.continuation["product-media-shelves"] = "structure-not-recognized"
                 discovery.candidates.append(
                     model.Draft(
                         upstream_key=key,

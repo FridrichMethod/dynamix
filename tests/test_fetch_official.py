@@ -298,8 +298,9 @@ class AppleTests(OfficialTestCase):
                 self.assertFalse(snapshot["discovery_complete"])
                 self.assertEqual(self.manifest()["assets"], [])
 
-    def test_a_product_page_without_a_shelf_screenshot_keeps_the_shelves_open(self):
-        # Renamed shelves or items and empty shelves list nothing: no evidence that the archived files were removed.
+    def test_a_product_page_without_a_readable_screenshot_keeps_the_shelves_open(self):
+        # Renamed shelves or items and empty shelves list nothing, and a screenshot without a usable template names no
+        # upload (alone or among readable ones): no evidence that the archived files were removed.
         page, sized = text("apple_page.html"), "https://is1-ssl.mzstatic.com/image/thumb/Purple123/v4/f0/9c/ad/"
         files = {
             f"{sized}{name}": {"bytes": image_bytes("PNG", (80, 37 + index)), "content_type": "image/png"}
@@ -310,21 +311,25 @@ class AppleTests(OfficialTestCase):
                 )
             )
         }
-        for old, new in (
-            ('"product_media_', '"media_'),
-            ('"screenshot"', '"image"'),
-            ('"items": [{', '"items": [], "entries": [{'),
+        upload = f'": "{sized}a89c0c45-e49f-72ab-0a80-754c422d057f/'
+        for old, new, message in (
+            ('"product_media_', '"media_', "lists a screenshot"),
+            ('"screenshot"', '"image"', "lists a screenshot"),
+            ('"items": [{', '"items": [], "entries": [{', "lists a screenshot"),
+            ('"template"', '"urlTemplate"', "phone screenshot 1 has no usable template"),
+            (f'"template{upload}', f'"urlTemplate{upload}', "pad screenshot 1 has no usable template"),
         ):
             with self.subTest(changed=old), tempfile.TemporaryDirectory() as temp:
                 self.root = Path(temp)
                 self.run_family([self.seed([{"url": self.PAGE}])], FakeNetwork({self.PAGE: {"text": page}, **files}))
                 self.assertEqual(len(self.manifest()["assets"]), 2)
+                self.assertIn(old, page)
                 answer = {"text": page.replace(old, new)}
                 self.run_family([self.seed([{"url": self.PAGE}])], FakeNetwork({self.PAGE: answer, **files}))
                 snapshot = manifest.load_discovery(self.root, "official:apple-store")
                 self.assertEqual(snapshot["continuation"]["product-media-shelves"], "structure-not-recognized")
                 self.assertFalse(snapshot["discovery_complete"])
-                self.assertTrue(any("lists a screenshot" in error["message"] for error in snapshot["errors"]))
+                self.assertTrue(any(message in error["message"] for error in snapshot["errors"]))
                 self.assertEqual({a["upstream_status"] for a in self.manifest()["assets"]}, {"current"})
                 self.verify()
 
