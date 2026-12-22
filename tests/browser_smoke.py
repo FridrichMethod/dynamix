@@ -552,13 +552,26 @@ def hold(page, url):
 def check_early_input(smoke, base, catalog):
     """The form takes input while the catalog (held back here) downloads: Enter does not reload the page, and what was
     typed or chosen wins over the URL when the catalog arrives, with the URL's other filters and language kept. A file
-    the URL names opens unless that input hides it."""
-    asset = find(catalog, lambda a: a["gallery"] and any(part.isalnum() for part in a["title"].split()))
-    other = find(catalog, lambda a: a["gallery"] and a["kind"] != asset["kind"]) if asset else None
-    if other is None:
-        raise Skip("the catalog has no two kinds of gallery images")
-    word = max((part for part in asset["title"].split() if part.isalnum()), key=len)
-    for lang, named, opens in (("en", None, False), ("zh-CN", asset, True), ("en", other, False)):
+    the URL names opens unless that input hides it; the URL's own filters give way to it."""
+
+    def word(asset):
+        return max((part for part in asset["title"].split() if part.isalnum()), key=len, default=None)
+
+    asset = find(catalog, lambda a: a["gallery"] and word(a))
+    typed = word(asset) if asset else ""
+    reference = find(
+        catalog,
+        lambda a: not a["gallery"] and word(a) and typed.lower() not in json.dumps(a, ensure_ascii=False).lower(),
+    )
+    if asset is None or reference is None:
+        raise Skip("the catalog has no gallery image and reference file with different titles")
+    for lang, named, text, kind in (
+        ("en", None, typed, asset["kind"]),
+        ("zh-CN", asset, typed, asset["kind"]),
+        ("en", reference, typed, asset["kind"]),
+        ("en", reference, word(reference), "reference"),
+    ):
+        opens = named is not None and text == word(named)
         page = smoke.page(base)
         requested = []
         page.on("request", path_recorder(requested))
@@ -567,7 +580,7 @@ def check_early_input(smoke, base, catalog):
         query = f"?query=nothing-like-this&kind={asset['kind']}" + ("&lang=zh-CN" if lang == "zh-CN" else "")
         page.goto(urljoin(base, "archive.html" + query + fragment), wait_until="commit")
         page.locator("#sort").select_option("title")
-        page.locator("#query").press_sequentially(word)
+        page.locator("#query").press_sequentially(text)
         page.keyboard.press("Enter")
         page.keyboard.press("Home")
         page.wait_for_timeout(200)
@@ -577,13 +590,13 @@ def check_early_input(smoke, base, catalog):
             route.continue_()
         page.wait_for_function("document.getElementById('count').textContent.includes('/')")
         state = page.evaluate("['query', 'kind', 'sort'].map((id) => document.getElementById(id).value)")
-        assert state == [word, asset["kind"], "title"], (lang, named and named["id"], state)
-        assert 1 <= count(page) <= catalog_count(page, f"(a) => a.kind === '{asset['kind']}'")
-        assert page.evaluate("document.documentElement.lang") == lang and f"query={quote(word)}" in page.url, page.url
+        assert state == [text, kind, "title"], (lang, named and named["id"], state)
+        assert 1 <= count(page) <= sum(a["kind"] == kind for a in catalog["assets"])
+        assert page.evaluate("document.documentElement.lang") == lang and f"query={quote(text)}" in page.url, page.url
         assert page.evaluate("document.getElementById('viewer').open") == opens, (lang, named and named["id"])
         if not opens:  # typing goes on where it was
             page.keyboard.type("x")
-            assert page.locator("#query").input_value() == "x" + word
+            assert page.locator("#query").input_value() == "x" + text
         smoke.finish(page)
 
 
