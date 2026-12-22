@@ -218,10 +218,11 @@ def edges(catalog: dict) -> tuple[dict, dict, str]:
 
 class Monitor:
     """Every sign of trouble on the pages it watches: uncaught exceptions, console errors, HTTP errors, failed requests,
-    JavaScript dialogs and requests outside the allowed mounts (blocked before they leave the browser). Loads a check
-    makes fail on purpose are expected (expect(url) first, and the failure must then happen before that check ends; the
-    expectation does not outlive it); requests still pending when the smoke leaves a page are released. Each problem
-    names the check during which it happened."""
+    JavaScript dialogs and requests outside the allowed mounts (blocked before they leave the browser). An image load the
+    page itself superseded (Next in the viewer before the image arrived) is not a failure. Loads a check makes fail on
+    purpose are expected (expect(url) first, and the failure must then happen before that check ends; the expectation
+    does not outlive it); requests still pending when the smoke leaves a page are released. Each problem names the check
+    during which it happened."""
 
     def __init__(self):
         self.problems, self.urls, self.blocked = [], [], []
@@ -262,6 +263,8 @@ class Monitor:
             pending.discard(request)
             if request in self.released or request.url in self.blocked:
                 return
+            if request.failure == "net::ERR_ABORTED" and request.resource_type == "image":
+                return  # the page replaced or removed an <img> source that was still loading
             if not self.deliberate(request.url):
                 self.report(f"request failed ({request.failure}): {request.url}")
 
