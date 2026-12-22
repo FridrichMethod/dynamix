@@ -872,6 +872,21 @@ class ArchiveIntegrityTests(WikiRun):
         self.assertEqual(self.run_cli(), 0, "\n".join(self.logs))  # the next complete discovery re-classifies
         self.assertNotIn("incomplete", self.candidate("miraheze", "File:Emi-Raw.png")["notes"])
 
+    def test_outage_of_the_other_wiki_is_an_incomplete_discovery(self) -> None:
+        """--source still classifies on the pooled evidence of both English wikis: when the other one cannot be listed,
+        nothing is downloaded and the run exits 2 although the selected wiki's own snapshot is complete."""
+        for key, other in (("miraheze", config.FANDOM), ("fandom", config.MIRAHEZE)):
+            for options in ((), ("--metadata-only",)):
+                with self.subTest(source=key, options=options):
+                    wikis = self.scenario.wikis()
+                    wikis[other.api_url].fail[("allimages", 1)] = net.HttpError(
+                        "HTTP 503", url=other.api_url, http_status=503
+                    )
+                    client = self.scenario.client(wikis)
+                    self.assertEqual(self.run_cli("--source", key, *options, client=client), 2)
+                    self.assertEqual(client.downloads, [])
+                    self.assertTrue(self.snapshot(key)["discovery_complete"])
+
     def test_withdrawal_is_the_only_way_out(self) -> None:
         self.assertEqual(self.run_cli("--source", "miraheze"), 0)
         event = self.asset("miraheze", "File:Unused Event.png")
