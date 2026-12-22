@@ -1594,7 +1594,8 @@ def check_file_url(smoke, root: Path, catalog):
 
 
 def check_without_javascript(smoke, base):
-    """With JavaScript off, a phone's first screen explains it in both languages, and nothing claims to load."""
+    """With JavaScript off, a phone's first screen explains it in both languages, and nothing claims to load; the
+    slideshow, the site's landing page, shows its title card and a link to that explanation."""
     page = smoke.page(base, 375, 667, java_script_enabled=False)
     smoke.goto(page, urljoin(base, "archive.html"))
     notice = page.locator(".noscript")
@@ -1602,6 +1603,13 @@ def check_without_javascript(smoke, base):
     assert notice.is_visible() and box["y"] + box["height"] <= 667, box
     assert "JavaScript" in notice.inner_text() and "需要 JavaScript" in notice.inner_text()
     assert not page.locator("#count").is_visible()
+    smoke.goto(page, urljoin(base, "index.html"))
+    assert page.evaluate("getComputedStyle(document.querySelector('.dynamix-view')).opacity") == "1"
+    assert page.locator(".intro").is_visible() and not page.locator(".next").is_visible()
+    smoke.monitor.leave(page)
+    page.locator('.asset-caption a[href="archive.html"]').click()
+    page.wait_for_url(urljoin(base, "archive.html"))
+    assert notice.is_visible()
     smoke.finish(page)
 
 
