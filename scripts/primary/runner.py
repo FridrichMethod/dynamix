@@ -723,6 +723,7 @@ class Runner:
         self.downloads = 0
         self.interrupt_after = interrupt_after  # tests: raise KeyboardInterrupt after N downloads
         self.source_errors: dict[str, str] = {}  # source ID -> unexpected error that ended its run early
+        self.read_errors: dict[str, list[str]] = {}  # source ID -> adapter errors of a run that left a list open
         self._md5_index: dict[str, str] | None = None  # MD5 -> asset ID of this family's archived files (lazy)
         self._songs = song_lookup(load_song_index(self.root))  # title/alias -> song IDs of the reconciled index
         self._wiki_credits = wiki_credit_fields(self.root)  # (wiki page, role, name) -> Template:Song field, quote
@@ -783,6 +784,11 @@ class Runner:
                 keep_previous=crashed,
             )
             state.errors = list(discovery.errors)
+            # A list that could not be read completely has no candidate that could be failed or blocked. Later errors
+            # of the run (a kept refresh, a held download) concern single candidates, and an adapter that sets the
+            # status itself (an availability probe) reports a failed read as its result: neither counts here.
+            if discovery.errors and not discovery.complete and discovery.status is None and not crashed:
+                self.read_errors[source_id] = [entry["message"] for entry in discovery.errors]
             if crashed and not state.assets:
                 discovery.status = "temporarily_unavailable"
             try:

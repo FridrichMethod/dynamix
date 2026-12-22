@@ -3493,7 +3493,10 @@ class CliExitTests(ArchivesTestCase):
         )
         return path
 
-    def main(self, routes, *extra):
+    def main(self, routes, *extra, sources=None):
+        seeds = self.write_seeds()
+        if sources is not None:
+            seeds.write_text(json.dumps({"family": "archives", "sources": sources}), encoding="utf-8")
         network = FakeNetwork(routes)
         err = io.StringIO()
         with (
@@ -3503,7 +3506,7 @@ class CliExitTests(ArchivesTestCase):
             redirect_stdout(io.StringIO()),
             redirect_stderr(err),
         ):
-            code = cli.main("archives", ["--root", str(self.root), "--seeds", str(self.write_seeds()), *extra])
+            code = cli.main("archives", ["--root", str(self.root), "--seeds", str(seeds), *extra])
         return code, err.getvalue()
 
     def routes(self, error=None):
@@ -3528,6 +3531,49 @@ class CliExitTests(ArchivesTestCase):
         code, err = self.main(self.routes())
         self.assertEqual(code, 0, err)
         self.assertEqual({c["disposition"] for c in self.candidates("archives:press").values()}, {"downloaded"})
+
+    def test_a_list_that_could_not_be_read_exits_one(self):
+        """A failed enumeration leaves no candidate that could be failed or blocked; the run names it and exits 1, also
+        while earlier candidates are carried over. A held candidate, a list that is open by design and a failed
+        availability probe do not count."""
+        item = {"name": "official-img", "url": "dynamix.c4-cat.com/img/a.png"}
+        source = {
+            "id": "archives:wayback",
+            "name": "Wayback",
+            "url": "https://web.archive.org/",
+            "platform": "wayback",
+            "adapter": "wayback_cdx",
+            "quality": QUALITY,
+            "items": [item, {"name": "official-pdf", "url": "dynamix.c4-cat.com/a.pdf"}],
+            "unenumerated_lists": {"other-captures": "not enumerated"},  # open in every run
+            "rules": [],  # an unclassified capture is held as pending
+        }
+        capture = ["com,c4-cat,dynamix)/img/a.png", "20150412124448", f"http://{item['url']}", "image/png", "200"]
+        listed = {
+            cdx_url(item): {"json": [HEADER, [*capture, cdx_digest(b"a"), "9"]]},
+            cdx_url(source["items"][1]): {"json": []},
+        }
+        down = {"error": net.HttpError("HTTP 503", url=wayback.CDX, http_status=503)}
+        code, err = self.main(listed, sources=[source])
+        self.assertEqual((code, err), (0, ""))
+        for options in ((), ("--resume",), ("--metadata-only",)):
+            with self.subTest(options=options):
+                code, err = self.main(dict.fromkeys(listed, down), *options, sources=[source])
+                self.assertEqual(code, 1, err)
+                self.assertIn("archives:wayback reported 2 read error(s): official-img: CDX listing interrupted", err)
+                [held] = self.candidates("archives:wayback").values()
+                self.assertEqual(held["disposition"], "pending")
+        probe = {
+            "id": "archives:site",
+            "name": "Site",
+            "url": "https://gone.example.org/",
+            "platform": "web",
+            "adapter": "page_probe",
+            "hosts": ["gone.example.org"],
+            "items": [{"url": "https://gone.example.org/"}],
+        }
+        gone = {"error": net.ConnectionFetchError("cannot resolve gone.example.org", url=probe["url"])}
+        self.assertEqual(self.main({**listed, probe["url"]: gone}, sources=[probe, source]), (0, ""))
 
     def test_explicit_lock_does_not_replace_the_family_lock(self):
         held = cli.acquire_lock(cli.default_lock_path(self.root, "archives"))
