@@ -2272,6 +2272,27 @@ class RunnerStateTests(ArchivesTestCase):
         )
         self.verify()
 
+    def test_archive_under_leaves_the_taken_over_record_alone_when_the_yielding_url_changed(self):
+        """img/b.png takes img/a.png's record over; in the same run a.png's own URL fails, or serves other bytes. The
+        record is b.png's by then: a.png gets a failure, or a record, of its own."""
+        a_url, b_url = "https://press.example.org/img/a.png", "https://press.example.org/img/b.png"
+        failing = {"error": net.HttpError("HTTP 503", url=a_url, http_status=503)}
+        for answer, disposition in ((failing, "failed"), (self.file((8, 8, 8)), "downloaded")):
+            with self.subTest(disposition=disposition), tempfile.TemporaryDirectory() as root:
+                self.root = Path(root)
+                same = self.file((5, 6, 7))
+                routes = {self.PAGE: self.page("a.png", "b.png"), a_url: same, b_url: same}
+                taken = self.refresh(routes)["img/a.png"]["asset_id"]
+                routes[a_url] = answer
+                found = self.refresh(routes, rules=self.TAKE_OVER_RULES)
+                self.assertEqual(
+                    (found["img/b.png"]["asset_id"], found["img/a.png"]["disposition"]), (taken, disposition)
+                )
+                self.assertNotEqual(found["img/a.png"].get("asset_id"), taken)
+                self.assertEqual({asset["upstream_status"] for asset in self.manifest()["assets"]}, {"current"})
+                failed = [failure["candidate_id"] for failure in self.manifest()["failures"]]
+                self.assertEqual(failed, ["archives:press:img/a.png"] if disposition == "failed" else [])
+
     def test_archive_under_clears_the_target_candidates_earlier_failure(self):
         a_url, b_url = "https://press.example.org/img/a.png", "https://press.example.org/img/b.png"
         routes = {

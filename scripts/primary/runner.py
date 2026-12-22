@@ -1465,10 +1465,12 @@ class Runner:
         return next((c for c in state.previous["candidates"] if c["id"] == cid), None)
 
     def _previous_current_asset(self, state: SourceState, cid: str) -> dict | None:
-        """The archived asset the previous snapshot names for ``cid`` (downloaded), if it still exists here."""
+        """The archived asset the previous snapshot names for ``cid`` (downloaded), if it still exists here and is still
+        this candidate's (:meth:`_take_over` hands a record to another one)."""
         candidate = self._previous_candidate(state, cid)
         if candidate and candidate["disposition"] == "downloaded":
-            return state.assets.get(candidate.get("asset_id"))
+            asset = state.assets.get(candidate.get("asset_id"))
+            return asset if asset is not None and asset["candidate_id"] == cid else None
         return None
 
     def _reusable(self, asset: Mapping[str, Any], draft: model.Draft) -> bool:
