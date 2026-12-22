@@ -1219,6 +1219,13 @@ def check_slideshow(smoke, base, catalog, fixture):
     assert [clock.get_attribute("aria-pressed"), page.evaluate("randomFlag")] == ["false", 1]
     clock.click()
     assert [clock.get_attribute("aria-pressed"), page.evaluate("randomFlag")] == ["true", 0]
+    # Autoplay beats in a hidden tab turn nothing (each turn would download artwork nobody sees); back in view they do.
+    before, unseen, seen = page.evaluate("""() => { const state = () => [introShown, autoTurns, slideIndex];
+        setIntro(true); const states = [state()];
+        Object.defineProperty(document, 'hidden', {configurable: true, value: true});
+        autoplayTick(); autoplayTick(); states.push(state());
+        delete document.hidden; autoplayTick(); states.push(state()); return states; }""")
+    assert unseen == before and before[0] and not seen[0], (before, unseen, seen)
     # Tab runs along the bottom row as it is drawn.
     row = []
     for _ in range(30):
@@ -1260,7 +1267,8 @@ def check_slideshow(smoke, base, catalog, fixture):
 
 # Phones held sideways (533 x 320: the compact control row of windows under 600px wide), short narrow landscape windows
 # (560 x 440 to 700 x 560, where the text column is narrowest for its height), short portrait phones (browser bars
-# included) and short desktop windows, where the notes, the caption and the bottom control row compete for room.
+# included), portrait windows wider than a phone (500 x 600, 561 x 670) and short desktop windows, where the artwork,
+# the notes, the caption and the bottom control row compete for room.
 SHORT_SCREENS = [
     (533, 320),
     (568, 320),
@@ -1276,6 +1284,8 @@ SHORT_SCREENS = [
     (375, 553),
     (360, 568),
     (360, 640),
+    (500, 600),
+    (561, 670),
 ]
 # The visible text blocks of the liner column that overlap a control of the bottom row; what the caption's lines cross
 # besides (the stage, the arrows, the language toggle, the notes or the title card); the blocks not wholly on screen;
@@ -1308,20 +1318,28 @@ CUT = "[...document.querySelectorAll('.slide-notes [data-full][title]')].map((no
 # The parts notes too long for their screen give up, in this order (fitNotes() in templates/slideshow.html).
 FIT_STEPS = ["collection", "composer", "reference", "title", "eyebrow"]
 FIT = "document.querySelector('.slide-notes').dataset.fit || ''"
+# The height left for the artwork: no slide's notes leave it less than STAGE_MIN px (fitNotes() again), and the median
+# over the show stays above STAGE_MEDIAN px, which keeps the artwork the largest element on the smallest screens.
+STAGE = "document.querySelector('.slideshow-container').getBoundingClientRect().height"
+STAGE_MIN, STAGE_MEDIAN = 80, 120
+# Steps through `count` slides inside the page (one round trip for the whole show, not several per slide) and returns,
+# for each in turn, its ID and its CLEARANCE, FIT, CUT and STAGE as laid out on that slide.
+STEP_THROUGH = f"""([names, count]) => {{ const clearance = {CLEARANCE};
+    return Array.from({{length: count}}, () => {{ plusSlides(1); return [{SHOWN_ID}, clearance(names), {FIT}, {CUT}, {STAGE}]; }}); }}"""
 
 
 def check_short_screens(smoke, base, catalog, fixture):
-    """On phones held sideways, short narrow landscape windows, short portrait phones and short desktop windows,
-    stepping through the whole show, the title card, every slide's notes and the caption stay on screen and clear of the
-    bottom control row, the caption clear of the stage, the arrows, the language toggle and the notes, in both
-    languages, and the illustrator's whole credit is on screen. Notes too long for their screen give up parts in the
-    fixed order, never the illustrator's credit; a text cut short shows its full wording in a tooltip (the fixture's
-    crowded slides give up parts on the narrow short windows, and the Latin one's file name is cut on a landscape
-    phone)."""
+    """On phones held sideways, short narrow landscape windows, short portrait phones and windows and short desktop
+    windows, stepping through the whole show, the title card, every slide's notes and the caption stay on screen and
+    clear of the bottom control row, the caption clear of the stage, the arrows, the language toggle and the notes, in
+    both languages, and the illustrator's whole credit is on screen. The artwork keeps its room (STAGE_MIN,
+    STAGE_MEDIAN). Notes too long for their screen give up parts in the fixed order, never the illustrator's credit; a
+    text cut short shows its full wording in a tooltip (the fixture's crowded slides give up parts on the narrow short
+    windows, and the Latin one's file name is cut on a landscape phone)."""
     slides = [asset for asset in catalog["assets"] if asset["slideshow"]]
     if not slides:
         raise Skip("the catalog has no slideshow images")
-    cut, fitted = set(), set()
+    cut, fitted, files_loaded = set(), set(), False
     for lang in ("en", "zh-CN"):
         for width, height in SHORT_SCREENS:
             page = smoke.page(base, width, height, reduced_motion="reduce")
@@ -1330,17 +1348,28 @@ def check_short_screens(smoke, base, catalog, fixture):
             page.evaluate("randomClick(); setIntro(true)")  # pause, with the title card up
             state = page.evaluate(CLEARANCE, BOTTOM_ROW)
             assert state == CLEAR, (lang, width, height, "title card", page.evaluate(SHOWN_ID), state)
-            for _ in slides:
-                page.evaluate("plusSlides(1)")
-                state = page.evaluate(CLEARANCE, BOTTOM_ROW)
-                assert state == CLEAR, (lang, width, height, page.evaluate(SHOWN_ID), state)
-                steps = page.evaluate(FIT).split()
-                assert steps == FIT_STEPS[: len(steps)], (lang, width, height, page.evaluate(SHOWN_ID), steps)
+            # Slides that are not up are invisible and move nothing that is measured, yet portrait turns lay out all of
+            # them again, which would be most of the check's time.
+            page.add_style_tag(content=".mySlides:not(.is-current) { display: none; }")
+            if files_loaded:  # every screen has the same files, so after the first one the slides share the shown file
+                page.evaluate("for (const img of imgTargets) img.dataset.src = imgTargets[slideIndex - 1].dataset.src")
+            stages = []
+            for shown, state, fit, cuts, stage in page.evaluate(STEP_THROUGH, [BOTTOM_ROW, len(slides)]):
+                assert state == CLEAR, (lang, width, height, shown, state)
+                steps = fit.split()
+                assert steps == FIT_STEPS[: len(steps)], (lang, width, height, shown, steps)
                 if steps:
-                    fitted.add(page.evaluate(SHOWN_ID))
-                for full, tooltip in page.evaluate(CUT):
-                    assert tooltip == full, (lang, width, height, page.evaluate(SHOWN_ID), full, tooltip)
+                    fitted.add(shown)
+                for full, tooltip in cuts:
+                    assert tooltip == full, (lang, width, height, shown, full, tooltip)
                     cut.add((width, height, full))
+                assert stage >= STAGE_MIN, (lang, width, height, shown, "height left for the artwork", stage)
+                stages.append(stage)
+            median = sorted(stages)[len(stages) // 2]
+            assert median >= STAGE_MEDIAN, (lang, width, height, "median height left for the artwork", median)
+            if not files_loaded:  # let every slide's file load (or fail, which the monitor reports) before leaving
+                page.wait_for_function("[...imgTargets].every((img) => img.complete)", timeout=120_000)
+                files_loaded = True
             smoke.finish(page)
     if fixture:
         crowded = [asset for asset in slides if len(asset["collections"]) >= 5]
@@ -1353,6 +1382,13 @@ def check_short_screens(smoke, base, catalog, fixture):
             "the crowded slide's file name is cut on a landscape phone",
             sorted(cut),
         )
+        # In landscape the stage has its own column and gains nothing from shorter notes: even in a window too low for
+        # STAGE_MIN, notes clear of the control row keep every part.
+        plain = next(asset for asset in slides if asset not in crowded)
+        page = open_slideshow(smoke, base, f"?asset={quote(plain['id'], safe='')}", 1440, 220)
+        stage, fit = page.evaluate(f"[{STAGE}, {FIT}]")
+        assert stage < STAGE_MIN and not fit, (plain["id"], stage, fit)
+        smoke.finish(page)
 
 
 # The saved screenshot's copy of the page (html2canvas's clone, seen through markCuts()): each notes text with its full
@@ -1691,7 +1727,8 @@ def check_subpath_requests(smoke, origin, mounts):
 
 
 def check_file_url(smoke, root: Path, catalog):
-    """Opened from disk: the archive lists the catalog and opens the viewer; the slideshow shows a slide."""
+    """Opened from disk: the archive lists the catalog and opens the viewer; the slideshow shows a slide, without the
+    screenshot button (a page opened from disk cannot export its images, so the picture would lack the artwork)."""
     page = smoke.page(None)
     page.goto((root / "archive.html").as_uri(), wait_until="load")
     page.wait_for_function("document.getElementById('count').textContent.includes('/')")
@@ -1706,11 +1743,13 @@ def check_file_url(smoke, root: Path, catalog):
     if any(asset["slideshow"] for asset in catalog["assets"]):
         smoke.goto(page, (root / "index.html").as_uri())
         page.wait_for_function(SLIDE_SHOWN, timeout=10_000)
+        assert page.locator(".github").is_visible() and not page.locator(".photo").is_visible()
     smoke.finish(page)
 
 
 def check_without_javascript(smoke, base):
-    """With JavaScript off, a phone's first screen explains it in both languages, and nothing claims to load."""
+    """With JavaScript off, a phone's first screen explains it in both languages, and nothing claims to load; the
+    slideshow, the site's landing page, shows its title card and a link to that explanation."""
     page = smoke.page(base, 375, 667, java_script_enabled=False)
     smoke.goto(page, urljoin(base, "archive.html"))
     notice = page.locator(".noscript")
@@ -1718,6 +1757,13 @@ def check_without_javascript(smoke, base):
     assert notice.is_visible() and box["y"] + box["height"] <= 667, box
     assert "JavaScript" in notice.inner_text() and "需要 JavaScript" in notice.inner_text()
     assert not page.locator("#count").is_visible()
+    smoke.goto(page, urljoin(base, "index.html"))
+    assert page.evaluate("getComputedStyle(document.querySelector('.dynamix-view')).opacity") == "1"
+    assert page.locator(".intro").is_visible() and not page.locator(".next").is_visible()
+    smoke.monitor.leave(page)
+    page.locator('.asset-caption a[href="archive.html"]').click()
+    page.wait_for_url(urljoin(base, "archive.html"))
+    assert notice.is_visible()
     smoke.finish(page)
 
 

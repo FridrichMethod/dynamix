@@ -27,7 +27,7 @@ Open the pages straight from the folder (`file://`), or serve the checkout on th
 python3 -I -m http.server 8765 --bind 127.0.0.1
 ```
 
-and open <http://127.0.0.1:8765/archive.html>. The pages also work from a subdirectory such as `/dynamix/`. While browsing they load only local files: no remote fonts, no analytics, no audio and no other network requests. They carry `noindex,nofollow`, which asks search engines not to index them; it is not access control.
+and open <http://127.0.0.1:8765/archive.html>. The pages also work from a subdirectory such as `/dynamix/`. While browsing they load only local files: no remote fonts, no analytics, no audio and no other network requests. They carry `noindex,nofollow`, which asks search engines not to index them; it is not access control. The slideshow shows its screenshot button only when the page is served, because browsers do not let a page opened from the folder export its images.
 
 Both pages start in English. The language button in each page (labelled "中文" in English and "English" in Chinese) switches between English and Simplified Chinese without any network request. The choice is remembered in the browser (`localStorage`, key `dynamix-lang`) and carried in the URL as `?lang=zh-CN` (for example `archive.html?lang=zh-CN`), so it also survives `file://` browsing. Only interface text is translated: song titles, credited names and other strings quoted from sources are shown verbatim in both languages, and the English source and maintainer notes in the manifests are shown as written.
 
